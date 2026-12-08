@@ -6,6 +6,7 @@ git clone https://github.com/PoomSmart/PSHeader.git "$THEOS/include/PSHeader"
 git -C "$THEOS/include/PSHeader" checkout --detach e550353cee1bda80884e38b31204133a7048118d
 mkdir -p "$ROOT/packages"
 cp "$ROOT/amber/icon.png" "$ROOT/amber/AmberPrefs/Resources/icon.png"
+chmod 0755 "$ROOT/amber/layout/DEBIAN/postinst"
 for scheme in rootless rootful; do
   if [ "$scheme" = rootless ]; then
     make -C "$ROOT/amber" clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
@@ -20,7 +21,11 @@ for deb in "$ROOT"/amber/packages/io.evolution.amber_*.deb; do
   stage="$(mktemp -d)"
   dpkg-deb -R "$deb" "$stage"
   if [ "$(dpkg-deb -f "$deb" Architecture)" = iphoneos-arm64 ]; then
-    sed -i 's/firmware (>= 12.0)/firmware (>= 15.0)/' "$stage/DEBIAN/control"
+    python3 - "$stage/DEBIAN/control" <<'PY'
+import pathlib,sys
+control=pathlib.Path(sys.argv[1])
+control.write_text(control.read_text().replace('firmware (>= 12.0)','firmware (>= 15.0)'))
+PY
   fi
   install -m 0644 "$ROOT/amber/LICENSE" "$stage/DEBIAN/copyright"
   dpkg-deb --root-owner-group -Zgzip -b "$stage" "$ROOT/packages/$(basename "$deb")"
