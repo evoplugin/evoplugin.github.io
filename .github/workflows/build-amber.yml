@@ -29,9 +29,16 @@ jobs:
           xcodebuild -version
       - name: Install Theos
         run: |
-          brew install dpkg
-          curl --fail --location https://raw.githubusercontent.com/theos/theos/master/bin/install-theos --output "$RUNNER_TEMP/install-theos.sh"
-          bash "$RUNNER_TEMP/install-theos.sh"
+          brew install dpkg ldid xz
+          git init "$THEOS"
+          git -C "$THEOS" remote add origin https://github.com/theos/theos.git
+          git -C "$THEOS" fetch --depth 1 origin 8167f59de02fd32cf45b16bfcb1330dfa5c9974c
+          git -C "$THEOS" checkout --detach FETCH_HEAD
+          git -C "$THEOS" submodule update --init --recursive --depth 1
+          mkdir -p "$THEOS/sdks"
+          curl --fail --location --retry 3 https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz --output "$RUNNER_TEMP/ios-sdk.tar.xz"
+          tar -xJf "$RUNNER_TEMP/ios-sdk.tar.xz" -C "$THEOS/sdks"
+          test -f "$THEOS/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks/Preferences.framework/Preferences.tbd"
       - name: Build rootless and rootful variants with Apple toolchain
         run: bash scripts/build-amber.sh
       - uses: actions/upload-artifact@v4
@@ -76,3 +83,4 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+
