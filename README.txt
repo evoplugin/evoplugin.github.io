@@ -1,6 +1,6 @@
 Evolution
 =========
-Independent iOS package repository: https://nuloraos.github.io/
+Independent iOS package repository: https://evoplugin.github.io/
 Repository identity: Evolution. Avatar: variant 2 (abstract white swirl).
 
 web/: website sources.

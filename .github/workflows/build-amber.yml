@@ -29,6 +29,7 @@ jobs:
           xcodebuild -version
       - name: Install Theos
         run: |
+          brew install dpkg
           curl --fail --location https://raw.githubusercontent.com/theos/theos/master/bin/install-theos --output "$RUNNER_TEMP/install-theos.sh"
           bash "$RUNNER_TEMP/install-theos.sh"
       - name: Build rootless and rootful variants with Apple toolchain
@@ -51,12 +52,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: evolution-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,5 +63,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: evolution-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v4
         id: deployment

@@ -1,5 +1,5 @@
 const copyButton=document.getElementById('copy-address');
-const sourceOrigin=/^[a-z0-9-]+\.github\.io$/i.test(location.hostname)?location.origin+'/':'https://nuloraos.github.io/';
+const sourceOrigin=/^[a-z0-9-]+\.github\.io$/i.test(location.hostname)?location.origin+'/':'https://evoplugin.github.io/';
 document.getElementById('repo-url').textContent=sourceOrigin;
 document.querySelectorAll('a[href^="sileo://source/"]').forEach(a=>a.href='sileo://source/'+sourceOrigin);
 document.querySelectorAll('a[href^="zbra://sources/add/"]').forEach(a=>a.href='zbra://sources/add/'+sourceOrigin);

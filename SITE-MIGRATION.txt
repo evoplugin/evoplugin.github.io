@@ -1,8 +1,5 @@
-Requested address: https://evoplugin.github.io/
-Site brand: Evolution
-
-GitHub Pages needs the evoplugin account/organization namespace and a repository named evoplugin.github.io. A CNAME cannot assign an address owned by github.io.
-Existing organization: NuloraOS. Existing site repository: NuloraOS/NuloraOS.github.io.
-Rename the organization to evoplugin and the site repository to evoplugin.github.io in GitHub settings, then keep the apt default branch and GitHub Actions Pages deployment.
-The site reads its published origin for Sileo/Zebra/copy-address links so these follow the new address after migration.
-The present connector can update repository files and refs but does not expose organization or repository administration/rename operations. GitHub CLI is not authenticated.
+Site: https://evoplugin.github.io/
+Brand: Evolution
+Organization: evoplugin
+Pages repository: evoplugin/evoplugin.github.io
+Organization and repository renames are complete. The previous content is preserved in backup branches.
