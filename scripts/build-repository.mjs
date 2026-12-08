@@ -10,7 +10,7 @@ fs.mkdirSync(out,{recursive:true});
 fs.cpSync(path.join(root,'web'),out,{recursive:true});
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 fs.copyFileSync(path.join(root,'assets','evolution.png'),path.join(out,'CydiaIcon.png'));
-fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','reinstaller-pro.png'));
+fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','ioshelper.png'));
 if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const packageRoot=path.join(root,'packages');

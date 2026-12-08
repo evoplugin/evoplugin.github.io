@@ -10,7 +10,7 @@ permissions:
   id-token: write
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 35
     env:
       THEOS: /tmp/evolution-theos
@@ -83,4 +83,3 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-

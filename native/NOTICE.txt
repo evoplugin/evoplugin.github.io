@@ -1,7 +1,9 @@
-ReInstaller Pro is an Evolution adaptation of ReProvision Reborn (rootless).
+IosHelper is an Evolution adaptation of ReProvision Reborn.
 Based on https://github.com/AmorCool/ReProvision-Reborn_Rootless
 Pinned upstream commit: 4c000a3ea7daba52abe464321bbfa39f0f6675d6
 Original authors include Matt Clarke and Soh Satoh. Additional rootless work is credited in the upstream repository.
 The original AGPL-3.0 license and original copyright notices are retained.
 The patch contains the Evolution changes. The build checks out the exact upstream commit, applies the patch, and generates a corresponding-source archive alongside the DEB.
-Current target: rootless arm64, minimum iOS 15.0. Device compatibility, Apple authentication, installation and automatic re-signing require runtime verification. No compatibility with the entire iOS 12-26 range is claimed.
+Targets: arm64 binaries with a minimum deployment target of iOS 12.0; rootful (iphoneos-arm, iOS 12+) and rootless (iphoneos-arm64, iOS 15+) package layouts. The requested release range is iOS 12.0-18.7.1. This is a beta: actual device, jailbreak and Apple authentication compatibility requires runtime verification.
+IosHelper does not provide an untethered exploit or restore a jailbreak after a full reboot.
+The original community credits screen and troubleshooting tab are replaced by an original sidebar interface; legally required attribution and license texts remain in Licenses and the corresponding source.

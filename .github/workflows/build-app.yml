@@ -1,4 +1,4 @@
-name: Build ReInstaller Pro
+name: Build IosHelper
 on:
   push:
     branches: [apt]
@@ -10,7 +10,7 @@ permissions:
   id-token: write
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -24,11 +24,11 @@ jobs:
         run: |
           brew install ldid dpkg coreutils
           gem install cocoapods --no-document
-      - name: Build and sign rootless package
+      - name: Build and sign rootless and rootful packages
         run: bash native/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: reinstaller-pro
+          name: ioshelper-beta
           path: |
             packages/*.deb
             source-archives/*.tar.gz
@@ -39,7 +39,7 @@ jobs:
           git config user.email 'evolution-build@users.noreply.github.com'
           git add packages source-archives
           git diff --cached --quiet && exit 0
-          git commit -m 'Publish ReInstaller Pro beta and corresponding source'
+          git commit -m 'Publish IosHelper 1.0.0 beta and corresponding source'
           git pull --rebase origin apt
           git push origin HEAD:apt
       - uses: actions/upload-artifact@v4
@@ -51,12 +51,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: evolution-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,5 +62,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: evolution-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v4
         id: deployment

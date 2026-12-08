@@ -24,15 +24,33 @@ PY
 cd "$SOURCE"
 pod install --repo-update
 set -o pipefail
-xcodebuild -workspace ReProvision.xcworkspace -scheme iOS -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO AD_HOC_CODE_SIGNING_ALLOWED=YES ARCHS=arm64 ONLY_ACTIVE_ARCH=NO ENABLE_BITCODE=NO ENABLE_ON_DEMAND_RESOURCES=NO IPHONEOS_DEPLOYMENT_TARGET=15.0 build 2>&1 | tee "$ROOT/native/build.log"
+xcodebuild -workspace ReProvision.xcworkspace -scheme iOS -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO AD_HOC_CODE_SIGNING_ALLOWED=YES ARCHS=arm64 ONLY_ACTIVE_ARCH=NO ENABLE_BITCODE=NO ENABLE_ON_DEMAND_RESOURCES=NO IPHONEOS_DEPLOYMENT_TARGET=12.0 OTHER_LDFLAGS='$(inherited) -weak_framework UniformTypeIdentifiers' build 2>&1 | tee "$ROOT/native/build.log"
 mkdir -p "$ROOT/packages" "$ROOT/source-archives"
-FOUND=0
-for deb in iOS/CydiaPackages/io.evolution.reinstallerpro_*_iphoneos-arm64.deb; do
- [ -f "$deb" ] || continue
- test "$(dpkg-deb -f "$deb" Package)" = io.evolution.reinstallerpro
- test "$(dpkg-deb -f "$deb" Architecture)" = iphoneos-arm64
- cp "$deb" "$ROOT/packages/"
- FOUND=1
+for layout in rootless rootful; do
+ stage="$(mktemp -d)"
+ if [ "$layout" = rootless ]; then
+  metadata=iOS/Package
+  prefix=var/jb/
+  arch=iphoneos-arm64
+ else
+  metadata=iOS/Package-rootful
+  prefix=
+  arch=iphoneos-arm
+ fi
+ mkdir -p "$stage/DEBIAN" "$stage/${prefix}Applications" "$stage/${prefix}usr/libexec" "$stage/${prefix}Library/LaunchDaemons"
+ cp -R "$metadata/DEBIAN/." "$stage/DEBIAN/"
+ cp "$metadata/${prefix}Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist" "$stage/${prefix}Library/LaunchDaemons/"
+ cp -R iOS/Package/var/jb/Applications/IosHelper.app "$stage/${prefix}Applications/"
+ cp iOS/Package/var/jb/usr/libexec/reinstallerprod "$stage/${prefix}usr/libexec/"
+ install -m 0644 LICENSE "$stage/DEBIAN/copyright"
+ chmod 0755 "$stage/DEBIAN/postinst" "$stage/DEBIAN/prerm"
+ version="$(dpkg-deb -f iOS/CydiaPackages/io.evolution.reinstallerpro_*_iphoneos-arm64.deb Version)"
+ python3 - "$stage/DEBIAN/control" "$version" <<'PY'
+import pathlib,re,sys
+p=pathlib.Path(sys.argv[1]);p.write_text(re.sub(r'^Version:.*$', 'Version: '+sys.argv[2], p.read_text(), flags=re.M))
+PY
+ test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$stage/${prefix}Applications/IosHelper.app/Info.plist")" = IosHelper
+ dpkg-deb --root-owner-group -Zgzip -b "$stage" "$ROOT/packages/io.evolution.reinstallerpro_${version}_${arch}.deb"
+ rm -r -- "$stage"
 done
-if [ "$FOUND" != 1 ]; then echo "No valid ReInstaller Pro DEB was built" >&2; exit 1; fi
-tar --exclude=.git --exclude=build --exclude=Pods --exclude=iOS/CydiaPackages --exclude=iOS/Package/var/jb/Applications --exclude=iOS/Package/var/jb/usr/libexec -czf "$ROOT/source-archives/ReInstaller-Pro-0.1.0-source.tar.gz" .
+tar --exclude=.git --exclude=build --exclude=Pods --exclude=iOS/CydiaPackages --exclude=iOS/Package/var/jb/Applications --exclude=iOS/Package/var/jb/usr/libexec -czf "$ROOT/source-archives/IosHelper-1.0.0-beta-source.tar.gz" .

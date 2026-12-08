@@ -5,8 +5,8 @@ Repository identity: Evolution. Avatar: variant 2 (abstract white swirl).
 
 web/: website sources.
 scripts/build-repository.mjs: validates real DEB metadata and builds APT indexes and their hashes.
-native/: reproducible ReInstaller Pro adaptation from the pinned upstream revision, icon and AGPL license.
-packages/: only actual successfully built packages are published here by the native build.
+native/: reproducible IosHelper adaptation from the pinned upstream revision, icon and AGPL license.
+packages/: only actual successfully built packages are published here by the native builds.
 source-archives/: corresponding source for released native builds.
 
 Local repository generation: node scripts/build-repository.mjs

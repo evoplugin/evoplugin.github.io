@@ -11,9 +11,10 @@ copyButton.addEventListener('click',async()=>{
 fetch('./catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(catalog=>{
  const count=new Set(catalog.packages.map(p=>p.id)).size;
  document.getElementById('package-count').textContent=count?`${count} ${count===1?'пакет':'пакета'}`:'Первая коллекция';
- const amber=catalog.packages.find(p=>p.id==='io.evolution.amber');
+ const newest=id=>catalog.packages.filter(p=>p.id===id).sort((a,b)=>b.version.localeCompare(a.version,undefined,{numeric:true})).find(p=>p.architecture==='iphoneos-arm64');
+ const amber=newest('io.evolution.amber');
  if(amber)document.getElementById('amber-status').textContent=amber.version;
- const app=catalog.packages.find(p=>p.id==='io.evolution.reinstallerpro');
+ const app=newest('io.evolution.reinstallerpro');
  if(!app)return;
  const action=document.getElementById('app-action');
  if(!/^packages\/[a-zA-Z0-9._+~%-]+\.deb$/.test(app.filename))return;

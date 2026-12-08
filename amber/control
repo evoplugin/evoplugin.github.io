@@ -1,8 +1,8 @@
 Package: io.evolution.amber
 Name: Amber
-Version: 1.4.0~beta1
+Version: 1.0.0~beta1
 Architecture: iphoneos-arm
-Description: iOS 12.0-18.7.1 — меняет оттенок фонарика по нажатию на его иконку; показывает выбранный режим.
+Description: iOS 12.0-18.7.1 - Tap the flashlight icon to switch LED modes and see the active mode.
 Depends: mobilesubstrate, preferenceloader, gsc.camera-flash, firmware (>= 12.0)
 Conflicts: com.ps.amber
 Author: PoomSmart, Evolution
