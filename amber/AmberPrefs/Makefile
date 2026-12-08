@@ -9,6 +9,8 @@ BUNDLE_NAME = AmberPrefs
 AmberPrefs_FILES = AmberPrefsController.m
 AmberPrefs_FRAMEWORKS = UIKit CoreFoundation
 AmberPrefs_PRIVATE_FRAMEWORKS = Preferences
+AmberPrefs_LDFLAGS += -F$(THEOS)/sdks/iPhoneOS16.5.sdk/System/Library/PrivateFrameworks
 AmberPrefs_INSTALL_PATH = /Library/PreferenceBundles
 AmberPrefs_CFLAGS = -fobjc-arc
 include $(THEOS_MAKE_PATH)/bundle.mk
+
