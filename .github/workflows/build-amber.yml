@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 35
     env:
-      THEOS: ${{ runner.temp }}/theos
+      THEOS: /tmp/evolution-theos
       CI: '1'
     steps:
       - uses: actions/checkout@v4
