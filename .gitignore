@@ -2,3 +2,6 @@ public/
 native/worktree/
 native/build.log
 .DS_Store
+amber/.theos/
+amber/packages/
+amber/AmberPrefs/Resources/icon.png

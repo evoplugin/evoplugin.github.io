@@ -1,0 +1,68 @@
+name: Build Amber
+on:
+  push:
+    branches: [apt]
+    paths: ['amber/**', 'scripts/build-amber.sh', '.github/workflows/build-amber.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    env:
+      THEOS: ${{ runner.temp }}/theos
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check mode selection policy
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror amber/tests/mode-policy.c -o /tmp/amber-policy
+          /tmp/amber-policy
+      - name: Install Theos
+        run: |
+          curl --fail --location https://raw.githubusercontent.com/theos/theos/master/bin/install-theos --output "$RUNNER_TEMP/install-theos.sh"
+          bash "$RUNNER_TEMP/install-theos.sh"
+      - name: Build rootless and rootful variants
+        run: bash scripts/build-amber.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amber-debs
+          path: packages/io.evolution.amber_*.deb
+          if-no-files-found: error
+      - name: Store verified packages
+        run: |
+          git config user.name 'Evolution build'
+          git config user.email 'evolution-build@users.noreply.github.com'
+          git add packages
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish Amber beta packages'
+          git pull --rebase origin apt
+          git push origin HEAD:apt
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: evolution-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-repository.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment

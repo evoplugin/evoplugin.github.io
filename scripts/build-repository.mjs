@@ -11,6 +11,7 @@ fs.cpSync(path.join(root,'web'),out,{recursive:true});
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 fs.copyFileSync(path.join(root,'assets','evolution.png'),path.join(out,'CydiaIcon.png'));
 fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','reinstaller-pro.png'));
+if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const packageRoot=path.join(root,'packages');
 let index='';const catalog=[];
@@ -24,7 +25,7 @@ if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort
  const hash=algorithm=>createHash(algorithm).update(data).digest('hex');
  index+=control+'\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
  fs.mkdirSync(path.join(out,'packages'),{recursive:true});fs.copyFileSync(source,path.join(out,filename));
- catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename});
+ catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description});
 }
 fs.writeFileSync(path.join(out,'Packages'),index);
 fs.writeFileSync(path.join(out,'Packages.gz'),gzipSync(Buffer.from(index),{level:9}));

@@ -1,0 +1,1 @@
+{ entry = { bundle = AmberPrefs; cell = PSLinkCell; detail = AmberPrefsController; icon = "icon.png"; isController = 1; label = Amber; }; }

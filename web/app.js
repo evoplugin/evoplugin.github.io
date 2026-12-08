@@ -1,12 +1,18 @@
 const copyButton=document.getElementById('copy-address');
+const sourceOrigin=/^[a-z0-9-]+\.github\.io$/i.test(location.hostname)?location.origin+'/':'https://nuloraos.github.io/';
+document.getElementById('repo-url').textContent=sourceOrigin;
+document.querySelectorAll('a[href^="sileo://source/"]').forEach(a=>a.href='sileo://source/'+sourceOrigin);
+document.querySelectorAll('a[href^="zbra://sources/add/"]').forEach(a=>a.href='zbra://sources/add/'+sourceOrigin);
 copyButton.addEventListener('click',async()=>{
  const result=document.getElementById('copy-result');
  try{await navigator.clipboard.writeText(document.getElementById('repo-url').textContent);result.textContent='Скопировано';setTimeout(()=>result.textContent='',2500);}
  catch{result.textContent='Выдели и скопируй адрес выше';}
 });
 fetch('./catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(catalog=>{
- const count=catalog.packages.length;
+ const count=new Set(catalog.packages.map(p=>p.id)).size;
  document.getElementById('package-count').textContent=count?`${count} ${count===1?'пакет':'пакета'}`:'Первая коллекция';
+ const amber=catalog.packages.find(p=>p.id==='io.evolution.amber');
+ if(amber)document.getElementById('amber-status').textContent=amber.version;
  const app=catalog.packages.find(p=>p.id==='io.evolution.reinstallerpro');
  if(!app)return;
  const action=document.getElementById('app-action');
