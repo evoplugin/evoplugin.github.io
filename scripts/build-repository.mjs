@@ -1,0 +1,42 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=path.join(root,'public');
+fs.mkdirSync(out,{recursive:true});
+fs.cpSync(path.join(root,'web'),out,{recursive:true});
+fs.mkdirSync(path.join(out,'assets'),{recursive:true});
+fs.copyFileSync(path.join(root,'assets','evolution.png'),path.join(out,'CydiaIcon.png'));
+fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','reinstaller-pro.png'));
+fs.writeFileSync(path.join(out,'.nojekyll'),'');
+const packageRoot=path.join(root,'packages');
+let index='';const catalog=[];
+if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort()){
+ if(!/^[a-zA-Z0-9._+~%-]+\.deb$/.test(name))continue;
+ const source=path.join(packageRoot,name);const data=fs.readFileSync(source);
+ const control=execFileSync('dpkg-deb',['--field',source],{encoding:'utf8'}).trim();
+ const fields=Object.fromEntries(control.split(/\r?\n/).filter(l=>/^[\w-]+: /.test(l)).map(l=>{const n=l.indexOf(': ');return[l.slice(0,n),l.slice(n+2)];}));
+ if(!fields.Package||!fields.Version||!['iphoneos-arm64','iphoneos-arm','all'].includes(fields.Architecture))throw Error('Invalid package: '+name);
+ const filename='packages/'+name;
+ const hash=algorithm=>createHash(algorithm).update(data).digest('hex');
+ index+=control+'\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
+ fs.mkdirSync(path.join(out,'packages'),{recursive:true});fs.copyFileSync(source,path.join(out,filename));
+ catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename});
+}
+fs.writeFileSync(path.join(out,'Packages'),index);
+fs.writeFileSync(path.join(out,'Packages.gz'),gzipSync(Buffer.from(index),{level:9}));
+let release='Origin: Evolution\nLabel: Evolution\nSuite: stable\nVersion: 1.0\nCodename: evolution\nArchitectures: iphoneos-arm64 iphoneos-arm\nComponents: main\nDescription: Evolution - independent iOS tweaks\nDate: '+new Date().toUTCString()+'\n';
+for(const [algorithm,field]of[['md5','MD5Sum'],['sha256','SHA256']]){
+ release+=field+':\n';
+ for(const name of ['Packages','Packages.gz']){const data=fs.readFileSync(path.join(out,name));release+=' '+createHash(algorithm).update(data).digest('hex')+' '+data.length+' '+name+'\n';}
+}
+fs.writeFileSync(path.join(out,'Release'),release);
+fs.writeFileSync(path.join(out,'catalog.json'),JSON.stringify({name:'Evolution',packages:catalog},null,2)+'\n');
+// Keep the previously used flat source URL working with the new catalog.
+const alias=path.join(out,'theipos');fs.mkdirSync(alias,{recursive:true});
+for(const name of ['Release','Packages','Packages.gz','CydiaIcon.png'])fs.copyFileSync(path.join(out,name),path.join(alias,name));
+if(fs.existsSync(path.join(out,'packages')))fs.cpSync(path.join(out,'packages'),path.join(alias,'packages'),{recursive:true});
+console.log(`Evolution repository: ${catalog.length} verified package(s).`);

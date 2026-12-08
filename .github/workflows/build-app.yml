@@ -1,0 +1,72 @@
+name: Build ReInstaller Pro
+on:
+  push:
+    branches: [apt]
+    paths: ['native/**', '.github/workflows/build-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select Xcode
+        run: |
+          if [ -d /Applications/Xcode_16.4.app ]; then sudo xcode-select -s /Applications/Xcode_16.4.app; fi
+          xcodebuild -version
+      - name: Install tools
+        run: |
+          brew install ldid dpkg coreutils
+          gem install cocoapods --no-document
+      - name: Build and sign rootless package
+        run: bash native/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reinstaller-pro
+          path: |
+            packages/*.deb
+            source-archives/*.tar.gz
+          if-no-files-found: error
+      - name: Store verified package and corresponding source
+        run: |
+          git config user.name 'Evolution build'
+          git config user.email 'evolution-build@users.noreply.github.com'
+          git add packages source-archives
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish ReInstaller Pro beta and corresponding source'
+          git pull --rebase origin apt
+          git push origin HEAD:apt
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: native/build.log
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: evolution-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-repository.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,16 +1,15 @@
-name: Publish existing Sileo address compatibility
+name: Publish Evolution repository
 on:
   push:
     branches: [apt]
+    paths-ignore: ['native/**', 'source-archives/**']
   workflow_dispatch:
-  schedule:
-    - cron: '29 * * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: evolution-pages
   cancel-in-progress: false
 jobs:
   publish:
@@ -21,7 +20,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 sync.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-repository.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

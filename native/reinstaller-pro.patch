@@ -1,0 +1,1902 @@
+diff --git a/ReProvision.xcodeproj/project.pbxproj b/ReProvision.xcodeproj/project.pbxproj
+index 4d33946..0bccbc4 100644
+--- a/ReProvision.xcodeproj/project.pbxproj
++++ b/ReProvision.xcodeproj/project.pbxproj
+@@ -400,7 +400,7 @@
+ 		C9630A02211ADFE800FEEB61 /* RPVInstalledCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RPVInstalledCollectionViewCell.m; sourceTree = "<group>"; };
+ 		C9630A12211AE19D00FEEB61 /* RPVApplicationDetailController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RPVApplicationDetailController.h; sourceTree = "<group>"; };
+ 		C9630A13211AE19D00FEEB61 /* RPVApplicationDetailController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RPVApplicationDetailController.m; sourceTree = "<group>"; };
+-		C964EA2221207FE100AC98E6 /* reprovisiond */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = reprovisiond; sourceTree = BUILT_PRODUCTS_DIR; };
++		C964EA2221207FE100AC98E6 /* reinstallerprod */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = reinstallerprod; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		C964EA252120811F00AC98E6 /* AssertionServices.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = AssertionServices.tbd; path = Shared/Daemon/tvLib/AssertionServices.tbd; sourceTree = "<group>"; };
+ 		C964EA262120811F00AC98E6 /* BackBoardServices.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = BackBoardServices.tbd; path = Shared/Daemon/tvLib/BackBoardServices.tbd; sourceTree = "<group>"; };
+ 		C964EA292120817300AC98E6 /* SpringBoardServices.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = SpringBoardServices.tbd; path = Shared/Daemon/tvLib/SpringBoardServices.tbd; sourceTree = "<group>"; };
+@@ -413,7 +413,7 @@
+ 		C96B0CD7200570DA00F713AF /* RPVApplicationDatabase.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = RPVApplicationDatabase.m; path = "Shared/Application Database/RPVApplicationDatabase.m"; sourceTree = "<group>"; };
+ 		C96B0CD92005782A00F713AF /* RPVApplicationSigning.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = RPVApplicationSigning.h; path = "Shared/Application Database/RPVApplicationSigning.h"; sourceTree = "<group>"; };
+ 		C96B0CDA2005782A00F713AF /* RPVApplicationSigning.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = RPVApplicationSigning.m; path = "Shared/Application Database/RPVApplicationSigning.m"; sourceTree = "<group>"; };
+-		C96CCE31211A2838008A249A /* ReProvision.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReProvision.app; sourceTree = BUILT_PRODUCTS_DIR; };
++		C96CCE31211A2838008A249A /* ReInstallerPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReInstallerPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		C96CCE33211A2838008A249A /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+ 		C96CCE34211A2838008A249A /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+ 		C96CCE39211A2838008A249A /* RPVSettingsNavigationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RPVSettingsNavigationViewController.h; sourceTree = "<group>"; };
+@@ -469,7 +469,7 @@
+ 		C9C5921F21206F0200DF2E19 /* AssertionServices.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = AssertionServices.tbd; path = Shared/Daemon/lib/AssertionServices.tbd; sourceTree = "<group>"; };
+ 		C9C5922021206F0300DF2E19 /* BackBoardServices.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = BackBoardServices.tbd; path = Shared/Daemon/lib/BackBoardServices.tbd; sourceTree = "<group>"; };
+ 		C9C5922121206F0300DF2E19 /* SpringBoardServices.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = SpringBoardServices.tbd; path = Shared/Daemon/lib/SpringBoardServices.tbd; sourceTree = "<group>"; };
+-		C9C6EA422004257E00211FDD /* ReProvision.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReProvision.app; sourceTree = BUILT_PRODUCTS_DIR; };
++		C9C6EA422004257E00211FDD /* ReInstallerPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReInstallerPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		C9C6EA5F2004261300211FDD /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+ 		C9C6EA602004261300211FDD /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+ 		C9C6EA612004261300211FDD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+@@ -589,7 +589,7 @@
+ 		C9C6EAF32004280A00211FDD /* SSZipArchive.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SSZipArchive.m; sourceTree = "<group>"; };
+ 		C9C6EAF42004280A00211FDD /* SSZipCommon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SSZipCommon.h; sourceTree = "<group>"; };
+ 		C9C6EAF52004280A00211FDD /* ZipArchive.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ZipArchive.h; sourceTree = "<group>"; };
+-		C9C6EB342004282900211FDD /* ReProvision.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReProvision.app; sourceTree = BUILT_PRODUCTS_DIR; };
++		C9C6EB342004282900211FDD /* ReInstallerPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReInstallerPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		C9C6EB362004282A00211FDD /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+ 		C9C6EB372004282A00211FDD /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+ 		C9C6EB392004282A00211FDD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+@@ -1136,10 +1136,10 @@
+ 		C9C6EA432004257E00211FDD /* Products */ = {
+ 			isa = PBXGroup;
+ 			children = (
+-				C9C6EA422004257E00211FDD /* ReProvision.app */,
+-				C9C6EB342004282900211FDD /* ReProvision.app */,
+-				C96CCE31211A2838008A249A /* ReProvision.app */,
+-				C964EA2221207FE100AC98E6 /* reprovisiond */,
++				C9C6EA422004257E00211FDD /* ReInstallerPro.app */,
++				C9C6EB342004282900211FDD /* ReInstallerPro.app */,
++				C96CCE31211A2838008A249A /* ReInstallerPro.app */,
++				C964EA2221207FE100AC98E6 /* reinstallerprod */,
+ 				C974027F23B2377F00BA9B25 /* Share.appex */,
+ 			);
+ 			name = Products;
+@@ -1642,7 +1642,7 @@
+ 			);
+ 			name = "tvOS Daemon";
+ 			productName = iosdaemon;
+-			productReference = C964EA2221207FE100AC98E6 /* reprovisiond */;
++			productReference = C964EA2221207FE100AC98E6 /* reinstallerprod */;
+ 			productType = "com.apple.product-type.library.dynamic";
+ 		};
+ 		C96CCE30211A2838008A249A /* tvOS */ = {
+@@ -1663,7 +1663,7 @@
+ 			);
+ 			name = tvOS;
+ 			productName = reprovision.tvos;
+-			productReference = C96CCE31211A2838008A249A /* ReProvision.app */;
++			productReference = C96CCE31211A2838008A249A /* ReInstallerPro.app */;
+ 			productType = "com.apple.product-type.application";
+ 		};
+ 		C974027E23B2377F00BA9B25 /* iOS Share Extension */ = {
+@@ -1705,7 +1705,7 @@
+ 			);
+ 			name = iOS;
+ 			productName = ReProvision;
+-			productReference = C9C6EA422004257E00211FDD /* ReProvision.app */;
++			productReference = C9C6EA422004257E00211FDD /* ReInstallerPro.app */;
+ 			productType = "com.apple.product-type.application";
+ 		};
+ 		C9C6EB332004282900211FDD /* macOS */ = {
+@@ -1723,7 +1723,7 @@
+ 			);
+ 			name = macOS;
+ 			productName = macOS;
+-			productReference = C9C6EB342004282900211FDD /* ReProvision.app */;
++			productReference = C9C6EB342004282900211FDD /* ReInstallerPro.app */;
+ 			productType = "com.apple.product-type.application";
+ 		};
+ 		C9E7C2BB20EE296400FDF3B0 /* iOS Daemon */ = {
+@@ -1957,7 +1957,7 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 			shellPath = /bin/sh;
+-			shellScript = "set -e\n\nLDID=\"${LDID:-$(command -v ldid || true)}\"\nif [ -z \"$LDID\" ]; then\n  for c in /opt/homebrew/bin/ldid /usr/local/bin/ldid \"${PROJECT_DIR}/bin/ldid2\"; do\n    if [ -x \"$c\" ]; then LDID=\"$c\"; break; fi\n  done\nfi\nif [ -z \"$LDID\" ]; then echo \"error: ldid not found (brew install ldid)\"; exit 1; fi\n\nDPKG_DEB=\"${DPKG_DEB:-$(command -v dpkg-deb || true)}\"\nif [ -z \"$DPKG_DEB\" ]; then\n  for c in /opt/homebrew/bin/dpkg-deb /usr/local/bin/dpkg-deb; do\n    if [ -x \"$c\" ]; then DPKG_DEB=\"$c\"; break; fi\n  done\nfi\nif [ -z \"$DPKG_DEB\" ]; then echo \"error: dpkg-deb not found (brew install dpkg)\"; exit 1; fi\n\nPKGROOT=\"${PROJECT_DIR}/iOS/Package\"\nAPPS_DIR=\"${PKGROOT}/var/jb/Applications\"\nmkdir -p \"$APPS_DIR\"\n\necho \"Copying application into rootless Package layout\"\nrm -rf \"${APPS_DIR}/${CONTENTS_FOLDER_PATH}\"\nbuiltpath=\"${BUILD_DIR}/${CONFIGURATION}${EFFECTIVE_PLATFORM_NAME}/${CONTENTS_FOLDER_PATH}\"\ncp -R \"$builtpath\" \"$APPS_DIR/\"\n\necho \"Signing app with entitlements (ldid)\"\n\"$LDID\" -S\"${PROJECT_DIR}/Shared/entitlements.xml\" \"${APPS_DIR}/${EXECUTABLE_PATH}\"\n\"$LDID\" -S\"${PROJECT_DIR}/Shared/entitlements.xml\" \"${APPS_DIR}/${CONTENTS_FOLDER_PATH}/Plugins/Share.appex/Share\"\n\nMAJOR=$(/usr/libexec/PlistBuddy -c \"Print :Major\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\")\nMINOR=$(/usr/libexec/PlistBuddy -c \"Print :Minor\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\")\nBUGFIX=$(/usr/libexec/PlistBuddy -c \"Print :BugFix\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\")\nSTAGE=$(/usr/libexec/PlistBuddy -c \"Print :Stage\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\" 2>/dev/null || echo \"\")\nREV=$(/usr/libexec/PlistBuddy -c \"Print :PackageRevision\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\" 2>/dev/null || echo \"\")\nif [ -n \"$REV\" ]; then VERSION=\"${MAJOR}.${MINOR}.${BUGFIX}.${REV}${STAGE}\"; else VERSION=\"${MAJOR}.${MINOR}.${BUGFIX}${STAGE}\"; fi\n\n/usr/libexec/PlistBuddy -c \"Set :Version ${VERSION}\" \"${PKGROOT}/DEBIAN/control\" >/dev/null 2>&1 || \\\n  /usr/bin/sed -i '' -E \"s/^Version:.*/Version: ${VERSION}/\" \"${PKGROOT}/DEBIAN/control\"\n\nchmod 0755 \"${PKGROOT}/DEBIAN/postinst\" \"${PKGROOT}/DEBIAN/prerm\" 2>/dev/null || true\n\nOUTDIR=\"${PROJECT_DIR}/iOS/CydiaPackages\"\nmkdir -p \"$OUTDIR\"\nfind \"$PKGROOT\" -name .DS_Store -delete 2>/dev/null || true\nDEB_NAME=\"jp.soh.reprovision_${VERSION}_iphoneos-arm64.deb\"\n\"$DPKG_DEB\" -Zgzip -b \"$PKGROOT\" \"${OUTDIR}/${DEB_NAME}\"\necho \"Built ${OUTDIR}/${DEB_NAME}\"\n";
++			shellScript = "set -e\n\nLDID=\"${LDID:-$(command -v ldid || true)}\"\nif [ -z \"$LDID\" ]; then\n  for c in /opt/homebrew/bin/ldid /usr/local/bin/ldid \"${PROJECT_DIR}/bin/ldid2\"; do\n    if [ -x \"$c\" ]; then LDID=\"$c\"; break; fi\n  done\nfi\nif [ -z \"$LDID\" ]; then echo \"error: ldid not found (brew install ldid)\"; exit 1; fi\n\nDPKG_DEB=\"${DPKG_DEB:-$(command -v dpkg-deb || true)}\"\nif [ -z \"$DPKG_DEB\" ]; then\n  for c in /opt/homebrew/bin/dpkg-deb /usr/local/bin/dpkg-deb; do\n    if [ -x \"$c\" ]; then DPKG_DEB=\"$c\"; break; fi\n  done\nfi\nif [ -z \"$DPKG_DEB\" ]; then echo \"error: dpkg-deb not found (brew install dpkg)\"; exit 1; fi\n\nPKGROOT=\"${PROJECT_DIR}/iOS/Package\"\nAPPS_DIR=\"${PKGROOT}/var/jb/Applications\"\nmkdir -p \"$APPS_DIR\"\n\necho \"Copying application into rootless Package layout\"\nrm -rf \"${APPS_DIR}/${CONTENTS_FOLDER_PATH}\"\nbuiltpath=\"${BUILD_DIR}/${CONFIGURATION}${EFFECTIVE_PLATFORM_NAME}/${CONTENTS_FOLDER_PATH}\"\ncp -R \"$builtpath\" \"$APPS_DIR/\"\n\necho \"Signing app with entitlements (ldid)\"\n\"$LDID\" -S\"${PROJECT_DIR}/Shared/entitlements.xml\" \"${APPS_DIR}/${EXECUTABLE_PATH}\"\n\"$LDID\" -S\"${PROJECT_DIR}/Shared/entitlements.xml\" \"${APPS_DIR}/${CONTENTS_FOLDER_PATH}/Plugins/Share.appex/Share\"\n\nMAJOR=$(/usr/libexec/PlistBuddy -c \"Print :Major\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\")\nMINOR=$(/usr/libexec/PlistBuddy -c \"Print :Minor\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\")\nBUGFIX=$(/usr/libexec/PlistBuddy -c \"Print :BugFix\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\")\nSTAGE=$(/usr/libexec/PlistBuddy -c \"Print :Stage\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\" 2>/dev/null || echo \"\")\nREV=$(/usr/libexec/PlistBuddy -c \"Print :PackageRevision\" \"${PROJECT_DIR}/iOS/PackageVersion.plist\" 2>/dev/null || echo \"\")\nif [ -n \"$REV\" ]; then VERSION=\"${MAJOR}.${MINOR}.${BUGFIX}.${REV}${STAGE}\"; else VERSION=\"${MAJOR}.${MINOR}.${BUGFIX}${STAGE}\"; fi\n\n/usr/libexec/PlistBuddy -c \"Set :Version ${VERSION}\" \"${PKGROOT}/DEBIAN/control\" >/dev/null 2>&1 || \\\n  /usr/bin/sed -i '' -E \"s/^Version:.*/Version: ${VERSION}/\" \"${PKGROOT}/DEBIAN/control\"\n\nchmod 0755 \"${PKGROOT}/DEBIAN/postinst\" \"${PKGROOT}/DEBIAN/prerm\" 2>/dev/null || true\n\nOUTDIR=\"${PROJECT_DIR}/iOS/CydiaPackages\"\nmkdir -p \"$OUTDIR\"\nfind \"$PKGROOT\" -name .DS_Store -delete 2>/dev/null || true\nDEB_NAME=\"io.evolution.reinstallerpro_${VERSION}_iphoneos-arm64.deb\"\n\"$DPKG_DEB\" -Zgzip -b \"$PKGROOT\" \"${OUTDIR}/${DEB_NAME}\"\necho \"Built ${OUTDIR}/${DEB_NAME}\"\n";
+ 		};
+ 		C996746A20EE32D500EEFBD2 /* Move daemon binary into Package */ = {
+ 			isa = PBXShellScriptBuildPhase;
+@@ -1971,7 +1971,7 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 			shellPath = /bin/sh;
+-			shellScript = "set -e\n\nLDID=\"${LDID:-$(command -v ldid || true)}\"\nif [ -z \"$LDID\" ]; then\n  for c in /opt/homebrew/bin/ldid /usr/local/bin/ldid \"${PROJECT_DIR}/bin/ldid2\"; do\n    if [ -x \"$c\" ]; then LDID=\"$c\"; break; fi\n  done\nfi\nif [ -z \"$LDID\" ]; then echo \"error: ldid not found (brew install ldid)\"; exit 1; fi\n\nDEST=\"${PROJECT_DIR}/iOS/Package/var/jb/usr/libexec\"\nmkdir -p \"$DEST\"\n\necho \"Copying daemon into rootless Package layout\"\nbuiltpath=\"${BUILD_DIR}/${CONFIGURATION}${EFFECTIVE_PLATFORM_NAME}/reprovisiond\"\ncp -R \"$builtpath\" \"$DEST/\"\n\necho \"Signing daemon with entitlements (ldid)\"\n\"$LDID\" -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${DEST}/reprovisiond\"\n";
++			shellScript = "set -e\n\nLDID=\"${LDID:-$(command -v ldid || true)}\"\nif [ -z \"$LDID\" ]; then\n  for c in /opt/homebrew/bin/ldid /usr/local/bin/ldid \"${PROJECT_DIR}/bin/ldid2\"; do\n    if [ -x \"$c\" ]; then LDID=\"$c\"; break; fi\n  done\nfi\nif [ -z \"$LDID\" ]; then echo \"error: ldid not found (brew install ldid)\"; exit 1; fi\n\nDEST=\"${PROJECT_DIR}/iOS/Package/var/jb/usr/libexec\"\nmkdir -p \"$DEST\"\n\necho \"Copying daemon into rootless Package layout\"\nbuiltpath=\"${BUILD_DIR}/${CONFIGURATION}${EFFECTIVE_PLATFORM_NAME}/reinstallerprod\"\ncp -R \"$builtpath\" \"$DEST/\"\n\necho \"Signing daemon with entitlements (ldid)\"\n\"$LDID\" -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${DEST}/reinstallerprod\"\n";
+ 		};
+ 		C9C5922621207C7900DF2E19 /* Copy daemon */ = {
+ 			isa = PBXShellScriptBuildPhase;
+@@ -1985,7 +1985,7 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 			shellPath = /bin/sh;
+-			shellScript = "echo \"Copying daemon into Package\"\nbuiltpath=\"${BUILD_DIR}/${CONFIGURATION}${EFFECTIVE_PLATFORM_NAME}/reprovisiond\"\n\ncp -R $builtpath \"${PROJECT_DIR}/tvOS/Package/usr/libexec\"\n\n# We now need to sign the daemon with appropriate entitlements via ldid2\necho \"Signing with entitlements.plist...\"\nif type \"${iOSOpenDevPath}/bin/ldid2\" > /dev/null;\nthen\n${iOSOpenDevPath}/bin/ldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reprovisiond\"\nelif type \"/usr/bin/ldid2\" > /dev/null;\nthen\n/usr/bin/ldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reprovisiond\"\nelif type \"/usr/local/bin/ldid2\" > /dev/null;\nthen\n/usr/local/bin/ldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reprovisiond\"\nelif type \"ldid2\" > /dev/null;\nthen\nldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reprovisiond\"\nelse\necho \"Could not find ldid2 on your system (searched /usr/bin, /usr/local/bin, ${iOSOpenDevPath}/bin/)\"\nexit 1\nfi\n";
++			shellScript = "echo \"Copying daemon into Package\"\nbuiltpath=\"${BUILD_DIR}/${CONFIGURATION}${EFFECTIVE_PLATFORM_NAME}/reinstallerprod\"\n\ncp -R $builtpath \"${PROJECT_DIR}/tvOS/Package/usr/libexec\"\n\n# We now need to sign the daemon with appropriate entitlements via ldid2\necho \"Signing with entitlements.plist...\"\nif type \"${iOSOpenDevPath}/bin/ldid2\" > /dev/null;\nthen\n${iOSOpenDevPath}/bin/ldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reinstallerprod\"\nelif type \"/usr/bin/ldid2\" > /dev/null;\nthen\n/usr/bin/ldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reinstallerprod\"\nelif type \"/usr/local/bin/ldid2\" > /dev/null;\nthen\n/usr/local/bin/ldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reinstallerprod\"\nelif type \"ldid2\" > /dev/null;\nthen\nldid2 -S\"${PROJECT_DIR}/Shared/Daemon/entitlements.plist\" \"${PROJECT_DIR}/tvOS/Package/usr/libexec/reinstallerprod\"\nelse\necho \"Could not find ldid2 on your system (searched /usr/bin, /usr/local/bin, ${iOSOpenDevPath}/bin/)\"\nexit 1\nfi\n";
+ 		};
+ 		C9C5922721207CA200DF2E19 /* Sign application and create .deb */ = {
+ 			isa = PBXShellScriptBuildPhase;
+@@ -2396,7 +2396,7 @@
+ 				);
+ 				INSTALL_PATH = /usr/bin;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reprovisiond";
++				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reinstallerprod";
+ 				LIBRARY_SEARCH_PATHS = (
+ 					"$(iOSOpenDevPath)/lib/**",
+ 					"$(PROJECT_DIR)/Shared/Daemon",
+@@ -2404,7 +2404,7 @@
+ 					"$(PROJECT_DIR)/Shared/Daemon/tvLib",
+ 				);
+ 				MACH_O_TYPE = mh_execute;
+-				PRODUCT_NAME = reprovisiond;
++				PRODUCT_NAME = reinstallerprod;
+ 				SDKROOT = appletvos;
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+ 				VALIDATE_PRODUCT = NO;
+@@ -2437,7 +2437,7 @@
+ 				);
+ 				INSTALL_PATH = /usr/bin;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reprovisiond";
++				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reinstallerprod";
+ 				LIBRARY_SEARCH_PATHS = (
+ 					"$(iOSOpenDevPath)/lib/**",
+ 					"$(PROJECT_DIR)/Shared/Daemon",
+@@ -2445,7 +2445,7 @@
+ 					"$(PROJECT_DIR)/Shared/Daemon/tvLib",
+ 				);
+ 				MACH_O_TYPE = mh_execute;
+-				PRODUCT_NAME = reprovisiond;
++				PRODUCT_NAME = reinstallerprod;
+ 				SDKROOT = appletvos;
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+ 				iOSOpenDevPath = /opt/iOSOpenDev;
+@@ -2476,8 +2476,8 @@
+ 					"$(PROJECT_DIR)/tvOS/lib",
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.tvos;
+-				PRODUCT_NAME = ReProvision;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.tvos;
++				PRODUCT_NAME = ReInstallerPro;
+ 				SDKROOT = appletvos;
+ 				TARGETED_DEVICE_FAMILY = 3;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+@@ -2509,8 +2509,8 @@
+ 					"$(PROJECT_DIR)/tvOS/lib",
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.tvos;
+-				PRODUCT_NAME = ReProvision;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.tvos;
++				PRODUCT_NAME = ReInstallerPro;
+ 				SDKROOT = appletvos;
+ 				TARGETED_DEVICE_FAMILY = 3;
+ 				TVOS_DEPLOYMENT_TARGET = 9.0;
+@@ -2532,7 +2532,7 @@
+ 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.ios.share;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.ios.share;
+ 				PRODUCT_NAME = Share;
+ 				SKIP_INSTALL = YES;
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+@@ -2552,7 +2552,7 @@
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+ 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+ 				MTL_FAST_MATH = YES;
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.ios.share;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.ios.share;
+ 				PRODUCT_NAME = Share;
+ 				SKIP_INSTALL = YES;
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+@@ -2692,8 +2692,8 @@
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+ 				OTHER_CFLAGS = "-DCORECRYPTO_DONOT_USE_TRANSPARENT_UNION=1";
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.ios;
+-				PRODUCT_NAME = ReProvision;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.ios;
++				PRODUCT_NAME = ReInstallerPro;
+ 				SDKROOT = iphoneos;
+ 				SYSTEM_HEADER_SEARCH_PATHS = "";
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+@@ -2727,8 +2727,8 @@
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+ 				OTHER_CFLAGS = "-DCORECRYPTO_DONOT_USE_TRANSPARENT_UNION=1";
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.ios;
+-				PRODUCT_NAME = ReProvision;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.ios;
++				PRODUCT_NAME = ReInstallerPro;
+ 				SDKROOT = iphoneos;
+ 				SYSTEM_HEADER_SEARCH_PATHS = "";
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+@@ -2752,8 +2752,8 @@
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 10.10;
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.macos;
+-				PRODUCT_NAME = ReProvision;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.macos;
++				PRODUCT_NAME = ReInstallerPro;
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
+ 				SDKROOT = macosx;
+ 			};
+@@ -2775,8 +2775,8 @@
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 10.10;
+-				PRODUCT_BUNDLE_IDENTIFIER = jp.soh.reprovision.macos;
+-				PRODUCT_NAME = ReProvision;
++				PRODUCT_BUNDLE_IDENTIFIER = io.evolution.reinstallerpro.macos;
++				PRODUCT_NAME = ReInstallerPro;
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
+ 				SDKROOT = macosx;
+ 			};
+@@ -2807,7 +2807,7 @@
+ 				);
+ 				INSTALL_PATH = /usr/bin;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reprovisiond";
++				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reinstallerprod";
+ 				LIBRARY_SEARCH_PATHS = (
+ 					"$(iOSOpenDevPath)/lib/**",
+ 					"$(PROJECT_DIR)/Shared/Daemon",
+@@ -2815,7 +2815,7 @@
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+ 				MACH_O_TYPE = mh_execute;
+-				PRODUCT_NAME = reprovisiond;
++				PRODUCT_NAME = reinstallerprod;
+ 				SDKROOT = iphoneos;
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+ 				VALIDATE_PRODUCT = NO;
+@@ -2848,7 +2848,7 @@
+ 				);
+ 				INSTALL_PATH = /usr/bin;
+ 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+-				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reprovisiond";
++				LD_DYLIB_INSTALL_NAME = "$(DYLIB_INSTALL_NAME_BASE:standardizepath)/reinstallerprod";
+ 				LIBRARY_SEARCH_PATHS = (
+ 					"$(iOSOpenDevPath)/lib/**",
+ 					"$(PROJECT_DIR)/Shared/Daemon",
+@@ -2856,7 +2856,7 @@
+ 					"$(PROJECT_DIR)/Shared",
+ 				);
+ 				MACH_O_TYPE = mh_execute;
+-				PRODUCT_NAME = reprovisiond;
++				PRODUCT_NAME = reinstallerprod;
+ 				SDKROOT = iphoneos;
+ 				TARGETED_DEVICE_FAMILY = "1,2";
+ 				iOSOpenDevPath = /opt/iOSOpenDev;
+diff --git a/Shared/Application Database/RPVApplication.m b/Shared/Application Database/RPVApplication.m
+index 47feadb..984eebc 100644
+--- a/Shared/Application Database/RPVApplication.m	
++++ b/Shared/Application Database/RPVApplication.m	
+@@ -130,28 +130,11 @@
+ }
+ 
+ - (NSDate *)applicationExpiryDate {
+-    if (!self.proxy) {
+-        // Date that is 2 days away.
+-        return [NSDate date];
+-    }
+-
+-    NSString *provisionPath = [[self.proxy.bundleURL path] stringByAppendingString:@"/embedded.mobileprovision"];
+-    if (![[NSFileManager defaultManager] fileExistsAtPath:provisionPath]) {
+-        NSLog(@"*** [ReProvision] :: ERROR :: No embedded.mobileprovision at %@, given bundleURL is %@", provisionPath, self.proxy.bundleURL);
+-
+-        return [NSDate date];
+-    }
+-
+-    NSDictionary *provision = [RPVApplication provisioningProfileAtPath:provisionPath];
+-    if (!provision) {
+-        return [NSDate date];
+-    }
+-
+-    if (!self._provisioningProfileReallyExists) {
+-        return [NSDate date];
+-    }
+-
+-    return [provision objectForKey:@"ExpirationDate"];
++    if (!self.proxy) return nil;
++    NSString *profilePath = [[self.proxy.bundleURL path] stringByAppendingPathComponent:@"embedded.mobileprovision"];
++    NSDictionary *profile = [RPVApplication provisioningProfileAtPath:profilePath];
++    id date = profile[@"ExpirationDate"];
++    return [date isKindOfClass:[NSDate class]] ? date : nil;
+ }
+ 
+ - (BOOL)hasEmbeddedMobileprovision {
+@@ -168,41 +151,18 @@
+ }
+ 
+ + (NSDictionary *)provisioningProfileAtPath:(NSString *)path {
+-    NSError *err;
+-    // A .mobileprovision is a PKCS#7/CMS container with bytes > 127, so reading it as
+-    // strict ASCII returns nil and the whole parse silently fails (making every app
+-    // look "expired"). ISO Latin-1 maps all 256 byte values and never fails; the
+-    // <plist> payload itself is ASCII XML, so extraction stays correct.
+-    NSString *stringContent = [NSString stringWithContentsOfFile:path encoding:NSISOLatin1StringEncoding error:&err];
+-
+-    NSString *startMarker = @"<plist";
+-    NSString *endMarker = @"</plist>";
+-
+-    NSRange startRange = [stringContent rangeOfString:startMarker];
+-    if (startRange.location == NSNotFound) {
+-        return @{};
+-    }
+-
+-    NSRange endRange = [stringContent rangeOfString:endMarker];
+-    if (endRange.location == NSNotFound) {
+-        return @{};
+-    }
+-
+-    NSInteger length = (endRange.location + endMarker.length) - startRange.location;
+-    stringContent = [stringContent substringWithRange:NSMakeRange(startRange.location, length)];
+-
+-    NSData *stringData = [stringContent dataUsingEncoding:NSUTF8StringEncoding];
+-
+-    NSError *error;
+-    NSPropertyListFormat format;
+-
+-    @try {
+-        id plist = [NSPropertyListSerialization propertyListWithData:stringData options:NSPropertyListImmutable format:&format error:&error];
+-        return plist;
+-    } @catch (NSException *e) {
+-        NSLog(@"*** ReProvision :: Failed to parse plist: %@, %@", e, stringData);
+-        return @{};
+-    }
++    if (path.length == 0) return @{};
++    NSData *cms = [NSData dataWithContentsOfFile:path options:NSDataReadingMappedIfSafe error:nil];
++    if (!cms.length) return @{};
++    NSData *open = [@"<plist" dataUsingEncoding:NSUTF8StringEncoding];
++    NSData *close = [@"</plist>" dataUsingEncoding:NSUTF8StringEncoding];
++    NSRange begin = [cms rangeOfData:open options:0 range:NSMakeRange(0, cms.length)];
++    if (begin.location == NSNotFound) return @{};
++    NSRange end = [cms rangeOfData:close options:0 range:NSMakeRange(begin.location, cms.length - begin.location)];
++    if (end.location == NSNotFound) return @{};
++    NSData *xml = [cms subdataWithRange:NSMakeRange(begin.location, NSMaxRange(end) - begin.location)];
++    id profile = [NSPropertyListSerialization propertyListWithData:xml options:NSPropertyListImmutable format:NULL error:nil];
++    return [profile isKindOfClass:[NSDictionary class]] ? profile : @{};
+ }
+ 
+ @end
+diff --git a/Shared/Application Database/RPVApplicationDatabase.m b/Shared/Application Database/RPVApplicationDatabase.m
+index 451ceb5..553b244 100644
+--- a/Shared/Application Database/RPVApplicationDatabase.m	
++++ b/Shared/Application Database/RPVApplicationDatabase.m	
+@@ -58,7 +58,9 @@ static RPVApplicationDatabase *sharedDatabase;
+         if ([[proxy teamID] isEqualToString:teamID] && ![[proxy.bundleURL path] hasPrefix:@"/Application"] && [proxy isInstalled]) {
+             RPVApplication *application = [[RPVApplication alloc] initWithApplicationProxy:proxy];
+ 
+-            [applications addObject:application];
++            if ([application hasEmbeddedMobileprovision] && [application applicationExpiryDate]) {
++                [applications addObject:application];
++            }
+         }
+     }
+ 
+@@ -136,6 +138,7 @@ static RPVApplicationDatabase *sharedDatabase;
+ 
+     for (RPVApplication *application in applications) {
+         NSDate *expiryDate = [application applicationExpiryDate];
++        if (![expiryDate isKindOfClass:[NSDate class]]) continue;
+ 
+         if ([expiryDate compare:cutoffDate] == NSOrderedAscending && beforeApplications) {
+             // expiry date is before the cutoff date.
+diff --git a/Shared/Application Database/RPVApplicationSigning.m b/Shared/Application Database/RPVApplicationSigning.m
+index a0b1ab9..9d7fd65 100644
+--- a/Shared/Application Database/RPVApplicationSigning.m	
++++ b/Shared/Application Database/RPVApplicationSigning.m	
+@@ -61,7 +61,7 @@ static RPVApplicationSigning *sharedInstance;
+ 
+     if (self) {
+         self.observers = [NSMutableArray array];
+-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_appShouldBeRemoved:) name:@"jp.soh.reprovision/appShouldBeRemoved" object:nil];
++        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_appShouldBeRemoved:) name:@"io.evolution.reinstallerpro/appShouldBeRemoved" object:nil];
+     }
+ 
+     return self;
+diff --git a/Shared/Classes/UI/RPVInstalledViewController.m b/Shared/Classes/UI/RPVInstalledViewController.m
+index 8073af2..c10b981 100644
+--- a/Shared/Classes/UI/RPVInstalledViewController.m
++++ b/Shared/Classes/UI/RPVInstalledViewController.m
+@@ -125,13 +125,13 @@
+ #endif
+ 
+     // Handle reloading data when the user has signed in.
+-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_reloadDataForUserDidSignIn:) name:@"jp.soh.reprovision.ios/userDidSignIn" object:nil];
++    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_reloadDataForUserDidSignIn:) name:@"io.evolution.reinstallerpro.ios/userDidSignIn" object:nil];
+ 
+     // Reload data when the resign threshold changes.
+-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_reloadDataForUserDidSignIn:) name:@"jp.soh.reprovision.ios/resigningThresholdDidChange" object:nil];
++    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_reloadDataForUserDidSignIn:) name:@"io.evolution.reinstallerpro.ios/resigningThresholdDidChange" object:nil];
+ 
+ #if TARGET_OS_TV
+-    [[self navigationItem] setTitle:@"Installed"];
++    [[self navigationItem] setTitle:@"Приложения"];
+ #endif
+ }
+ 
+@@ -168,8 +168,8 @@
+     self.topBackgroundGradientLayer = [CAGradientLayer layer];
+     self.topBackgroundGradientLayer.frame = CGRectZero;
+ 
+-    UIColor *startColor = [UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0];
+-    UIColor *endColor = [UIColor colorWithRed:116.0 / 255.0 green:158.0 / 255.0 blue:201.0 / 255.0 alpha:1.0];
++    UIColor *startColor = [UIColor colorWithWhite:0.0600 alpha:1];
++    UIColor *endColor = [UIColor colorWithWhite:0.1800 alpha:1];
+     self.topBackgroundGradientLayer.colors = @[(id)startColor.CGColor, (id)endColor.CGColor];
+     self.topBackgroundGradientLayer.startPoint = CGPointMake(0.75, 0.75);
+     self.topBackgroundGradientLayer.endPoint = CGPointMake(0.25, 0.25);
+@@ -180,19 +180,19 @@
+ #if !TARGET_OS_TV
+     self.mainHeaderView = [[RPVInstalledMainHeaderView alloc] initWithFrame:CGRectZero];
+     self.mainHeaderView.delegate = self;
+-    [self.mainHeaderView configureWithTitle:@"Installed"];
++    [self.mainHeaderView configureWithTitle:@"ReInstaller Pro"];
+     [self.rootScrollView addSubview:self.mainHeaderView];
+ #endif
+ 
+     // Section header for expiring apps
+ #if TARGET_OS_TV
+     self.expiringSectionHeader = [[RPVInstalledSectionHeaderViewController alloc] init];
+-    [self.expiringSectionHeader configureWithTitle:@"Expiring Soon" buttonLabel:@"Sign" section:1 andDelegate:self];
++    [self.expiringSectionHeader configureWithTitle:@"Истекают скоро" buttonLabel:@"Подписать" section:1 andDelegate:self];
+     self.expiringSectionHeader.invertColours = YES;
+     [self.rootScrollView addSubview:self.expiringSectionHeader.view];
+ #else
+     self.expiringSectionHeaderView = [[RPVInstalledSectionHeaderView alloc] initWithFrame:CGRectZero];
+-    [self.expiringSectionHeaderView configureWithTitle:@"Expiring Soon" buttonLabel:@"Sign" section:1 andDelegate:self];
++    [self.expiringSectionHeaderView configureWithTitle:@"Истекают скоро" buttonLabel:@"Подписать" section:1 andDelegate:self];
+     self.expiringSectionHeaderView.invertColours = YES;
+     [self.rootScrollView addSubview:self.expiringSectionHeaderView];
+ #endif
+@@ -219,12 +219,12 @@
+     // Section header for recent items
+ #if TARGET_OS_TV
+     self.recentSectionHeader = [[RPVInstalledSectionHeaderViewController alloc] init];
+-    [self.recentSectionHeader configureWithTitle:@"Recently Signed" buttonLabel:@"Sign" section:2 andDelegate:self];
++    [self.recentSectionHeader configureWithTitle:@"Подписаны" buttonLabel:@"Подписать" section:2 andDelegate:self];
+     self.recentSectionHeader.invertColours = NO;
+     [self.rootScrollView addSubview:self.recentSectionHeader.view];
+ #else
+     self.recentSectionHeaderView = [[RPVInstalledSectionHeaderView alloc] initWithFrame:CGRectZero];
+-    [self.recentSectionHeaderView configureWithTitle:@"Recently Signed" buttonLabel:@"Sign" section:2 andDelegate:self];
++    [self.recentSectionHeaderView configureWithTitle:@"Подписаны" buttonLabel:@"Подписать" section:2 andDelegate:self];
+     self.recentSectionHeaderView.invertColours = NO;
+     [self.rootScrollView addSubview:self.recentSectionHeaderView];
+ #endif
+@@ -248,12 +248,12 @@
+     // Section header for other apps
+ #if TARGET_OS_TV
+     self.otherApplicationsSectionHeader = [[RPVInstalledSectionHeaderViewController alloc] init];
+-    [self.otherApplicationsSectionHeader configureWithTitle:@"Other Applications" buttonLabel:@"Add" section:3 andDelegate:self];
++    [self.otherApplicationsSectionHeader configureWithTitle:@"Другие подписи" buttonLabel:@"Добавить" section:3 andDelegate:self];
+     self.otherApplicationsSectionHeader.invertColours = NO;
+     [self.rootScrollView addSubview:self.otherApplicationsSectionHeader.view];
+ #else
+     self.otherApplicationsSectionHeaderView = [[RPVInstalledSectionHeaderView alloc] initWithFrame:CGRectZero];
+-    [self.otherApplicationsSectionHeaderView configureWithTitle:@"Other Applications" buttonLabel:@"Add" section:3 andDelegate:self];
++    [self.otherApplicationsSectionHeaderView configureWithTitle:@"Другие подписи" buttonLabel:@"Добавить" section:3 andDelegate:self];
+     self.otherApplicationsSectionHeaderView.invertColours = NO;
+     self.otherApplicationsSectionHeaderView.showButton = NO;
+     [self.rootScrollView addSubview:self.otherApplicationsSectionHeaderView];
+@@ -543,9 +543,9 @@
+ 
+     for (int i = 0; i < 2; i++) {
+ #if TARGET_OS_TV
+-        LSApplicationProxy *proxy = [LSApplicationProxy applicationProxyForIdentifier:@"jp.soh.reprovision.tvos"];
++        LSApplicationProxy *proxy = [LSApplicationProxy applicationProxyForIdentifier:@"io.evolution.reinstallerpro.tvos"];
+ #else
+-        LSApplicationProxy *proxy = [LSApplicationProxy applicationProxyForIdentifier:@"jp.soh.reprovision.ios"];
++        LSApplicationProxy *proxy = [LSApplicationProxy applicationProxyForIdentifier:@"io.evolution.reinstallerpro.ios"];
+ #endif
+         RPVApplication *application = [[RPVApplication alloc] initWithApplicationProxy:proxy];
+ 
+@@ -594,7 +594,7 @@
+     if (self.expiringSoonDataSource.count > 0)
+         application = [self.expiringSoonDataSource objectAtIndex:indexPath.row];
+     else
+-        fallbackString = @"No applications are expiring soon";
++        fallbackString = @"Нет приложений с истекающей подписью";
+ 
+     [cell configureWithApplication:application fallbackDisplayName:fallbackString andExpiryDate:[application applicationExpiryDate]];
+ 
+@@ -792,7 +792,7 @@
+                                      alertWindow.rootViewController = entitlementsViewController;
+                                      alertWindow.windowLevel = UIWindowLevelStatusBar;
+                                      alertWindow.alpha = 0;
+-                                     [alertWindow setTintColor:[UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0]];
++                                     [alertWindow setTintColor:[UIColor colorWithWhite:0.0600 alpha:1]];
+ 
+                                      entitlementsViewController.titleLabel.text = @"Entitlements";
+ 
+@@ -1170,7 +1170,7 @@
+         NSMutableArray<UTType *> *types = [NSMutableArray array];
+         UTType *ipaType = [UTType typeWithFilenameExtension:@"ipa"];
+         if (ipaType) [types addObject:ipaType];
+-        UTType *exportedIpaType = [UTType typeWithIdentifier:@"jp.soh.reprovision.ipa"];
++        UTType *exportedIpaType = [UTType typeWithIdentifier:@"io.evolution.reinstallerpro.ipa"];
+         if (exportedIpaType && ![types containsObject:exportedIpaType]) [types addObject:exportedIpaType];
+         // Safety net: if neither resolved, fall back to allowing all items rather than
+         // presenting a picker that can select nothing.
+diff --git a/Shared/Classes/UI/Troubleshooting Pane/RPVTroubleshootingCertificatesViewController.m b/Shared/Classes/UI/Troubleshooting Pane/RPVTroubleshootingCertificatesViewController.m
+index af5f86c..5d23b3c 100644
+--- a/Shared/Classes/UI/Troubleshooting Pane/RPVTroubleshootingCertificatesViewController.m	
++++ b/Shared/Classes/UI/Troubleshooting Pane/RPVTroubleshootingCertificatesViewController.m	
+@@ -228,7 +228,7 @@
+                 machineName = [machineName stringByReplacingOccurrencesOfString:@"RPV- " withString:@""];
+ 
+                 if ([(NSString *)[dictionary objectForKey:@"machineName"] containsString:@"RPV"])
+-                    applicationName = @"ReProvision";
++                    applicationName = @"ReInstaller Pro";
+                 else if ([(NSString *)[dictionary objectForKey:@"machineName"] isEqualToString:@"AltStore"])
+                     applicationName = @"AltStore";
+                 else if ([(NSString *)[dictionary objectForKey:@"machineName"] containsString:@"Cydia"])
+@@ -255,7 +255,7 @@
+             cell.textLabel.textColor = [UIApplication sharedApplication].delegate.window.tintColor;
+         } else {
+             cell.textLabel.text = @"Revoke All Certificates";
+-            cell.textLabel.textColor = self.dataSource.count > 0 ? [UIColor redColor] : [UIColor colorWithRed:1.0 green:0.0 blue:0.0 alpha:0.5];
++            cell.textLabel.textColor = self.dataSource.count > 0 ? [UIColor redColor] : [UIColor colorWithWhite:0.2126 alpha:0.5];
+         }
+         cell.textLabel.textAlignment = NSTextAlignmentCenter;
+         cell.detailTextLabel.text = @"";
+diff --git a/Shared/Daemon/RPVDaemonListener.m b/Shared/Daemon/RPVDaemonListener.m
+index 8ff2d80..144d125 100644
+--- a/Shared/Daemon/RPVDaemonListener.m
++++ b/Shared/Daemon/RPVDaemonListener.m
+@@ -13,9 +13,9 @@
+ #import "RPVApplicationProtocol.h"
+ 
+ #if TARGET_OS_TV
+-#define APPLICATION_IDENTIFIER "jp.soh.reprovision.tvos"
++#define APPLICATION_IDENTIFIER "io.evolution.reinstallerpro.tvos"
+ #else
+-#define APPLICATION_IDENTIFIER "jp.soh.reprovision.ios"
++#define APPLICATION_IDENTIFIER "io.evolution.reinstallerpro.ios"
+ #endif
+ 
+ ///////////////////////////////////////////////////////////////////////////
+@@ -98,7 +98,7 @@ typedef enum : NSUInteger {
+ 
+ - (void)reloadSettings {
+     // Reload settings.
+-    NSLog(@"*** [reprovisiond] :: Reloading settings");
++    NSLog(@"*** [reinstallerprod] :: Reloading settings");
+ 
+     CFPreferencesAppSynchronize(CFSTR(APPLICATION_IDENTIFIER));
+ 
+@@ -118,7 +118,7 @@ typedef enum : NSUInteger {
+ 
+ - (void)setPreferenceKey:(NSString *)key withValue:(id)value {
+     if (!key || !value) {
+-        NSLog(@"*** [reprovisiond] :: Not setting value, as one of the arguments is null");
++        NSLog(@"*** [reinstallerprod] :: Not setting value, as one of the arguments is null");
+         return;
+     }
+ 
+@@ -159,40 +159,40 @@ typedef enum : NSUInteger {
+     NSDate *nextFireDate = [self getPreferenceKey:@"nextFireDate"];
+     NSTimeInterval nextFireInterval = [self heartbeatTimerInterval];
+ 
+-    NSLog(@"*** [reprovisiond] :: DEBUG :: Got stored fire date: %@", nextFireDate);
++    NSLog(@"*** [reinstallerprod] :: DEBUG :: Got stored fire date: %@", nextFireDate);
+ 
+     if (nextFireDate != nil) {
+         nextFireInterval = [nextFireDate timeIntervalSinceDate:[NSDate date]];
+ 
+         if (nextFireInterval < 0) {
+-            NSLog(@"*** [reprovisiond] :: DEBUG :: Fire date has been and gone whilst reprovisiond was not running!");
++            NSLog(@"*** [reinstallerprod] :: DEBUG :: Fire date has been and gone whilst reinstallerprod was not running!");
+             nextFireInterval = 5;  // seconds
+         }
+     }
+ 
+-    NSLog(@"*** [reprovisiond] :: Starting signing timer, next fire in: %f minutes", (float)nextFireInterval / 60.0);
++    NSLog(@"*** [reinstallerprod] :: Starting signing timer, next fire in: %f minutes", (float)nextFireInterval / 60.0);
+ 
+     self.signingTimer = [NSTimer timerWithTimeInterval:nextFireInterval target:self selector:@selector(signingTimerDidFire:) userInfo:nil repeats:NO];
+ 
+     if ([self trueBgResign]) {
+         [self _cancelAllWakeTimer];
+         NSDate *wakeTime = [[NSDate date] dateByAddingTimeInterval:(nextFireInterval - 10)];
+-        IOReturn ret = IOPMSchedulePowerEvent((__bridge CFDateRef)wakeTime, CFSTR("jp.soh.reprovisiond"), CFSTR(kIOPMAutoWakeOrPowerOn));
++        IOReturn ret = IOPMSchedulePowerEvent((__bridge CFDateRef)wakeTime, CFSTR("io.evolution.reinstallerpro.daemon"), CFSTR(kIOPMAutoWakeOrPowerOn));
+         if (ret == kIOReturnSuccess)
+-            NSLog(@"*** [reprovisiond] :: Successfully set wake timer");
++            NSLog(@"*** [reinstallerprod] :: Successfully set wake timer");
+         else
+-            NSLog(@"*** [reprovisiond] :: Error occured when set wake timer");
++            NSLog(@"*** [reinstallerprod] :: Error occured when set wake timer");
+ 
+         CFMutableDictionaryRef scheduleDict = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+         CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventTimeKey), (__bridge CFDateRef)[wakeTime dateByAddingTimeInterval:5]);
+-        CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventAppNameKey), CFSTR("jp.soh.reprovisiond"));
++        CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventAppNameKey), CFSTR("io.evolution.reinstallerpro.daemon"));
+         CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventUserVisible), kCFBooleanTrue);
+ 
+         ret = IOPMRequestSysWake(scheduleDict);
+         if (ret == kIOReturnSuccess)
+-            NSLog(@"*** [reprovisiond] :: Success IOPMRequestSysWake (at %@)", wakeTime);
++            NSLog(@"*** [reinstallerprod] :: Success IOPMRequestSysWake (at %@)", wakeTime);
+         else
+-            NSLog(@"*** [reprovisiond] :: occured when set sys wake %s", mach_error_string(ret));
++            NSLog(@"*** [reinstallerprod] :: occured when set sys wake %s", mach_error_string(ret));
+         CFRelease(scheduleDict);
+     }
+ 
+@@ -201,7 +201,7 @@ typedef enum : NSUInteger {
+ }
+ 
+ - (void)_restartSigningTimerWithInterval:(NSTimeInterval)interval {
+-    NSLog(@"*** [reprovisiond] :: Restarting signing timer, next fire in: %f minutes", (float)interval / 60.0);
++    NSLog(@"*** [reinstallerprod] :: Restarting signing timer, next fire in: %f minutes", (float)interval / 60.0);
+ 
+     if (self.signingTimer)
+         [self.signingTimer invalidate];
+@@ -213,22 +213,22 @@ typedef enum : NSUInteger {
+         [self _cancelAllWakeTimer];
+ 
+         NSDate *wakeTime = [[NSDate date] dateByAddingTimeInterval:(interval - 10)];
+-        IOReturn ret = IOPMSchedulePowerEvent((__bridge CFDateRef)wakeTime, CFSTR("jp.soh.reprovisiond"), CFSTR(kIOPMAutoWakeOrPowerOn));
++        IOReturn ret = IOPMSchedulePowerEvent((__bridge CFDateRef)wakeTime, CFSTR("io.evolution.reinstallerpro.daemon"), CFSTR(kIOPMAutoWakeOrPowerOn));
+         if (ret == kIOReturnSuccess)
+-            NSLog(@"*** [reprovisiond] :: Successfully set wake timer");
++            NSLog(@"*** [reinstallerprod] :: Successfully set wake timer");
+         else
+-            NSLog(@"*** [reprovisiond] :: Error occured when set wake timer");
++            NSLog(@"*** [reinstallerprod] :: Error occured when set wake timer");
+ 
+         CFMutableDictionaryRef scheduleDict = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+         CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventTimeKey), (__bridge CFDateRef)[wakeTime dateByAddingTimeInterval:5]);
+-        CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventAppNameKey), CFSTR("jp.soh.reprovisiond"));
++        CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventAppNameKey), CFSTR("io.evolution.reinstallerpro.daemon"));
+         CFDictionaryAddValue(scheduleDict, CFSTR(kIOPMPowerEventUserVisible), kCFBooleanTrue);
+ 
+         ret = IOPMRequestSysWake(scheduleDict);
+         if (ret == kIOReturnSuccess)
+-            NSLog(@"*** [reprovisiond] :: Success IOPMRequestSysWake (at %@)", wakeTime);
++            NSLog(@"*** [reinstallerprod] :: Success IOPMRequestSysWake (at %@)", wakeTime);
+         else
+-            NSLog(@"*** [reprovisiond] :: occured when set sys wake %s", mach_error_string(ret));
++            NSLog(@"*** [reinstallerprod] :: occured when set sys wake %s", mach_error_string(ret));
+         CFRelease(scheduleDict);
+     }
+ 
+@@ -247,7 +247,7 @@ typedef enum : NSUInteger {
+         for (i = 0; i < count; i++) {
+             CFDictionaryRef dict = (CFDictionaryRef)CFArrayGetValueAtIndex(events, i);
+             CFStringRef id = (CFStringRef)CFDictionaryGetValue(dict, CFSTR(kIOPMPowerEventAppNameKey));
+-            if (CFEqual(id, CFSTR("jp.soh.reprovisiond"))) {
++            if (CFEqual(id, CFSTR("io.evolution.reinstallerpro.daemon"))) {
+                 CFDateRef EventTime = (CFDateRef)CFDictionaryGetValue(dict, CFSTR(kIOPMPowerEventTimeKey));
+                 CFStringRef EventType = (CFStringRef)CFDictionaryGetValue(dict, CFSTR(kIOPMPowerEventTypeKey));
+                 IOReturn ret = IOPMCancelScheduledPowerEvent(EventTime, id, EventType);
+@@ -290,16 +290,16 @@ typedef enum : NSUInteger {
+     // Do checks for Low Power Mode stuff.
+     BOOL isInLPM = [[NSProcessInfo processInfo] isLowPowerModeEnabled];
+     if (isInLPM && ![self canSignInLowPowerMode]) {
+-        NSLog(@"*** [reprovisiond] :: Signing skipped: in Low Power Mode, and user set to not sign.");
++        NSLog(@"*** [reinstallerprod] :: Signing skipped: in Low Power Mode, and user set to not sign.");
+         return;
+     }
+ 
+     if (![self shouldAutomaticallyResign]) {
+-        NSLog(@"*** [reprovisiond] :: Signing skipped: user disabled automatic re-signing.");
++        NSLog(@"*** [reinstallerprod] :: Signing skipped: user disabled automatic re-signing.");
+         return;
+     }
+ 
+-    NSLog(@"*** [reprovisiond] :: Signing timer fired: update now");
++    NSLog(@"*** [reinstallerprod] :: Signing timer fired: update now");
+     [self _initiateNewSigningRoutine];
+ 
+     // Restart the timer with the full duration.
+@@ -309,19 +309,19 @@ typedef enum : NSUInteger {
+ - (void)_initiateNewSigningRoutine {
+     // Launch our companion app backgrounded, and update the notification flag for it to
+     // then initiate signing.
+-    NSLog(@"*** [reprovisiond] :: Starting new background signing routine.");
++    NSLog(@"*** [reinstallerprod] :: Starting new background signing routine.");
+     [self _launchApplicationBackgroundedWithNotification:kNewSigningRoutine];
+ }
+ 
+ - (void)_initiateApplicationCheckForCredentials {
+     // Launch our companion app backgrounded, and update the notification flag for it to
+     // then initiate credential checks..
+-    NSLog(@"*** [reprovisiond] :: Requesting application to check login credentials.");
++    NSLog(@"*** [reinstallerprod] :: Requesting application to check login credentials.");
+     [self _launchApplicationBackgroundedWithNotification:kCheckForCredentials];
+ }
+ 
+ - (void)_showApplicationNotificationForQueuedUpdate {
+-    NSLog(@"*** [reprovisiond] :: Requesting application to notify users of a queued update.");
++    NSLog(@"*** [reinstallerprod] :: Requesting application to notify users of a queued update.");
+     [self _launchApplicationBackgroundedWithNotification:kShowQueuedUpdate];
+ }
+ 
+@@ -332,7 +332,7 @@ typedef enum : NSUInteger {
+         // Error occured in launch.
+ #if TARGET_OS_SIMULATOR
+ #else
+-        NSLog(@"*** [reprovisiond] :: Error launching application: %@", SBSApplicationLaunchingErrorString(result));
++        NSLog(@"*** [reinstallerprod] :: Error launching application: %@", SBSApplicationLaunchingErrorString(result));
+ #endif
+     }
+ 
+@@ -366,7 +366,7 @@ typedef enum : NSUInteger {
+ }
+ 
+ - (void)remoteObjectProxyErrorHandler:(RPVApplicationNotification)notification {
+-    NSLog(@"*** reprovisiond :: Queuing notification %lu until connection is established", (unsigned long)notification);
++    NSLog(@"*** reinstallerprod :: Queuing notification %lu until connection is established", (unsigned long)notification);
+     // Drop the message onto a queue, and go from there
+     if (!self.pendingXpcConnectionQueue)
+         self.pendingXpcConnectionQueue = [NSMutableArray array];
+@@ -394,7 +394,7 @@ typedef enum : NSUInteger {
+ 
+     int result = SBSLaunchApplicationWithIdentifierAndLaunchOptions(CFSTR(APPLICATION_IDENTIFIER), (__bridge CFDictionaryRef)(launchOptions), 1);
+ 
+-    NSLog(@"*** [reprovisiond] :: Launched application with result: %d", result);
++    NSLog(@"*** [reinstallerprod] :: Launched application with result: %d", result);
+     if (result == 0 && servicePid == 0) {
+         // Aquire assertion now that we're launched.
+         [self _aquireApplicationBackgroundAssertion];
+@@ -412,30 +412,30 @@ typedef enum : NSUInteger {
+     SBSProcessIDForDisplayIdentifier(CFSTR(APPLICATION_IDENTIFIER), &servicePid);
+ 
+     if (servicePid != 0) {
+-        NSLog(@"*** [reprovisiond] :: Aquiring background assertion");
++        NSLog(@"*** [reinstallerprod] :: Aquiring background assertion");
+ 
+         __weak RPVDaemonListener *weakSelf = self;
+ 
+         self.applicationBackgroundAssertion = [[BKSProcessAssertion alloc] initWithPID:servicePid flags:(BKSProcessAssertionFlagPreventSuspend | BKSProcessAssertionFlagAllowIdleSleep) reason:BKSProcessAssertionReasonFinishTask name:@APPLICATION_IDENTIFIER withHandler:^(BOOL success) {
+             if (success) {
+                 // Need to do anything here?
+-                NSLog(@"*** [reprovisiond] :: Did aquire background assertion");
++                NSLog(@"*** [reinstallerprod] :: Did aquire background assertion");
+ 
+                 // Start the fallback timer for removing the assertion.
+                 weakSelf.assertionFallbackTimer = [NSTimer scheduledTimerWithTimeInterval:60 target:weakSelf selector:@selector(_assertionFallbackDidFire:) userInfo:nil repeats:NO];
+             } else {
+-                NSLog(@"*** [reprovisiond] :: Failed to aquire background assertion");
++                NSLog(@"*** [reinstallerprod] :: Failed to aquire background assertion");
+             }
+         }];
+     } else {
+         // No PID!
+-        NSLog(@"*** [reprovisiond] :: Could not find application's PID, might be first launch.");
++        NSLog(@"*** [reinstallerprod] :: Could not find application's PID, might be first launch.");
+     }
+ #endif
+ }
+ 
+ - (void)_assertionFallbackDidFire:(id)sender {
+-    NSLog(@"*** [reprovisiond] :: Background assertion fallback did fire.");
++    NSLog(@"*** [reinstallerprod] :: Background assertion fallback did fire.");
+     [self _releaseApplicationBackgroundAssertion];
+ }
+ 
+@@ -443,7 +443,7 @@ typedef enum : NSUInteger {
+ #if TARGET_OS_SIMULATOR
+     return;
+ #else
+-    NSLog(@"*** [reprovisiond] :: Releasing background assertion");
++    NSLog(@"*** [reinstallerprod] :: Releasing background assertion");
+ 
+     if (self.assertionFallbackTimer) {
+         [self.assertionFallbackTimer invalidate];
+@@ -457,7 +457,7 @@ typedef enum : NSUInteger {
+ 
+ - (void)sb_didFinishLaunchingNotification {
+     // Give the user a notification if they need to sign in to ReProvision after a respring/restart
+-    NSLog(@"*** [reprovisiond] :: SpringBoard did start launching.");
++    NSLog(@"*** [reinstallerprod] :: SpringBoard did start launching.");
+ 
+     // Setup state for new SpringBoard launch
+     self.springboardDidLaunchSeen = YES;
+@@ -466,7 +466,7 @@ typedef enum : NSUInteger {
+ 
+ - (void)sb_didUIUnlockNotification {
+     // Start a signing routine since we had one trigger whilst locked.
+-    NSLog(@"*** [reprovisiond] :: Device was unlocked.");
++    NSLog(@"*** [reinstallerprod] :: Device was unlocked.");
+ 
+     //    self.uiLockState = NO;
+ 
+@@ -484,7 +484,7 @@ typedef enum : NSUInteger {
+     if (self.springboardDidLaunchSeen) {
+         self.springboardDidLaunchSeen = NO;
+ 
+-        NSLog(@"*** [reprovisiond] :: Checking credentials after reaching a sane point since SpringBoard launched.");
++        NSLog(@"*** [reinstallerprod] :: Checking credentials after reaching a sane point since SpringBoard launched.");
+         [self _initiateApplicationCheckForCredentials];
+     }
+ }
+@@ -493,7 +493,7 @@ typedef enum : NSUInteger {
+     self.displayState = state > 0;
+ 
+     if (state > 0) {
+-        NSLog(@"*** [reprovisiond] :: Display turned on");
++        NSLog(@"*** [reinstallerprod] :: Display turned on");
+ 
+         // Restarting timer as needed.
+         {
+@@ -501,20 +501,20 @@ typedef enum : NSUInteger {
+             NSTimeInterval nextFireInterval = [nextFireDate timeIntervalSinceDate:[NSDate date]];
+ 
+             if (nextFireInterval <= 5) {  // seconds
+-                NSLog(@"*** [reprovisiond] :: DEBUG :: Timer would have (or is about to) expire, so requesting signing checks");
++                NSLog(@"*** [reinstallerprod] :: DEBUG :: Timer would have (or is about to) expire, so requesting signing checks");
+                 NSLog(@"state: %i / nextFireDate: %@ / nextFireInterval: %f", state, nextFireDate, nextFireInterval);
+                 [self signingTimerDidFire:nil];
+             } else {
+                 // Restart the timer for this remaining interval
+-                NSLog(@"*** [reprovisiond] :: DEBUG :: Restarting signing timer due to wake, with interval: %f minutes", (float)nextFireInterval / 60.0);
++                NSLog(@"*** [reinstallerprod] :: DEBUG :: Restarting signing timer due to wake, with interval: %f minutes", (float)nextFireInterval / 60.0);
+                 [self _restartSigningTimerWithInterval:nextFireInterval];
+             }
+         }
+     } else {
+-        NSLog(@"*** [reprovisiond] :: Display turned off");
++        NSLog(@"*** [reinstallerprod] :: Display turned off");
+ 
+         // Stopping timer. If it fires when off, well, likely nothing happens due to be being in deep sleep
+-        NSLog(@"*** [reprovisiond] :: DEBUG :: Stopping signing timer due to sleep");
++        NSLog(@"*** [reinstallerprod] :: DEBUG :: Stopping signing timer due to sleep");
+         [self.signingTimer invalidate];
+     }
+ }
+@@ -525,7 +525,7 @@ typedef enum : NSUInteger {
+ 
+ - (BOOL)listener:(NSXPCListener *)listener shouldAcceptNewConnection:(NSXPCConnection *)newConnection {
+     // Configure bi-directional communication
+-    NSLog(@"*** [reprovisiond] :: shouldAcceptNewConnection recieved.");
++    NSLog(@"*** [reinstallerprod] :: shouldAcceptNewConnection recieved.");
+ 
+     [newConnection setExportedInterface:[NSXPCInterface interfaceWithProtocol:@protocol(RPVDaemonProtocol)]];
+     [newConnection setExportedObject:self];
+@@ -536,12 +536,12 @@ typedef enum : NSUInteger {
+     // When it is e.g. killed, then the invalidation handler is called
+     __weak RPVDaemonListener *weakSelf = self;
+     self.xpcConnection.interruptionHandler = ^{
+-        NSLog(@"*** reprovisiond :: Interruption handler called");
++        NSLog(@"*** reinstallerprod :: Interruption handler called");
+         [weakSelf.xpcConnection invalidate];
+         weakSelf.xpcConnection = nil;
+     };
+     self.xpcConnection.invalidationHandler = ^{
+-        NSLog(@"*** reprovisiond :: Invalidation handler called");
++        NSLog(@"*** reinstallerprod :: Invalidation handler called");
+         [weakSelf.xpcConnection invalidate];
+         weakSelf.xpcConnection = nil;
+     };
+@@ -554,13 +554,13 @@ typedef enum : NSUInteger {
+ 
+ - (void)applicationDidLaunch {
+     if (!self.pendingXpcConnectionQueue || self.pendingXpcConnectionQueue.count == 0) {
+-        NSLog(@"*** reprovisiond :: No pending notifications");
++        NSLog(@"*** reinstallerprod :: No pending notifications");
+         [self _releaseApplicationBackgroundAssertion];
+ 
+         return;
+     }
+ 
+-    NSLog(@"*** reprovisiond :: Forwarding pending notifications");
++    NSLog(@"*** reinstallerprod :: Forwarding pending notifications");
+ 
+     for (NSNumber *number in self.pendingXpcConnectionQueue) {
+         RPVApplicationNotification notification = [number intValue];
+@@ -586,20 +586,20 @@ typedef enum : NSUInteger {
+ //////////////////////////////////////////////////////////////////////////
+ 
+ - (void)applicationDidFinishTask {
+-    NSLog(@"*** [reprovisiond] :: applicationDidFinishTask recieved.");
++    NSLog(@"*** [reinstallerprod] :: applicationDidFinishTask recieved.");
+ 
+     [self _releaseApplicationBackgroundAssertion];
+ }
+ 
+ - (void)applicationRequestsDebuggingBackgroundSigning {
+-    NSLog(@"*** [reprovisiond] :: applicationRequestsDebuggingBackgroundSigning recieved.");
++    NSLog(@"*** [reinstallerprod] :: applicationRequestsDebuggingBackgroundSigning recieved.");
+ 
+     // Start a new background routine now.
+     [self _initiateNewSigningRoutine];
+ }
+ 
+ - (void)applicationRequestsPreferencesUpdate {
+-    NSLog(@"*** [reprovisiond] :: applicationRequestsPreferencesUpdate recieved.");
++    NSLog(@"*** [reinstallerprod] :: applicationRequestsPreferencesUpdate recieved.");
+ 
+     // Update our internal preferences from NSUserDefaults' shared suite.
+     NSTimeInterval oldInterval = [self heartbeatTimerInterval];
+@@ -612,7 +612,7 @@ typedef enum : NSUInteger {
+ }
+ 
+ - (void)copyFileAtPath:(NSString *)srcPath toPath:(NSString *)dstPath withReply:(void (^)(BOOL success))reply {
+-    NSLog(@"*** [reprovisiond] :: copyFileAtPath recieved: %@ -> %@", srcPath, dstPath);
++    NSLog(@"*** [reinstallerprod] :: copyFileAtPath recieved: %@ -> %@", srcPath, dstPath);
+ 
+     if (srcPath.length == 0 || dstPath.length == 0) {
+         reply(NO);
+@@ -634,7 +634,7 @@ typedef enum : NSUInteger {
+     NSError *err = nil;
+     BOOL ok = [fm copyItemAtPath:srcPath toPath:dstPath error:&err];
+     if (!ok) {
+-        NSLog(@"*** [reprovisiond] :: copyFileAtPath failed: %@", err);
++        NSLog(@"*** [reinstallerprod] :: copyFileAtPath failed: %@", err);
+         reply(NO);
+         return;
+     }
+diff --git a/Shared/Daemon/entitlements.plist b/Shared/Daemon/entitlements.plist
+index 96a64d4..806ceb5 100644
+--- a/Shared/Daemon/entitlements.plist
++++ b/Shared/Daemon/entitlements.plist
+@@ -9,16 +9,16 @@
+ 	<key>com.apple.private.skip-library-validation</key>
+ 	<true/>
+ 	<key>application-identifier</key>
+-	<string>AAAAAAAAAA.jp.soh.reprovisiond</string>
++	<string>AAAAAAAAAA.io.evolution.reinstallerpro.daemon</string>
+ 	<key>com.apple.developer.team-identifier</key>
+ 	<string>AAAAAAAAAA</string>
+ 	<key>com.apple.security.application-groups</key>
+ 	<array>
+-		<string>group.jp.soh.reprovision.ios</string>
++		<string>group.io.evolution.reinstallerpro.ios</string>
+ 	</array>
+ 	<key>keychain-access-groups</key>
+ 	<array>
+-		<string>AAAAAAAAAA.jp.soh.reprovision.ios</string>
++		<string>AAAAAAAAAA.io.evolution.reinstallerpro.ios</string>
+ 	</array>
+ 	<key>com.apple.backboardd.launchapplications</key>
+ 	<true/>
+diff --git a/Shared/Daemon/main.mm b/Shared/Daemon/main.mm
+index 02ed9e2..40c42b7 100755
+--- a/Shared/Daemon/main.mm
++++ b/Shared/Daemon/main.mm
+@@ -15,7 +15,7 @@
+ int main(int argc, const char *argv[]) {
+     setuid(0);
+ 
+-    NSLog(@"*** [reprovisiond] :: Loading up daemon.");
++    NSLog(@"*** [reinstallerprod] :: Loading up daemon.");
+ 
+     // initialize our daemon
+     RPVDaemonListener *daemon = [[RPVDaemonListener alloc] init];
+@@ -24,7 +24,7 @@ int main(int argc, const char *argv[]) {
+     // Bypass compiler prohibited errors
+     Class NSXPCListenerClass = NSClassFromString(@"NSXPCListener");
+ 
+-    NSXPCListener *listener = [[NSXPCListenerClass alloc] initWithMachServiceName:@"jp.soh.reprovisiond"];
++    NSXPCListener *listener = [[NSXPCListenerClass alloc] initWithMachServiceName:@"io.evolution.reinstallerpro.daemon"];
+     listener.delegate = daemon;
+     [listener resume];
+ 
+diff --git a/Shared/entitlements.xml b/Shared/entitlements.xml
+index 019047c..8909a83 100644
+--- a/Shared/entitlements.xml
++++ b/Shared/entitlements.xml
+@@ -51,19 +51,19 @@
+     <true/>
+ 
+     <key>application-identifier</key>
+-    <string>AAAAAAAAAA.jp.soh.reprovision.ios</string>
++    <string>AAAAAAAAAA.io.evolution.reinstallerpro.ios</string>
+ 
+     <key>com.apple.developer.team-identifier</key>
+     <string>AAAAAAAAAA</string>
+ 
+     <key>com.apple.security.application-groups</key>
+     <array>
+-      <string>group.jp.soh.reprovision.ios</string>
++      <string>group.io.evolution.reinstallerpro.ios</string>
+     </array>
+ 
+     <key>keychain-access-groups</key>
+     <array>
+-      <string>AAAAAAAAAA.jp.soh.reprovision.ios</string>
++      <string>AAAAAAAAAA.io.evolution.reinstallerpro.ios</string>
+     </array>
+ 
+     <key>com.apple.localnotification.schedulingproxy</key>
+@@ -83,7 +83,7 @@
+ 
+     <key>com.apple.developer.icloud-container-identifiers</key>
+     <array>
+-      <string>iCloud.jp.soh.reprovision.ios</string>
++      <string>iCloud.io.evolution.reinstallerpro.ios</string>
+     </array>
+ 
+     <key>com.apple.security.iokit-user-client-class</key>
+diff --git a/Shared/libProvision/EEBackend.m b/Shared/libProvision/EEBackend.m
+index 4790687..ca1d559 100644
+--- a/Shared/libProvision/EEBackend.m
++++ b/Shared/libProvision/EEBackend.m
+@@ -167,7 +167,7 @@
+             NSMutableDictionary *userInfo = [NSMutableDictionary dictionary];
+             [userInfo setObject:applicationId forKey:@"bundleIdentifier"];
+ 
+-            [[NSNotificationCenter defaultCenter] postNotificationName:@"jp.soh.reprovision/appShouldBeRemoved" object:nil userInfo:userInfo];
++            [[NSNotificationCenter defaultCenter] postNotificationName:@"io.evolution.reinstallerpro/appShouldBeRemoved" object:nil userInfo:userInfo];
+         }
+     }
+ 
+diff --git a/Shared/libProvision/Provisioning/EEProvisioning.mm b/Shared/libProvision/Provisioning/EEProvisioning.mm
+index 2acc756..fe8bfc9 100644
+--- a/Shared/libProvision/Provisioning/EEProvisioning.mm
++++ b/Shared/libProvision/Provisioning/EEProvisioning.mm
+@@ -304,8 +304,8 @@
+           */
+ 
+         NSString *privateKeyAccount = @"privateKey";
+-        NSString *privateKey = [SAMKeychain passwordForService:@"jp.soh.reprovision" account:privateKeyAccount];
+-        NSString *privateKeyAssociatedTeamID = [SAMKeychain passwordForService:@"jp.soh.reprovision" account:@"privateKeyTeamID"];
++        NSString *privateKey = [SAMKeychain passwordForService:@"io.evolution.reinstallerpro" account:privateKeyAccount];
++        NSString *privateKeyAssociatedTeamID = [SAMKeychain passwordForService:@"io.evolution.reinstallerpro" account:@"privateKeyTeamID"];
+ 
+         BOOL hasValidCertificate = NO;
+         NSDate *now = [NSDate date];
+@@ -380,8 +380,8 @@
+ 
+                         // Store new private key into the keychain for future usage.
+                         NSString *privateKeyAccount = @"privateKey";
+-                        [SAMKeychain setPassword:privateKey forService:@"jp.soh.reprovision" account:privateKeyAccount];
+-                        [SAMKeychain setPassword:[[EEAppleServices sharedInstance] currentTeamID] forService:@"jp.soh.reprovision" account:@"privateKeyTeamID"];
++                        [SAMKeychain setPassword:privateKey forService:@"io.evolution.reinstallerpro" account:privateKeyAccount];
++                        [SAMKeychain setPassword:[[EEAppleServices sharedInstance] currentTeamID] forService:@"io.evolution.reinstallerpro" account:@"privateKeyTeamID"];
+ 
+                         // Read certificate from result, and pass back to caller with the private key too.
+                         completionHandler(nil, privateKey, certificate);
+@@ -407,8 +407,8 @@
+ 
+                                                // Store new private key into the keychain for future usage.
+                                                NSString *privateKeyAccount = @"privateKey";
+-                                               [SAMKeychain setPassword:privateKey forService:@"jp.soh.reprovision" account:privateKeyAccount];
+-                                               [SAMKeychain setPassword:[[EEAppleServices sharedInstance] currentTeamID] forService:@"jp.soh.reprovision" account:@"privateKeyTeamID"];
++                                               [SAMKeychain setPassword:privateKey forService:@"io.evolution.reinstallerpro" account:privateKeyAccount];
++                                               [SAMKeychain setPassword:[[EEAppleServices sharedInstance] currentTeamID] forService:@"io.evolution.reinstallerpro" account:@"privateKeyTeamID"];
+ 
+                                                // Read certificate from result, and pass back to caller with the private key too.
+                                                completionHandler(nil, privateKey, certificate);
+@@ -433,10 +433,10 @@
+ 
+ - (NSString *)_identifierForCurrentMachine {
+     // We're using a persistent UUID here, not a UDID or anything.
+-    NSString *uuid = [SAMKeychain passwordForService:@"jp.soh.reprovision" account:@"uuid"];
++    NSString *uuid = [SAMKeychain passwordForService:@"io.evolution.reinstallerpro" account:@"uuid"];
+     if (!uuid || [uuid isEqualToString:@""]) {
+         uuid = [[NSUUID UUID] UUIDString];
+-        [SAMKeychain setPassword:uuid forService:@"jp.soh.reprovision" account:@"uuid"];
++        [SAMKeychain setPassword:uuid forService:@"io.evolution.reinstallerpro" account:@"uuid"];
+     }
+     return uuid;
+ }
+diff --git a/iOS/Account/RPVAccountFinalController.m b/iOS/Account/RPVAccountFinalController.m
+index 362f54d..2bbb15b 100644
+--- a/iOS/Account/RPVAccountFinalController.m
++++ b/iOS/Account/RPVAccountFinalController.m
+@@ -237,7 +237,7 @@
+     });
+ 
+     // Notify throughout the app that the user did sign in.
+-    [[NSNotificationCenter defaultCenter] postNotificationName:@"jp.soh.reprovision.ios/userDidSignIn" object:nil];
++    [[NSNotificationCenter defaultCenter] postNotificationName:@"io.evolution.reinstallerpro.ios/userDidSignIn" object:nil];
+ }
+ 
+ - (IBAction)_dismissAccountModal:(id)sender {
+@@ -274,7 +274,7 @@
+         machineName = [machineName stringByReplacingOccurrencesOfString:@"RPV- " withString:@""];
+ 
+         if ([(NSString *)[dictionary objectForKey:@"machineName"] containsString:@"RPV"])
+-            applicationName = @"ReProvision";
++            applicationName = @"ReInstaller Pro";
+         else if ([(NSString *)[dictionary objectForKey:@"machineName"] isEqualToString:@"AltStore"])
+             applicationName = @"AltStore";
+         else if ([(NSString *)[dictionary objectForKey:@"machineName"] containsString:@"Cydia"]) {
+diff --git a/iOS/AppDelegate.m b/iOS/AppDelegate.m
+index b599d53..1515f10 100644
+--- a/iOS/AppDelegate.m
++++ b/iOS/AppDelegate.m
+@@ -43,10 +43,10 @@
+ // the app bundle location so we don't hardcode a single prefix.
+ static BOOL RPVIsInstalledViaDpkg(void) {
+     NSFileManager *fm = [NSFileManager defaultManager];
+-    NSString *listName = @"jp.soh.reprovision.list";
++    NSString *listName = @"io.evolution.reinstallerpro.list";
+ 
+     // Derive jailbreak root from the bundle path, e.g.
+-    // /var/jb/Applications/ReProvision.app -> /var/jb
++    // /var/jb/Applications/ReInstallerPro.app -> /var/jb
+     NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
+     NSString *jbRoot = @"";
+     NSRange appsRange = [bundlePath rangeOfString:@"/Applications/" options:NSBackwardsSearch];
+@@ -127,7 +127,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+     [SAMKeychain setAccessibilityType:kSecAttrAccessibleAfterFirstUnlock];
+ 
+     // Tint colour
+-    [self.window setTintColor:[UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0]];
++    [self.window setTintColor:[UIColor blackColor]];
+ 
+     // Stuff for RMessage (iOS 9 only)
+     [[RMessageView appearance] setMessageIcon:[UIImage imageNamed:@"notifIcon"]];
+@@ -252,7 +252,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+ - (void)_cleanupSharedInboxItemAtURL:(NSURL *)url {
+     if (![url isFileURL]) return;
+ 
+-    NSURL *container = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:@"group.jp.soh.reprovision.ios"];
++    NSURL *container = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:@"group.io.evolution.reinstallerpro.ios"];
+     if (!container) return;
+ 
+     NSString *inboxPath = [[container URLByAppendingPathComponent:@"Inbox" isDirectory:YES] path];
+@@ -277,7 +277,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+         // an empty popup that crashes on install.
+         if ([[ipaApplication bundleIdentifier] length] == 0) {
+             [[RPVNotificationManager sharedInstance] sendNotificationWithTitle:@"Couldn't read IPA"
+-                                                                          body:@"Failed to read this .ipa - it may not be accessible from the share sheet. Try the Add button inside ReProvision instead."
++                                                                          body:@"Failed to read this .ipa - it may not be accessible from the share sheet. Try the Add button inside ReInstaller Pro instead."
+                                                                 isDebugMessage:NO
+                                                              andNotificationID:nil];
+             return;
+@@ -396,7 +396,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+ //////////////////////////////////////////////////////////////////////////////////
+ 
+ - (void)applicationSigningDidStart {
+-    [[NSNotificationCenter defaultCenter] postNotificationName:@"jp.soh.reprovision/signingInProgress" object:nil];
++    [[NSNotificationCenter defaultCenter] postNotificationName:@"io.evolution.reinstallerpro/signingInProgress" object:nil];
+     NSLog(@"Started signing...");
+ }
+ 
+@@ -409,7 +409,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+     [userInfo setObject:bundleIdentifier forKey:@"bundleIdentifier"];
+     [userInfo setObject:[NSNumber numberWithInt:percent] ?: @0 forKey:@"percent"];
+ 
+-    [[NSNotificationCenter defaultCenter] postNotificationName:@"jp.soh.reprovision/signingUpdate" object:nil userInfo:userInfo];
++    [[NSNotificationCenter defaultCenter] postNotificationName:@"io.evolution.reinstallerpro/signingUpdate" object:nil userInfo:userInfo];
+ 
+     NSString *applicationName = [[[RPVApplicationDatabase sharedInstance] getApplicationContainsBundleIdentifier:bundleIdentifier] applicationName];
+ 
+@@ -455,13 +455,13 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+         [userInfo setObject:bundleIdentifier forKey:@"bundleIdentifier"];
+         [userInfo setObject:[NSNumber numberWithInt:100] forKey:@"percent"];
+ 
+-        [[NSNotificationCenter defaultCenter] postNotificationName:@"jp.soh.reprovision/signingUpdate" object:nil userInfo:userInfo];
++        [[NSNotificationCenter defaultCenter] postNotificationName:@"io.evolution.reinstallerpro/signingUpdate" object:nil userInfo:userInfo];
+     }
+ }
+ 
+ - (void)applicationSigningCompleteWithError:(NSError *)error {
+     NSLog(@"Completed signing, with error: %@", error);
+-    [[NSNotificationCenter defaultCenter] postNotificationName:@"jp.soh.reprovision/signingComplete" object:nil];
++    [[NSNotificationCenter defaultCenter] postNotificationName:@"io.evolution.reinstallerpro/signingComplete" object:nil];
+ 
+     // Display any errors if needed.
+     if (error) {
+@@ -572,7 +572,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+         self.daemonConnection = nil;
+     }
+ 
+-    self.daemonConnection = [[NSXPCConnection alloc] initWithMachServiceName:@"jp.soh.reprovisiond"];
++    self.daemonConnection = [[NSXPCConnection alloc] initWithMachServiceName:@"io.evolution.reinstallerpro.daemon"];
+     self.daemonConnection.remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(RPVDaemonProtocol)];
+ 
+     self.daemonConnection.exportedInterface = [NSXPCInterface interfaceWithProtocol:@protocol(RPVApplicationProtocol)];
+@@ -627,7 +627,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+     }
+ 
+     // That's not good...
+-    UIAlertController *av = [UIAlertController alertControllerWithTitle:@"Error" message:@"Could not connect to daemon; automatic background signing is disabled.\n\nPlease reinstall ReProvision, or reboot your device." preferredStyle:UIAlertControllerStyleAlert];
++    UIAlertController *av = [UIAlertController alertControllerWithTitle:@"Error" message:@"Could not connect to daemon; automatic background signing is disabled.\n\nPlease reinstall ReInstaller Pro, or reboot your device." preferredStyle:UIAlertControllerStyleAlert];
+ 
+     UIAlertAction *action = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleCancel handler:^(UIAlertAction *_Nonnull action){
+     }];
+@@ -684,7 +684,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+         ![RPVResources getPassword] ||
+         [[RPVResources getPassword] isEqualToString:@""] ||
+         ![[RPVResources getCredentialsVersion] isEqualToString:CURRENT_CREDENTIALS_VERSION]) {
+-        [[RPVNotificationManager sharedInstance] sendNotificationWithTitle:@"Login Required" body:@"Tap to login to ReProvision. This is needed to re-sign applications." isDebugMessage:NO isUrgentMessage:YES andNotificationID:@"login"];
++        [[RPVNotificationManager sharedInstance] sendNotificationWithTitle:@"Login Required" body:@"Tap to login to ReInstaller Pro. This is needed to re-sign applications." isDebugMessage:NO isUrgentMessage:YES andNotificationID:@"login"];
+ 
+         // Ask to remove our process assertion 5 seconds later, so that we can assume any notifications
+         // have been scheduled.
+diff --git a/iOS/Application Detail Pane/RPVApplicationDetailController.m b/iOS/Application Detail Pane/RPVApplicationDetailController.m
+index 2362532..c73af70 100644
+--- a/iOS/Application Detail Pane/RPVApplicationDetailController.m	
++++ b/iOS/Application Detail Pane/RPVApplicationDetailController.m	
+@@ -97,7 +97,7 @@
+         self.lockWhenInstalling = NO;
+ 
+         // Signing Notifications.
+-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"jp.soh.reprovision/signingUpdate" object:nil];
++        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"io.evolution.reinstallerpro/signingUpdate" object:nil];
+     }
+ 
+     return self;
+@@ -271,8 +271,8 @@
+     gradient.frame = self.signingButton.bounds;
+     gradient.cornerRadius = self.signingButton.layer.cornerRadius;
+ 
+-    UIColor *startColor = [UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0];
+-    UIColor *endColor = [UIColor colorWithRed:116.0 / 255.0 green:158.0 / 255.0 blue:201.0 / 255.0 alpha:1.0];
++    UIColor *startColor = [UIColor colorWithWhite:0.0600 alpha:1];
++    UIColor *endColor = [UIColor colorWithWhite:0.1800 alpha:1];
+     gradient.colors = @[(id)startColor.CGColor, (id)endColor.CGColor];
+     gradient.startPoint = CGPointMake(1.0, 0.5);
+     gradient.endPoint = CGPointMake(0.0, 0.5);
+@@ -552,7 +552,7 @@
+                                  alertWindow.rootViewController = entitlementsViewController;
+                                  alertWindow.windowLevel = UIWindowLevelStatusBar;
+                                  alertWindow.alpha = 0;
+-                                 [alertWindow setTintColor:[UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0]];
++                                 [alertWindow setTintColor:[UIColor colorWithWhite:0.0600 alpha:1]];
+ 
+                                  entitlementsViewController.titleLabel.text = @"Entitlements";
+ 
+@@ -580,7 +580,7 @@
+                                          [self _userDidTapCloseButton:nil];
+                                          [doneAlertVC dismissViewControllerAnimated:YES completion:nil];
+                                      });
+-                                     [[NSNotificationCenter defaultCenter] postNotification:[NSNotification notificationWithName:@"jp.soh.reprovision.ios/resigningThresholdDidChange" object:nil]];  // Fake notification to update table
++                                     [[NSNotificationCenter defaultCenter] postNotification:[NSNotification notificationWithName:@"io.evolution.reinstallerpro.ios/resigningThresholdDidChange" object:nil]];  // Fake notification to update table
+                                  } else {
+                                      // Error
+                                      UIAlertController *errorAlertVC = [UIAlertController alertControllerWithTitle:nil
+@@ -632,7 +632,7 @@
+                                  alertWindow.rootViewController = entitlementsViewController;
+                                  alertWindow.windowLevel = UIWindowLevelStatusBar;
+                                  alertWindow.alpha = 0;
+-                                 [alertWindow setTintColor:[UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0]];
++                                 [alertWindow setTintColor:[UIColor colorWithWhite:0.0600 alpha:1]];
+ 
+                                  entitlementsViewController.titleLabel.text = @"Entitlements";
+ 
+diff --git a/iOS/Base.lproj/LaunchScreen.storyboard b/iOS/Base.lproj/LaunchScreen.storyboard
+index b156484..f09c908 100644
+--- a/iOS/Base.lproj/LaunchScreen.storyboard
++++ b/iOS/Base.lproj/LaunchScreen.storyboard
+@@ -31,7 +31,7 @@
+                                 </constraints>
+                             </imageView>
+                         </subviews>
+-                        <color key="backgroundColor" red="0.57647058823529407" green="0.38823529411764707" blue="0.81176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
++                        <color key="backgroundColor" red="0.060000" green="0.060000" blue="0.060000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                         <constraints>
+                             <constraint firstItem="G2o-z2-7WM" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="BXD-b2-RlO"/>
+                             <constraint firstItem="4Dk-6S-1vU" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="Cnj-yo-Vsv"/>
+@@ -52,5 +52,5 @@
+         <image name="LaunchBackground" width="667" height="667"/>
+         <image name="LaunchIcon2" width="341" height="341"/>
+     </resources>
+-    <color key="tintColor" red="0.57647058819999997" green="0.38823529410000002" blue="0.81176470590000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
++    <color key="tintColor" red="0.060000" green="0.060000" blue="0.060000" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+ </document>
+diff --git a/iOS/Base.lproj/Main.storyboard b/iOS/Base.lproj/Main.storyboard
+index 593c4c7..1d0cd22 100644
+--- a/iOS/Base.lproj/Main.storyboard
++++ b/iOS/Base.lproj/Main.storyboard
+@@ -520,7 +520,7 @@
+                     <tabBar key="tabBar" contentMode="scaleToFill" itemPositioning="centered" id="W28-zg-YXA">
+                         <rect key="frame" x="0.0" y="975" width="768" height="49"/>
+                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+-                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
++                        <color key="backgroundColor" red="0.000000" green="0.000000" blue="0.000000" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                     </tabBar>
+                     <connections>
+                         <segue destination="abm-ps-cqm" kind="presentation" identifier="presentAccountController" animates="NO" modalPresentationStyle="fullScreen" id="heH-fA-v2l"/>
+@@ -577,7 +577,7 @@
+         <image name="troubleshooting" width="26" height="26"/>
+         <image name="troubleshootingActive" width="26" height="26"/>
+         <systemColor name="groupTableViewBackgroundColor">
+-            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
++            <color red="0.950435" green="0.950435" blue="0.950435" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+         </systemColor>
+     </resources>
+ </document>
+diff --git a/iOS/Fullscreen Alert/RPVEntitlementsViewController.m b/iOS/Fullscreen Alert/RPVEntitlementsViewController.m
+index 5921cdc..8fd9e00 100644
+--- a/iOS/Fullscreen Alert/RPVEntitlementsViewController.m	
++++ b/iOS/Fullscreen Alert/RPVEntitlementsViewController.m	
+@@ -19,8 +19,8 @@
+     self.entitlementsView = [[UITextView alloc] initWithFrame:CGRectZero];
+     self.entitlementsView.editable = NO;
+     self.entitlementsView.textAlignment = NSTextAlignmentLeft;
+-    self.entitlementsView.backgroundColor = [UIColor colorWithRed:0.09 green:0.11 blue:0.13 alpha:1.00];
+-    self.entitlementsView.textColor = [UIColor colorWithRed:0.79 green:0.82 blue:0.85 alpha:1.00];
++    self.entitlementsView.backgroundColor = [UIColor colorWithWhite:0.1072 alpha:1];
++    self.entitlementsView.textColor = [UIColor colorWithWhite:0.8158 alpha:1];
+     self.entitlementsView.font = [UIFont fontWithName:@"Menlo-Regular" size:12.0];
+ 
+     [self.bodyContainerView addSubview:self.entitlementsView];
+diff --git a/iOS/Fullscreen Alert/RPVFullscreenAlertController.m b/iOS/Fullscreen Alert/RPVFullscreenAlertController.m
+index 03f70db..78f3b00 100644
+--- a/iOS/Fullscreen Alert/RPVFullscreenAlertController.m	
++++ b/iOS/Fullscreen Alert/RPVFullscreenAlertController.m	
+@@ -19,8 +19,8 @@
+     self.topBackgroundGradientLayer = [CAGradientLayer layer];
+     self.topBackgroundGradientLayer.frame = CGRectZero;
+ 
+-    UIColor *startColor = [UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0];
+-    UIColor *endColor = [UIColor colorWithRed:116.0 / 255.0 green:158.0 / 255.0 blue:201.0 / 255.0 alpha:1.0];
++    UIColor *startColor = [UIColor colorWithWhite:0.0600 alpha:1];
++    UIColor *endColor = [UIColor colorWithWhite:0.1800 alpha:1];
+     self.topBackgroundGradientLayer.colors = @[(id)startColor.CGColor, (id)endColor.CGColor];
+     self.topBackgroundGradientLayer.startPoint = CGPointMake(0.75, 0.75);
+     self.topBackgroundGradientLayer.endPoint = CGPointMake(0.25, 0.25);
+diff --git a/iOS/Info.plist b/iOS/Info.plist
+index 162e439..f5229d3 100644
+--- a/iOS/Info.plist
++++ b/iOS/Info.plist
+@@ -5,7 +5,7 @@
+ 	<key>CFBundleDevelopmentRegion</key>
+ 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+ 	<key>CFBundleDisplayName</key>
+-	<string>ReProvision</string>
++	<string>ReInstaller Pro</string>
+ 	<key>CFBundleDocumentTypes</key>
+ 	<array>
+ 		<dict>
+@@ -22,7 +22,7 @@
+ 			<string>Owner</string>
+ 			<key>LSItemContentTypes</key>
+ 			<array>
+-				<string>jp.soh.reprovision.ipa</string>
++				<string>io.evolution.reinstallerpro.ipa</string>
+ 			</array>
+ 		</dict>
+ 	</array>
+@@ -42,10 +42,10 @@
+ 	<array>
+ 		<dict>
+ 			<key>CFBundleURLName</key>
+-			<string>jp.soh.reprovision</string>
++			<string>io.evolution.reinstallerpro</string>
+ 			<key>CFBundleURLSchemes</key>
+ 			<array>
+-				<string>reprovision</string>
++				<string>reinstallerpro</string>
+ 			</array>
+ 		</dict>
+ 	</array>
+@@ -77,9 +77,11 @@
+ 	<string>LaunchScreen</string>
+ 	<key>UIMainStoryboardFile</key>
+ 	<string>Main</string>
++	<key>UIUserInterfaceStyle</key>
++	<string>Light</string>
+ 	<key>UIRequiredDeviceCapabilities</key>
+ 	<array>
+-		<string>armv7</string>
++		<string>arm64</string>
+ 	</array>
+ 	<key>UIStatusBarStyle</key>
+ 	<string>UIStatusBarStyleLightContent</string>
+@@ -116,7 +118,7 @@
+ 			<key>UTTypeDescription</key>
+ 			<string>iPhone Application</string>
+ 			<key>UTTypeIdentifier</key>
+-			<string>jp.soh.reprovision.ipa</string>
++			<string>io.evolution.reinstallerpro.ipa</string>
+ 			<key>UTTypeTagSpecification</key>
+ 			<dict>
+ 				<key>public.filename-extension</key>
+diff --git a/iOS/Installed Pane/Collection View/RPVInstalledCollectionViewCell.m b/iOS/Installed Pane/Collection View/RPVInstalledCollectionViewCell.m
+index 6b6c976..a8244cb 100644
+--- a/iOS/Installed Pane/Collection View/RPVInstalledCollectionViewCell.m	
++++ b/iOS/Installed Pane/Collection View/RPVInstalledCollectionViewCell.m	
+@@ -48,7 +48,7 @@
+         // Corner radius
+         self.layer.cornerRadius = 12.5;
+         
+-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"jp.soh.reprovision/signingUpdate" object:nil];
++        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"io.evolution.reinstallerpro/signingUpdate" object:nil];
+     }
+     
+     return self;
+@@ -132,7 +132,7 @@
+ 
+ - (void)_setupUIIfNecessary {
+     if (!self.isObserving) {
+-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"jp.soh.reprovision/signingUpdate" object:nil];
++        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"io.evolution.reinstallerpro/signingUpdate" object:nil];
+     }
+     
+     if (!self.smallIcon) {
+@@ -301,12 +301,12 @@
+ }
+ 
+ - (void)flashNotificationSuccess {
+-    UIColor *successColour = [UIColor colorWithRed:119.0/255.0 green:207.0/255.0 blue:99.0/255.0 alpha:0.5];
++    UIColor *successColour = [UIColor colorWithWhite:0.7078 alpha:0.5];
+     [self _flashNotificationWithColour:successColour];
+ }
+ 
+ - (void)flashNotificationFailure {
+-    UIColor *colour = [UIColor colorWithRed:207.0/255.0 green:99.0/255.0 blue:99.0/255.0 alpha:0.5];
++    UIColor *colour = [UIColor colorWithWhite:0.4783 alpha:0.5];
+     [self _flashNotificationWithColour:colour];
+ }
+ 
+diff --git a/iOS/Installed Pane/Others/RPVAppIdsLabel.m b/iOS/Installed Pane/Others/RPVAppIdsLabel.m
+index d1c1db0..a54f6b2 100644
+--- a/iOS/Installed Pane/Others/RPVAppIdsLabel.m	
++++ b/iOS/Installed Pane/Others/RPVAppIdsLabel.m	
+@@ -83,7 +83,7 @@
+     self.alertWindow.rootViewController = self.alertController;
+     self.alertWindow.windowLevel = UIWindowLevelStatusBar;
+     self.alertWindow.alpha = 0;
+-    [self.alertWindow setTintColor:[UIColor colorWithRed:147.0 / 255.0 green:99.0 / 255.0 blue:207.0 / 255.0 alpha:1.0]];
++    [self.alertWindow setTintColor:[UIColor colorWithWhite:0.0600 alpha:1]];
+ 
+     [self.alertWindow makeKeyAndVisible];
+ 
+diff --git a/iOS/Installed Pane/Section Headers/RPVInstalledMainHeaderView.m b/iOS/Installed Pane/Section Headers/RPVInstalledMainHeaderView.m
+index 81a98c9..93ef450 100644
+--- a/iOS/Installed Pane/Section Headers/RPVInstalledMainHeaderView.m	
++++ b/iOS/Installed Pane/Section Headers/RPVInstalledMainHeaderView.m	
+@@ -35,7 +35,9 @@ static CGFloat inset = 20;
+     if (!self.titleLabel) {
+         self.titleLabel = [[UILabel alloc] initWithFrame:CGRectZero];
+         self.titleLabel.text = @"TITLE";
+-        self.titleLabel.font = [UIFont systemFontOfSize:33 weight:UIFontWeightBold];
++        self.titleLabel.font = [UIFont systemFontOfSize:24 weight:UIFontWeightBold];
++        self.titleLabel.adjustsFontSizeToFitWidth = YES;
++        self.titleLabel.minimumScaleFactor = 0.65;
+         self.titleLabel.backgroundColor = [UIColor clearColor];
+         self.titleLabel.textColor = [UIColor whiteColor];
+ 
+@@ -44,12 +46,12 @@ static CGFloat inset = 20;
+ 
+     if(!self.button) {
+         self.button = [UIButton buttonWithType:UIButtonTypeCustom];
+-        self.button.backgroundColor = [UIColor colorWithRed:240.0/255.0 green:240.0/255.0 blue:248.0/255.0 alpha:1.0];
++        self.button.backgroundColor = [UIColor colorWithWhite:0.9434 alpha:1];
+ 
+-        [self.button setTitle:@"Add" forState:UIControlStateNormal];
++        [self.button setTitle:@"IPA" forState:UIControlStateNormal];
+ 
+-        [self.button setTitleColor:[UIColor colorWithRed:0.0/255.0 green:122.0/255.0 blue:255.0/255.0 alpha:1.0] forState:UIControlStateNormal];
+-        [self.button setTitleColor:[UIColor colorWithRed:0.0/255.0 green:122.0/255.0 blue:255.0/255.0 alpha:0.5] forState:UIControlStateHighlighted];
++        [self.button setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
++        [self.button setTitleColor:[UIColor blackColor] forState:UIControlStateHighlighted];
+ 
+         self.button.titleLabel.font = [UIFont boldSystemFontOfSize:14];
+ 
+@@ -75,8 +77,8 @@ static CGFloat inset = 20;
+         self.dateLabel.text = [self _formattedDateForNow];
+     }
+ 
+-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidBegin:) name:@"jp.soh.reprovision/signingInProgress" object:nil];
+-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidComplete:) name:@"jp.soh.reprovision/signingComplete" object:nil];
++    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidBegin:) name:@"io.evolution.reinstallerpro/signingInProgress" object:nil];
++    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidComplete:) name:@"io.evolution.reinstallerpro/signingComplete" object:nil];
+ }
+ 
+ // Disable button when signing is in progress!
+@@ -114,7 +116,7 @@ static CGFloat inset = 20;
+ 
+     self.titleView.frame = CGRectMake(0, self.frame.size.height - titleSize - (inset / 4), self.frame.size.width, titleSize);
+ 
+-    self.titleLabel.frame = CGRectMake(inset, 0, self.titleView.frame.size.width - (inset * 2), self.titleView.frame.size.height);
++    self.titleLabel.frame = CGRectMake(inset, 0, self.titleView.frame.size.width - (inset * 2) - 75, self.titleView.frame.size.height);
+ 
+     [self.button sizeToFit];
+     self.button.frame = CGRectMake(self.frame.size.width - insetMargin - self.button.frame.size.width - (buttonTextMargin * 2), self.titleView.frame.size.height/2 - 28/2, self.button.frame.size.width + (buttonTextMargin * 2), 28);
+diff --git a/iOS/Installed Pane/Section Headers/RPVInstalledSectionHeaderView.m b/iOS/Installed Pane/Section Headers/RPVInstalledSectionHeaderView.m
+index 47db1fe..0341998 100644
+--- a/iOS/Installed Pane/Section Headers/RPVInstalledSectionHeaderView.m	
++++ b/iOS/Installed Pane/Section Headers/RPVInstalledSectionHeaderView.m	
+@@ -32,12 +32,12 @@
+ 
+     if (!self.button) {
+         self.button = [UIButton buttonWithType:UIButtonTypeCustom];
+-        self.button.backgroundColor = [UIColor colorWithRed:240.0/255.0 green:240.0/255.0 blue:248.0/255.0 alpha:1.0];
++        self.button.backgroundColor = [UIColor colorWithWhite:0.9434 alpha:1];
+ 
+         [self.button setTitle:@"Sign" forState:UIControlStateNormal];
+ 
+-        [self.button setTitleColor:[UIColor colorWithRed:0.0/255.0 green:122.0/255.0 blue:255.0/255.0 alpha:1.0] forState:UIControlStateNormal];
+-        [self.button setTitleColor:[UIColor colorWithRed:0.0/255.0 green:122.0/255.0 blue:255.0/255.0 alpha:0.5] forState:UIControlStateHighlighted];
++        [self.button setTitleColor:[UIColor colorWithWhite:0.4144 alpha:1] forState:UIControlStateNormal];
++        [self.button setTitleColor:[UIColor colorWithWhite:0.4144 alpha:0.5] forState:UIControlStateHighlighted];
+ 
+         self.button.titleLabel.font = [UIFont boldSystemFontOfSize:14];
+ 
+@@ -54,13 +54,13 @@
+ 
+     if (!self.seperatorLine) {
+         self.seperatorLine = [[UIView alloc] initWithFrame:CGRectZero];
+-        self.seperatorLine.backgroundColor = [UIColor colorWithRed:227.0/255.0 green:227.0/255.0 blue:227.0/255.0 alpha:1.0];
++        self.seperatorLine.backgroundColor = [UIColor colorWithWhite:0.8902 alpha:1];
+ 
+         [self addSubview:self.seperatorLine];
+     }
+ 
+-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidBegin:) name:@"jp.soh.reprovision/signingInProgress" object:nil];
+-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidComplete:) name:@"jp.soh.reprovision/signingComplete" object:nil];
++    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidBegin:) name:@"io.evolution.reinstallerpro/signingInProgress" object:nil];
++    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_signingDidComplete:) name:@"io.evolution.reinstallerpro/signingComplete" object:nil];
+ }
+ 
+ - (void)_buttonWasHighlighted:(id)sender {
+@@ -104,7 +104,7 @@
+         self.titleLabel.textColor = [UIColor whiteColor];
+ 
+         self.button.backgroundColor = [UIColor whiteColor];
+-        self.tintColor = [UIColor colorWithRed:147.0/255.0 green:99.0/255.0 blue:207.0/255.0 alpha:1.0];
++        self.tintColor = [UIColor colorWithWhite:0.0600 alpha:1];
+         [self.button setTitleColor:self.tintColor forState:UIControlStateNormal];
+         [self.button setTitleColor:self.tintColor forState:UIControlStateHighlighted];
+     } else {
+@@ -116,8 +116,8 @@
+         gradient.frame = self.button.bounds;
+         gradient.cornerRadius = self.button.layer.cornerRadius;
+ 
+-        UIColor *startColor = [UIColor colorWithRed:147.0/255.0 green:99.0/255.0 blue:207.0/255.0 alpha:1.0];
+-        UIColor *endColor = [UIColor colorWithRed:116.0/255.0 green:158.0/255.0 blue:201.0/255.0 alpha:1.0];
++        UIColor *startColor = [UIColor colorWithWhite:0.0600 alpha:1];
++        UIColor *endColor = [UIColor colorWithWhite:0.1800 alpha:1];
+         gradient.colors = @[(id)startColor.CGColor, (id)endColor.CGColor];
+         gradient.startPoint = CGPointMake(1.0, 0.5);
+         gradient.endPoint = CGPointMake(0.0, 0.5);
+diff --git a/iOS/Installed Pane/Table View/RPVInstalledTableViewCell.m b/iOS/Installed Pane/Table View/RPVInstalledTableViewCell.m
+index d8d47a2..137ad01 100644
+--- a/iOS/Installed Pane/Table View/RPVInstalledTableViewCell.m	
++++ b/iOS/Installed Pane/Table View/RPVInstalledTableViewCell.m	
+@@ -117,7 +117,7 @@ static CGFloat inset = 20;
+ 
+ - (void)_setupUIIfNecessary {
+     if (!self.isObserving) {
+-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"jp.soh.reprovision/signingUpdate" object:nil];
++        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(_onSigningStatusUpdate:) name:@"io.evolution.reinstallerpro/signingUpdate" object:nil];
+     }
+ 
+     if (!self.expiryUpdateTimer) {
+@@ -300,12 +300,12 @@ static CGFloat inset = 20;
+ }
+ 
+ - (void)flashNotificationSuccess {
+-    UIColor *successColour = [UIColor colorWithRed:119.0 / 255.0 green:207.0 / 255.0 blue:99.0 / 255.0 alpha:0.5];
++    UIColor *successColour = [UIColor colorWithWhite:0.7078 alpha:0.5];
+     [self _flashNotificationWithColour:successColour];
+ }
+ 
+ - (void)flashNotificationFailure {
+-    UIColor *colour = [UIColor colorWithRed:207.0 / 255.0 green:99.0 / 255.0 blue:99.0 / 255.0 alpha:0.5];
++    UIColor *colour = [UIColor colorWithWhite:0.4783 alpha:0.5];
+     [self _flashNotificationWithColour:colour];
+ }
+ 
+diff --git a/iOS/Package-rootful/DEBIAN/control b/iOS/Package-rootful/DEBIAN/control
+index 38c846f..35551f8 100644
+--- a/iOS/Package-rootful/DEBIAN/control
++++ b/iOS/Package-rootful/DEBIAN/control
+@@ -1,15 +1,14 @@
+-Package: jp.soh.reprovision
+-Name: ReProvision Reborn (Rootful)
++Package: io.evolution.reinstallerpro
++Name: ReInstaller Pro
+ Version: 0.8.3~release
+-Description: Re-sign applications on your device
++Description: View and re-sign locally provisioned iOS applications. Evolution edition.
+ Section: Utilities
+ Depends: firmware (>= 15.0)
+ Priority: optional
+-Conflicts: com.matchstic.reprovision
+-Replaces: com.matchstic.reprovision
++Conflicts: jp.soh.reprovision, com.matchstic.reprovision
+ Architecture: iphoneos-arm
+ Author: Soh Satoh, Matt Clarke
+ dev: Matt Clarke
+-Maintainer: Soh Satoh
+-Homepage: https://satoh.dev/works#rr
+-Icon: file:///Applications/ReProvision.app/AppIcon60x60@2x.png
++Maintainer: Evolution
++Homepage: https://nuloraos.github.io/
++Icon: file:///Applications/ReInstallerPro.app/AppIcon60x60@2x.png
+diff --git a/iOS/Package-rootful/DEBIAN/postinst b/iOS/Package-rootful/DEBIAN/postinst
+index 2c741fb..36c97d1 100644
+--- a/iOS/Package-rootful/DEBIAN/postinst
++++ b/iOS/Package-rootful/DEBIAN/postinst
+@@ -2,7 +2,7 @@
+ 
+ # Rootful layout: binaries live at the real root, not under /var/jb.
+ JB_PREFIX=""
+-PLIST="${JB_PREFIX}/Library/LaunchDaemons/jp.soh.reprovisiond.plist"
++PLIST="${JB_PREFIX}/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist"
+ 
+ function finish() {
+ 	f="${1}"
+@@ -18,8 +18,8 @@ function finish() {
+ }
+ 
+ # Clear Inbox folder
+-if [ -d "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox" ]; then
+-	rm -rf "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox"
++if [ -d "/var/mobile/Library/Application Support/Containers/io.evolution.reinstallerpro.ios/Documents/Inbox" ]; then
++	rm -rf "/var/mobile/Library/Application Support/Containers/io.evolution.reinstallerpro.ios/Documents/Inbox"
+ fi
+ 
+ # Locate launchctl
+@@ -49,7 +49,7 @@ for c in "/usr/bin/uicache" "/bin/uicache"; do
+ 	if [ -x "$c" ]; then UICACHE="$c"; break; fi
+ done
+ if [ -n "$UICACHE" ]; then
+-	"$UICACHE" -p "/Applications/ReProvision.app" || "$UICACHE" -a || true
++	"$UICACHE" -p "/Applications/ReInstallerPro.app" || "$UICACHE" -a || true
+ fi
+ 
+ # Classic easter egg
+diff --git a/iOS/Package-rootful/DEBIAN/prerm b/iOS/Package-rootful/DEBIAN/prerm
+index bdd007a..2116e8d 100644
+--- a/iOS/Package-rootful/DEBIAN/prerm
++++ b/iOS/Package-rootful/DEBIAN/prerm
+@@ -2,7 +2,7 @@
+ 
+ # Rootful layout: binaries live at the real root, not under /var/jb.
+ JB_PREFIX=""
+-PLIST="${JB_PREFIX}/Library/LaunchDaemons/jp.soh.reprovisiond.plist"
++PLIST="${JB_PREFIX}/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist"
+ 
+ echo "Unloading daemon"
+ 
+diff --git a/iOS/Package-rootful/Library/LaunchDaemons/jp.soh.reprovisiond.plist b/iOS/Package-rootful/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist
+similarity index 79%
+rename from iOS/Package-rootful/Library/LaunchDaemons/jp.soh.reprovisiond.plist
+rename to iOS/Package-rootful/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist
+index e9f528f..90e08c7 100644
+--- a/iOS/Package-rootful/Library/LaunchDaemons/jp.soh.reprovisiond.plist
++++ b/iOS/Package-rootful/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist
+@@ -3,10 +3,10 @@
+ <plist version="1.0">
+   <dict>
+     <key>Label</key>
+-    <string>jp.soh.reprovisiond</string>
++    <string>io.evolution.reinstallerpro.daemon</string>
+     <key>MachServices</key>
+     <dict>
+-      <key>jp.soh.reprovisiond</key>
++      <key>io.evolution.reinstallerpro.daemon</key>
+       <true/>
+     </dict>
+     <key>ProgramArguments</key>
+@@ -14,7 +14,7 @@
+       <string>/usr/bin/env</string>
+       <string>_MSSafeMode=1</string>
+       <string>_SafeMode=1</string>
+-      <string>/usr/libexec/reprovisiond</string>
++      <string>/usr/libexec/reinstallerprod</string>
+     </array>
+     <key>UserName</key>
+     <string>root</string>
+diff --git a/iOS/Package/DEBIAN/control b/iOS/Package/DEBIAN/control
+index 416bf27..435ef83 100644
+--- a/iOS/Package/DEBIAN/control
++++ b/iOS/Package/DEBIAN/control
+@@ -1,15 +1,14 @@
+-Package: jp.soh.reprovision
+-Name: ReProvision Reborn (Rootless)
+-Version: 0.8.3~release
+-Description: Re-sign applications on your device
++Package: io.evolution.reinstallerpro
++Name: ReInstaller Pro (Rootless)
++Version: 0.1.0.1~beta
++Description: iOS 12.0-18.7.1 — приложения и автопереподписание. Эта сборка: iOS 15+ rootless.
+ Section: Utilities
+ Depends: firmware (>= 15.0)
+ Priority: optional
+-Conflicts: com.matchstic.reprovision
+-Replaces: com.matchstic.reprovision
++Conflicts: jp.soh.reprovision, com.matchstic.reprovision
+ Architecture: iphoneos-arm64
+ Author: Soh Satoh, Matt Clarke
+ dev: Matt Clarke
+-Maintainer: Soh Satoh
+-Homepage: https://satoh.dev/works#rr
+-Icon: file:///var/jb/Applications/ReProvision.app/AppIcon60x60@2x.png
++Maintainer: Evolution
++Homepage: https://nuloraos.github.io/
++Icon: file:///var/jb/Applications/ReInstallerPro.app/AppIcon60x60@2x.png
+diff --git a/iOS/Package/DEBIAN/postinst b/iOS/Package/DEBIAN/postinst
+index ea0fa09..0c7a4da 100755
+--- a/iOS/Package/DEBIAN/postinst
++++ b/iOS/Package/DEBIAN/postinst
+@@ -1,7 +1,7 @@
+ #!/bin/bash
+ 
+ JB_PREFIX="/var/jb"
+-PLIST="${JB_PREFIX}/Library/LaunchDaemons/jp.soh.reprovisiond.plist"
++PLIST="${JB_PREFIX}/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist"
+ 
+ function finish() {
+ 	f="${1}"
+@@ -17,8 +17,8 @@ function finish() {
+ }
+ 
+ # Clear Inbox folder
+-if [ -d "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox" ]; then
+-	rm -rf "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox"
++if [ -d "/var/mobile/Library/Application Support/Containers/io.evolution.reinstallerpro.ios/Documents/Inbox" ]; then
++	rm -rf "/var/mobile/Library/Application Support/Containers/io.evolution.reinstallerpro.ios/Documents/Inbox"
+ fi
+ 
+ # Locate launchctl (rootless paths first, then fallbacks)
+@@ -48,7 +48,7 @@ for c in "${JB_PREFIX}/usr/bin/uicache" "${JB_PREFIX}/bin/uicache" "/usr/bin/uic
+ 	if [ -x "$c" ]; then UICACHE="$c"; break; fi
+ done
+ if [ -n "$UICACHE" ]; then
+-	"$UICACHE" -p "${JB_PREFIX}/Applications/ReProvision.app" || "$UICACHE" -a || true
++	"$UICACHE" -p "${JB_PREFIX}/Applications/ReInstallerPro.app" || "$UICACHE" -a || true
+ fi
+ 
+ # Classic easter egg
+diff --git a/iOS/Package/DEBIAN/prerm b/iOS/Package/DEBIAN/prerm
+index e559da7..a7abe3b 100755
+--- a/iOS/Package/DEBIAN/prerm
++++ b/iOS/Package/DEBIAN/prerm
+@@ -1,7 +1,7 @@
+ #!/bin/bash
+ 
+ JB_PREFIX="/var/jb"
+-PLIST="${JB_PREFIX}/Library/LaunchDaemons/jp.soh.reprovisiond.plist"
++PLIST="${JB_PREFIX}/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist"
+ 
+ echo "Unloading daemon"
+ 
+diff --git a/iOS/Package/var/jb/Library/LaunchDaemons/jp.soh.reprovisiond.plist b/iOS/Package/var/jb/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist
+similarity index 79%
+rename from iOS/Package/var/jb/Library/LaunchDaemons/jp.soh.reprovisiond.plist
+rename to iOS/Package/var/jb/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist
+index 273d014..766a9e2 100644
+--- a/iOS/Package/var/jb/Library/LaunchDaemons/jp.soh.reprovisiond.plist
++++ b/iOS/Package/var/jb/Library/LaunchDaemons/io.evolution.reinstallerpro.daemon.plist
+@@ -3,10 +3,10 @@
+ <plist version="1.0">
+   <dict>
+     <key>Label</key>
+-    <string>jp.soh.reprovisiond</string>
++    <string>io.evolution.reinstallerpro.daemon</string>
+     <key>MachServices</key>
+     <dict>
+-      <key>jp.soh.reprovisiond</key>
++      <key>io.evolution.reinstallerpro.daemon</key>
+       <true/>
+     </dict>
+     <key>ProgramArguments</key>
+@@ -14,7 +14,7 @@
+       <string>/var/jb/usr/bin/env</string>
+       <string>_MSSafeMode=1</string>
+       <string>_SafeMode=1</string>
+-      <string>/var/jb/usr/libexec/reprovisiond</string>
++      <string>/var/jb/usr/libexec/reinstallerprod</string>
+     </array>
+     <key>UserName</key>
+     <string>root</string>
+diff --git a/iOS/PackageVersion.plist b/iOS/PackageVersion.plist
+index 7a5cf0e..eb89fc6 100644
+--- a/iOS/PackageVersion.plist
++++ b/iOS/PackageVersion.plist
+@@ -5,12 +5,12 @@
+     <key>Major</key>
+     <string>0</string>
+     <key>Minor</key>
+-    <string>8</string>
++    <string>1</string>
+     <key>BugFix</key>
+-    <string>4</string>
++    <string>0</string>
+     <key>PackageRevision</key>
+-    <string>4</string>
++    <string>1</string>
+     <key>Stage</key>
+-    <string>~release</string>
++    <string>~beta</string>
+   </dict>
+ </plist>
+diff --git a/iOS/RPVResources.m b/iOS/RPVResources.m
+index 8cefa9a..896f236 100644
+--- a/iOS/RPVResources.m
++++ b/iOS/RPVResources.m
+@@ -28,7 +28,7 @@
+ 
+ static dispatch_once_t nanoRegistryOnceToken;
+ 
+-#define SERVICENAME @"com.matchstic.ReProvision"
++#define SERVICENAME @"io.evolution.reinstallerpro.keychain"
+ 
+ @implementation RPVResources
+ 
+@@ -96,8 +96,8 @@ static dispatch_once_t nanoRegistryOnceToken;
+     [[NSUserDefaults standardUserDefaults] setObject:value forKey:key];
+ 
+     // Write to CFPreferences
+-    CFPreferencesSetValue((__bridge CFStringRef)key, (__bridge CFPropertyListRef)value, CFSTR("jp.soh.reprovision.ios"), kCFPreferencesCurrentUser, kCFPreferencesCurrentHost);
+-    CFPreferencesAppSynchronize(CFSTR("jp.soh.reprovision.ios"));
++    CFPreferencesSetValue((__bridge CFStringRef)key, (__bridge CFPropertyListRef)value, CFSTR("io.evolution.reinstallerpro.ios"), kCFPreferencesCurrentUser, kCFPreferencesCurrentHost);
++    CFPreferencesAppSynchronize(CFSTR("io.evolution.reinstallerpro.ios"));
+ 
+     // Notify daemon of new preferences.
+     [(AppDelegate *)[UIApplication sharedApplication].delegate requestPreferencesUpdate];
+diff --git a/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m b/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m
+index 3ed1f82..3b18169 100644
+--- a/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m	
++++ b/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m	
+@@ -23,7 +23,7 @@
+     
+     [self.tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:@"SplitMasterCell"];
+     
+-    self.title = @"ReProvision";
++    self.title = @"ReInstaller Pro";
+     
+     if (@available(iOS 11.0, *)) {
+         self.navigationController.navigationBar.prefersLargeTitles = YES;
+diff --git a/iOS/Settings Panes/RPVAdvancedController.m b/iOS/Settings Panes/RPVAdvancedController.m
+index f3438e4..0d15578 100644
+--- a/iOS/Settings Panes/RPVAdvancedController.m	
++++ b/iOS/Settings Panes/RPVAdvancedController.m	
+@@ -28,7 +28,7 @@
+     [[self navigationItem] setTitle:@"Advanced"];
+ 
+     // Register token for daemon notifications.
+-    int status = notify_register_check("jp.soh.reprovision.ios/debugStartBackgroundSign", &_daemonNotificationToken);
++    int status = notify_register_check("io.evolution.reinstallerpro.ios/debugStartBackgroundSign", &_daemonNotificationToken);
+     if (status != NOTIFY_STATUS_OK) {
+         fprintf(stderr, "registration failed (%u)\n", status);
+         return;
+diff --git a/iOS/Settings Panes/RPVSettingsController.m b/iOS/Settings Panes/RPVSettingsController.m
+index f9ba179..036da1d 100644
+--- a/iOS/Settings Panes/RPVSettingsController.m	
++++ b/iOS/Settings Panes/RPVSettingsController.m	
+@@ -117,7 +117,7 @@
+     threshold.shortTitleDictionary = threshold.titleDictionary;
+     [threshold setProperty:@"thresholdForResigning" forKey:@"key"];
+     [threshold setProperty:@"For example, setting \"2 Days Left\" will cause an application to be re-signed when it is 2 days away from expiring." forKey:@"staticTextMessage"];
+-    [threshold setProperty:@"jp.soh.reprovision.ios/resigningThresholdDidChange" forKey:@"PostNotification"];
++    [threshold setProperty:@"io.evolution.reinstallerpro.ios/resigningThresholdDidChange" forKey:@"PostNotification"];
+ 
+     [array addObject:threshold];
+ 
+diff --git a/iOS/Share Extension/Info.plist b/iOS/Share Extension/Info.plist
+index f4dcc36..7580898 100644
+--- a/iOS/Share Extension/Info.plist	
++++ b/iOS/Share Extension/Info.plist	
+@@ -31,7 +31,7 @@
+     SUBQUERY (
+         $extensionItem.attachments,
+         $attachment,
+-        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO &quot;jp.soh.reprovision.ipa&quot;
++        ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO &quot;io.evolution.reinstallerpro.ipa&quot;
+     ).@count == $extensionItem.attachments.@count
+ ).@count &gt; 0</string>
+ 		</dict>
+diff --git a/iOS/Share Extension/ShareViewController.m b/iOS/Share Extension/ShareViewController.m
+index 0c659d8..637297f 100644
+--- a/iOS/Share Extension/ShareViewController.m	
++++ b/iOS/Share Extension/ShareViewController.m	
+@@ -11,8 +11,8 @@
+ // Shared between the app and this extension (see Shared/entitlements.xml). Both
+ // processes carry this group entitlement, so its container is the one location
+ // the extension can write to and the main app can later read from.
+-#define RPV_APP_GROUP @"group.jp.soh.reprovision.ios"
+-#define RPV_IPA_TYPE @"jp.soh.reprovision.ipa"
++#define RPV_APP_GROUP @"group.io.evolution.reinstallerpro.ios"
++#define RPV_IPA_TYPE @"io.evolution.reinstallerpro.ipa"
+ 
+ @interface ShareViewController ()
+ 
+@@ -167,7 +167,7 @@
+ 
+                 NSString *encodedString = [[location path] stringByAddingPercentEncodingWithAllowedCharacters:chars];
+ 
+-                NSString *queryString = [NSString stringWithFormat:@"reprovision://share/%@", encodedString];
++                NSString *queryString = [NSString stringWithFormat:@"reinstallerpro://share/%@", encodedString];
+ 
+                 [self openURL:[NSURL URLWithString:queryString]];
+             }];
