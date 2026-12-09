@@ -1,0 +1,1 @@
+{ entry = { bundle = GesturesPlusPrefs; cell = PSLinkCell; detail = GesturesPlusPrefsController; icon = "icon.png"; isController = 1; label = "Gestures+"; }; }

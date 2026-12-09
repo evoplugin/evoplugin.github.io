@@ -1,0 +1,85 @@
+name: Build IconCustom and Gestures+
+on:
+  push:
+    branches: [apt]
+    paths: ['iconcustom/**','gestures/**','shared/**','scripts/build-extra-tweaks.sh','.github/workflows/build-extra-tweaks.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [iconcustom, gestures]
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      THEOS: /tmp/evolution-theos
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install toolchain
+        run: |
+          if [ -d /Applications/Xcode_16.4.app ]; then sudo xcode-select -s /Applications/Xcode_16.4.app; fi
+          brew install dpkg ldid xz
+          git init "$THEOS"
+          git -C "$THEOS" remote add origin https://github.com/theos/theos.git
+          git -C "$THEOS" fetch --depth 1 origin 8167f59de02fd32cf45b16bfcb1330dfa5c9974c
+          git -C "$THEOS" checkout --detach FETCH_HEAD
+          git -C "$THEOS" submodule update --init --recursive --depth 1
+          mkdir -p "$THEOS/sdks"
+          curl --fail --location --retry 3 https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz --output "$RUNNER_TEMP/ios-sdk.tar.xz"
+          tar -xJf "$RUNNER_TEMP/ios-sdk.tar.xz" -C "$THEOS/sdks"
+      - name: Build and check packages
+        run: bash scripts/build-extra-tweaks.sh '${{ matrix.module }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.module }}-debs
+          path: packages/*.deb
+          if-no-files-found: error
+      - name: Publish package files
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          git config user.name 'Evolution build'
+          git config user.email 'evolution-build@users.noreply.github.com'
+          if [ "$MODULE" = iconcustom ]; then git add packages/io.evolution.iconcustom_*.deb; else git add packages/io.evolution.gesturesplus_*.deb; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish $MODULE beta packages"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin apt
+            if git push origin HEAD:apt; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-repository.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    concurrency:
+      group: evolution-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

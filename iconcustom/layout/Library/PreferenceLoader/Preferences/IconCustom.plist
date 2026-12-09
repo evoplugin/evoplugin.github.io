@@ -1,0 +1,1 @@
+{ entry = { bundle = IconCustomPrefs; cell = PSLinkCell; detail = IconCustomPrefsController; icon = "icon.png"; isController = 1; label = "IconCustom"; }; }
