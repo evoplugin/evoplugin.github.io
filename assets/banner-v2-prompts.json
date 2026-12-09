@@ -1,0 +1,25 @@
+{
+  "tool": "Built-in image_gen",
+  "prompts": [
+    {
+      "name": "repo",
+      "prompt": "Use case: ads-marketing. Asset: a polished banner for an independent iOS package repository. Friendly calm iOS visual language, softly rounded shapes, subtle satin depth, restrained gradients, cozy and carefully balanced. No white light beams, no top rays, no chrome, no strong specular edges, no fake interface screenshots, no watermarks, no small footer captions. Create a wide 16:9 banner, 1920x1080 composition. Near-black evergreen background, elegant soft mint-green and jade flowing folded loop/ribbon on the right half, a very subtle green glow rather than bright neon; calm black/green palette inspired by a clean modern phone UI. Plenty of quiet negative space on the left. ABSOLUTELY NO TEXT anywhere. No word Evolution, no slogan, no footer branding."
+    },
+    {
+      "name": "amber",
+      "prompt": "Use case: ads-marketing. Asset: a polished banner for an independent iOS package repository. Friendly calm iOS visual language, softly rounded shapes, subtle satin depth, restrained gradients, cozy and carefully balanced. No white light beams, no top rays, no chrome, no strong specular edges, no fake interface screenshots, no watermarks, no small footer captions. Create an ultrawide panoramic 3:1 banner, 1536x512 composition. Amber+ package. Warm butter-yellow and honey gradient with a soft peach touch. Large exact text \"Amber+\" on the left in a friendly heavy rounded sans-serif, ivory-white; on the right a simple upright white flashlight with only gentle shallow depth. Lots of breathing room. The only text is Amber+."
+    },
+    {
+      "name": "ioshelper",
+      "prompt": "Use case: ads-marketing. Asset: a polished banner for an independent iOS package repository. Friendly calm iOS visual language, softly rounded shapes, subtle satin depth, restrained gradients, cozy and carefully balanced. No white light beams, no top rays, no chrome, no strong specular edges, no fake interface screenshots, no watermarks, no small footer captions. Create an ultrawide panoramic 3:1 banner, 1536x512 composition. IosHelper package. Calm mint-green and deep jade background, a few soft overlapping rounded sheets on the right as an abstract helper/tool motif. Large exact text \"IosHelper\" on the left in a friendly heavy rounded sans-serif, warm white. Soft restrained light, no hard highlights. The only text is IosHelper."
+    },
+    {
+      "name": "iconcustom",
+      "prompt": "Use case: ads-marketing. Asset: a polished banner for an independent iOS package repository. Friendly calm iOS visual language, softly rounded shapes, subtle satin depth, restrained gradients, cozy and carefully balanced. No white light beams, no top rays, no chrome, no strong specular edges, no fake interface screenshots, no watermarks, no small footer captions. Create an ultrawide panoramic 3:1 banner, 1536x512 composition. IconCustom package. Soft periwinkle and lavender background. ONE simple satin-white paintbrush diagonally on the right, no icon blocks or tiles behind it. Large exact text \"IconCustom\" on the left in friendly heavy rounded sans-serif, warm white. Light shallow depth. The only text is IconCustom."
+    },
+    {
+      "name": "gestures",
+      "prompt": "Use case: ads-marketing. Asset: a polished banner for an independent iOS package repository. Friendly calm iOS visual language, softly rounded shapes, subtle satin depth, restrained gradients, cozy and carefully balanced. No white light beams, no top rays, no chrome, no strong specular edges, no fake interface screenshots, no watermarks, no small footer captions. Create an ultrawide panoramic 3:1 banner, 1536x512 composition. Gestures+ package. Soft blue and muted turquoise background. A clean white upward-curving gesture and small home-indicator pill on the right with shallow soft depth. Large exact text \"Gestures+\" on the left in friendly heavy rounded sans-serif, warm white. The only text is Gestures+."
+    }
+  ]
+}

@@ -55,7 +55,29 @@
       "1.1.0~beta1",
       "1.0.0~beta1",
       "0.1.0.1~beta"
-    ]
+    ],
+    "accent": "#68CBA0",
+    "banner": "assets/banners/ioshelper-v2.png",
+    "license": "AGPLv3",
+    "screenshots": [
+      {
+        "file": "assets/screenshots/ioshelper/signing.jpg",
+        "caption": "Подписи приложений"
+      },
+      {
+        "file": "assets/screenshots/ioshelper/installation.jpg",
+        "caption": "Установка IPA"
+      },
+      {
+        "file": "assets/screenshots/ioshelper/files.jpg",
+        "caption": "Файлы, фото и видео"
+      },
+      {
+        "file": "assets/screenshots/ioshelper/settings.jpg",
+        "caption": "Настройки и сертификаты"
+      }
+    ],
+    "iosRange": "12.0 – 18.7.1"
   },
   "io.evolution.amber": {
     "name": "Amber+",
@@ -119,7 +141,25 @@
       "1.1.0~beta2",
       "1.1.0~beta1",
       "1.0.0~beta1"
-    ]
+    ],
+    "accent": "#E9A845",
+    "banner": "assets/banners/amber-v2.png",
+    "license": "MIT",
+    "screenshots": [
+      {
+        "file": "assets/screenshots/amber/all.jpg",
+        "caption": "Все LED"
+      },
+      {
+        "file": "assets/screenshots/amber/cool.jpg",
+        "caption": "Холодный свет"
+      },
+      {
+        "file": "assets/screenshots/amber/warm.jpg",
+        "caption": "Тёплый свет"
+      }
+    ],
+    "iosRange": "12.0 – 18.7.1"
   },
   "io.evolution.bootmanager": {
     "name": "BootManager",
@@ -195,9 +235,9 @@
         "version": "1.1.1",
         "date": "2026-12-09",
         "changes": [
-          "Сетка изменяется на отдельной копии и только при отображении страницы.",
-          "Исправлены обновление раскладки и отдельное окно меню Customize.",
-          "После обновления старые настройки размера и цвета сбрасываются. Enabled нужно включить снова. Проверка Safe Mode на устройстве ещё требуется."
+          "Убрано изменение общего объекта сетки: используется отдельная копия только для отображения страницы.",
+          "Исправлены вызов обновления раскладки и открытие собственного меню Customize.",
+          "Старые настройки размера и цвета сбрасываются после обновления. Enabled нужно включить снова. Проверка исправления Safe Mode на устройстве ещё требуется."
         ]
       },
       {
@@ -228,12 +268,17 @@
         ]
       }
     ],
-    "note": "Обновление 1.1.1 содержит исправления после сообщений о сбоях. Результат на реальном устройстве ещё не подтверждён.",
+    "note": "После обновления проверь Enabled и выполни Respring. Версия 1.1.1 содержит исправления; отсутствие сбоев на реальном устройстве ещё не подтверждено.",
     "publishedVersions": [
       "1.0.0~beta2",
       "1.0.0~beta1",
       "1.1.0"
-    ]
+    ],
+    "accent": "#A89AEF",
+    "banner": "assets/banners/iconcustom-v2.png",
+    "license": "MIT",
+    "screenshots": [],
+    "iosRange": "12.0 – 18.7.1"
   },
   "io.evolution.gesturesplus": {
     "versions": [
@@ -241,9 +286,9 @@
         "version": "1.1.1",
         "date": "2026-12-09",
         "changes": [
-          "Свайпы подключаются через системный диспетчер жестов.",
-          "Первый свайп показывает полоску, следующий выполняет действие. Автоскрытие через 3 секунды.",
-          "В настройках добавлено состояние обработчика. Работа на устройстве ещё проверяется."
+          "Свайпы подключаются через системный диспетчер жестов вместо отдельного окна SpringBoard.",
+          "Первый свайп показывает полоску, следующий выполняет действие. Автоматическое скрытие через 3 секунды.",
+          "Состояние обработчика доступно в настройках. Работа на реальном устройстве ещё проверяется."
         ]
       },
       {
@@ -277,11 +322,16 @@
     "description": "iOS 12.0-18.7.1 - Enable modern iPhone gestures, the home indicator and lock screen shortcuts.",
     "name": "Gestures+",
     "icon": "gestures.png",
-    "note": "Обновление 1.1.1 содержит исправления после сообщений о сбоях. Результат на реальном устройстве ещё не подтверждён.",
+    "note": "После обновления проверь Enabled и выполни Respring. Версия 1.1.1 содержит исправления; отсутствие сбоев на реальном устройстве ещё не подтверждено.",
     "publishedVersions": [
       "1.0.0~beta2",
       "1.0.0~beta1",
       "1.1.0"
-    ]
+    ],
+    "accent": "#74BDEB",
+    "banner": "assets/banners/gestures-v2.png",
+    "license": "MIT",
+    "screenshots": [],
+    "iosRange": "12.0 – 18.7.1"
   }
 }

@@ -27,7 +27,7 @@ try {
  generateDepictions(temporary,temporary,available,[{id:'io.test.good',version:'1.1.0'}]);
  const good=JSON.parse(fs.readFileSync(path.join(temporary,'depictions/io.test.good.json')));
  assert.equal(good.tabs.length,2);
- assert.equal(good.tabs[1].tabname,'История версий');
+ assert.equal(good.tabs[1].tabname,'Changelog');
  const history=good.tabs[1].views[0].markdown;
  assert(history.includes('1.0.0')&&history.includes('1.1.0'));
  assert(!history.includes('2.0.0'));
@@ -43,7 +43,7 @@ try {
 
  if(process.platform==='linux') {
   for(const name of ['scripts','web','assets','native','packages'])fs.mkdirSync(path.join(temporary,name),{recursive:true});
-  for(const name of ['build-repository.mjs','package-depictions.mjs','build-testing-repository.mjs'])fs.copyFileSync(path.join(root,'scripts',name),path.join(temporary,'scripts',name));
+  for(const name of ['build-repository.mjs','package-depictions.mjs','render-package-page.mjs','build-testing-repository.mjs'])fs.copyFileSync(path.join(root,'scripts',name),path.join(temporary,'scripts',name));
   fs.writeFileSync(path.join(temporary,'web/sileo-featured.json'),'{}');
   for(const name of ['assets/evolution.png','assets/evolution-banner-v1.png','native/icon.png'])fs.writeFileSync(path.join(temporary,name),'fixture');
   function deb(id,version,arch) {
