@@ -10,6 +10,7 @@ fs.mkdirSync(out,{recursive:true});
 fs.cpSync(path.join(root,'web'),out,{recursive:true});
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 fs.copyFileSync(path.join(root,'assets','evolution.png'),path.join(out,'CydiaIcon.png'));
+fs.copyFileSync(path.join(root,'assets','evolution-banner-v1.png'),path.join(out,'assets','evolution-banner-v1.png'));
 fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','ioshelper.png'));
 if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
@@ -45,7 +46,6 @@ fs.writeFileSync(path.join(out,'Release'),release);
 fs.writeFileSync(path.join(out,'catalog.json'),JSON.stringify({name:'Evolution',packages:catalog},null,2)+'\n');
 // Keep the previously used flat source URL working with the new catalog.
 const alias=path.join(out,'theipos');fs.mkdirSync(alias,{recursive:true});
-for(const name of ['Release','Packages','Packages.gz','CydiaIcon.png'])fs.copyFileSync(path.join(out,name),path.join(alias,name));
+for(const name of ['Release','Packages','Packages.gz','CydiaIcon.png','sileo-featured.json'])fs.copyFileSync(path.join(out,name),path.join(alias,name));
 if(fs.existsSync(path.join(out,'packages')))fs.cpSync(path.join(out,'packages'),path.join(alias,'packages'),{recursive:true});
 console.log(`Evolution repository: ${catalog.length} verified package(s).`);
-

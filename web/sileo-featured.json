@@ -1,0 +1,13 @@
+{
+  "class": "FeaturedBannersView",
+  "itemSize": "{263, 148}",
+  "itemCornerRadius": 12,
+  "banners": [
+    {
+      "url": "https://evoplugin.github.io/assets/evolution-banner-v1.png",
+      "title": "IosHelper",
+      "package": "io.evolution.reinstallerpro",
+      "hideShadow": true
+    }
+  ]
+}

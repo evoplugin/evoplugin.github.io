@@ -1,0 +1,9 @@
+Generated with the built-in image_gen tool, using the selected Evolution swirl avatar as a brand reference.
+
+Use case: ads-marketing.
+Asset type: 16:9 landscape featured banner for the Evolution iOS tweak repository in Sileo. Generate one finished 1920x1080 composition.
+Reference image: the existing Evolution brand mark. Preserve its recognizable three rounded flowing white segments and central negative space. It is a symbol, not a letter.
+Primary request: a beautifully restrained black-and-white repository banner, matching that existing mark. Deep black background, a large sculptural white Evolution symbol on the right half, with very subtle soft gray dimensional shading. Crisp, confident, contemporary Apple-adjacent editorial design. Matte surfaces, refined light, plenty of calm empty space. Stay faithful to the simple reference, avoid sci-fi.
+Text (verbatim): "Evolution" in clean white medium-weight sans-serif on the left, optically balanced; underneath in small light gray type "iOS tweaks by NeoTech".
+Composition: Landscape 16:9. Keep the entire mark and all lettering well inside 10% safe margins. Leave the bottom 20% mostly black and free of text for Sileo's native package label. Good readability as a small mobile card.
+Constraints: strictly black, white and neutral gray. No other logos, no Apple logo, no UI mockup, no device, no neon, no lens flare, no particles, no thin outline borders, no watermark. One banner only.
