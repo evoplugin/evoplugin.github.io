@@ -2,7 +2,11 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 : "${THEOS:?Theos toolchain required}"
-mkdir -p "$ROOT/packages" "$ROOT/bootmanager/BootManagerPrefs/Resources"
+mkdir -p "$ROOT/packages" "$ROOT/bootmanager/BootManagerPrefs/Resources" "$ROOT/bootmanager/BootManagerApp/Resources"
+for entry in 'Icon-60@2x.png:120' 'Icon-60@3x.png:180' 'Icon-76.png:76' 'Icon-76@2x.png:152' 'Icon-83.5@2x.png:167'; do
+  name="${entry%:*}"; size="${entry#*:}"
+  sips -z "$size" "$size" "$ROOT/bootmanager/icon.png" --out "$ROOT/bootmanager/BootManagerApp/Resources/$name" >/dev/null
+done
 cat > "$RUNNER_TEMP/bootmanager-icons.swift" <<'SWIFT'
 import AppKit
 let input = NSImage(contentsOfFile: CommandLine.arguments[1])!
@@ -39,7 +43,7 @@ PY
   fi
   install -m 0644 "$ROOT/bootmanager/LICENSE" "$stage/DEBIAN/copyright"
   install -m 0755 "$stage/${prefix}usr/libexec/bootmanager-helper" "$stage/${prefix}usr/libexec/bootmanager-validate"
-  for binary in "$stage/${prefix}Library/MobileSubstrate/DynamicLibraries/BootManager.dylib" "$stage/${prefix}Library/PreferenceBundles/BootManagerPrefs.bundle/BootManagerPrefs" "$stage/${prefix}usr/libexec/bootmanager-helper"; do
+  for binary in "$stage/${prefix}Library/MobileSubstrate/DynamicLibraries/BootManager.dylib" "$stage/${prefix}Applications/BootManager.app/BootManager" "$stage/${prefix}usr/libexec/bootmanager-helper"; do
     test -s "$binary"; ldid -e "$binary" >/dev/null
   done
   python3 - "$stage/${prefix}usr/libexec/bootmanager-helper" <<'PY'

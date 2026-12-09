@@ -5,7 +5,7 @@
   "banners": [
     {
       "url": "https://evoplugin.github.io/assets/evolution-banner-v1.png",
-      "title": "IosHelper",
+      "title": "Evolution",
       "package": "io.evolution.reinstallerpro",
       "hideShadow": true
     }

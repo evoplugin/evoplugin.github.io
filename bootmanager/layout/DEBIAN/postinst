@@ -5,4 +5,7 @@ case "${DPKG_MAINTSCRIPT_ARCH:-}" in iphoneos-arm64) prefix="/var/jb";; esac
 helper="$prefix/usr/libexec/bootmanager-helper"
 chown 0:0 "$helper"
 chmod 4755 "$helper"
+for uicache in "$prefix/usr/bin/uicache" "$prefix/bin/uicache" /usr/bin/uicache; do
+ if [ -x "$uicache" ]; then "$uicache" -p "$prefix/Applications/BootManager.app" || true; break; fi
+done
 exit 0

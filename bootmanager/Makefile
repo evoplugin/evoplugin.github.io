@@ -11,6 +11,6 @@ TWEAK_NAME = BootManager
 BootManager_FILES = Tweak.xm
 BootManager_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 BootManager_FRAMEWORKS = UIKit Foundation ImageIO
-SUBPROJECTS = BootManagerPrefs Helper
+SUBPROJECTS = BootManagerApp Helper
 include $(THEOS_MAKE_PATH)/tweak.mk
 include $(THEOS_MAKE_PATH)/aggregate.mk

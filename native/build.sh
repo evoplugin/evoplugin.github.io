@@ -13,7 +13,13 @@ bash "$ROOT/native/check-archive-safety.sh" "$SOURCE"
 # Generate the standard icon slots from the selected full-resolution image.
 python3 - "$SOURCE" "$ROOT/native/icon.png" <<'PY'
 import json,pathlib,subprocess,sys
-directory=pathlib.Path(sys.argv[1])/'iOS/Assets.xcassets/AppIcon.appiconset'
+assets=pathlib.Path(sys.argv[1])/'iOS/Assets.xcassets'
+directory=assets/'IosHelperApple.appiconset'
+directory.mkdir(parents=True,exist_ok=True)
+catalog=json.loads((assets/'AppIcon.appiconset/Contents.json').read_text())
+for entry in catalog['images']:
+    if entry.get('filename'): entry['filename']='IHApple-'+entry['filename']
+(directory/'Contents.json').write_text(json.dumps(catalog,indent=2))
 seen=set()
 for entry in json.loads((directory/'Contents.json').read_text())['images']:
     name=entry.get('filename')
@@ -25,7 +31,7 @@ PY
 cd "$SOURCE"
 pod install --repo-update
 set -o pipefail
-xcodebuild -workspace ReProvision.xcworkspace -scheme iOS -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO AD_HOC_CODE_SIGNING_ALLOWED=YES ARCHS=arm64 ONLY_ACTIVE_ARCH=NO ENABLE_BITCODE=NO ENABLE_ON_DEMAND_RESOURCES=NO IPHONEOS_DEPLOYMENT_TARGET=12.0 OTHER_LDFLAGS='$(inherited) -weak_framework UniformTypeIdentifiers' build 2>&1 | tee "$ROOT/native/build.log"
+xcodebuild -workspace ReProvision.xcworkspace -scheme iOS -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO AD_HOC_CODE_SIGNING_ALLOWED=YES ARCHS=arm64 ONLY_ACTIVE_ARCH=NO ENABLE_BITCODE=NO ENABLE_ON_DEMAND_RESOURCES=NO IPHONEOS_DEPLOYMENT_TARGET=12.0 OTHER_LDFLAGS='$(inherited) -weak_framework UniformTypeIdentifiers -framework Photos -framework AVKit' build 2>&1 | tee "$ROOT/native/build.log"
 mkdir -p "$ROOT/packages" "$ROOT/source-archives"
 for layout in rootless rootful; do
  stage="$(mktemp -d)"

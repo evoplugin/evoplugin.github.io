@@ -1,4 +1,9 @@
+#if BM_STANDALONE
+#define BMEditorBase UIViewController
+#else
 #import <Preferences/PSViewController.h>
+#define BMEditorBase PSViewController
+#endif
 #import <UIKit/UIKit.h>
 #import <PhotosUI/PhotosUI.h>
 #import "../Common.h"
@@ -11,7 +16,7 @@
 - (void)drawRect:(CGRect)rect { BMDrawLogo(self.bounds.size, self.configuration, self.logo); }
 @end
 
-@interface BootManagerPrefsController : PSViewController <UIDocumentPickerDelegate,PHPickerViewControllerDelegate>
+@interface BootManagerPrefsController : BMEditorBase <UIDocumentPickerDelegate,PHPickerViewControllerDelegate>
 @property(nonatomic,strong) NSMutableDictionary *configuration;
 @property(nonatomic,strong) UIImage *logo;
 @property(nonatomic,strong) BMCanvas *canvas;
