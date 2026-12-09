@@ -66,7 +66,7 @@
       "1.1.0"
     ],
     "accent": "#68CBA0",
-    "banner": "assets/banners/ioshelper-v2.png",
+    "banner": "assets/banners/ioshelper-v3.png",
     "license": "AGPLv3",
     "screenshots": [
       {
@@ -160,7 +160,7 @@
       "1.1.0"
     ],
     "accent": "#E9A845",
-    "banner": "assets/banners/amber-v2.png",
+    "banner": "assets/banners/amber-v3.png",
     "license": "MIT",
     "screenshots": [
       {
@@ -303,7 +303,7 @@
       "1.1.1"
     ],
     "accent": "#A89AEF",
-    "banner": "assets/banners/iconcustom-v2.png",
+    "banner": "assets/banners/iconcustom-v3.png",
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0 – 18.7.1"
@@ -367,7 +367,7 @@
       "1.1.1"
     ],
     "accent": "#74BDEB",
-    "banner": "assets/banners/gestures-v2.png",
+    "banner": "assets/banners/gestures-v3.png",
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0 – 18.7.1"

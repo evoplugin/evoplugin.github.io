@@ -31,7 +31,7 @@ export function generateDepictions(root,out,available,catalog,options={}){
   for(const [arch,title]of[['iphoneos-arm64','Size · rootless'],['iphoneos-arm','Size · rootful']]){const p=packages.find(p=>p.architecture===arch);if(p?.sizeBytes)facts.push([title,sizeLabel(p.sizeBytes)]);}
   facts.push(['iOS Versions',item.iosRange||'12.0 – 18.7.1']);
   if(item.license)facts.push(['License',item.license]);
-  const details=[{class:'DepictionSubheaderView',title:item.description,useBoldText:true},...(warning?[{class:'DepictionMarkdownView',markdown:'**'+warning+'**'}]:[])];
+  const details=[{class:'DepictionMarkdownView',markdown:'**'+item.description+'**'},...(warning?[{class:'DepictionMarkdownView',markdown:'**'+warning+'**'}]:[])];
   if(screenshots.length)details.push({class:'DepictionScreenshotsView',screenshots,itemCornerRadius:14,itemSize:'{194, 346}'});
   if(note)details.push({class:'DepictionMarkdownView',markdown:note});
   details.push({class:'DepictionHeaderView',title:'Compatibility',useBoldText:true},{class:'DepictionMarkdownView',markdown:compatibility},{class:'DepictionHeaderView',title:'Information',useBoldText:true},...facts.map(([title,text])=>({class:'DepictionTableTextView',title,text})),{class:'DepictionHeaderView',title:'Developer',useBoldText:true},{class:'DepictionTableTextView',title:'Name',text:'Неотеч'},{class:'DepictionTableButtonView',title:'Telegram · @NeooTechh',action:'https://t.me/NeooTechh',tintColor:accent},{class:'DepictionHeaderView',title:'Repository',useBoldText:true},{class:'DepictionTableButtonView',title:'Evolution',action:'sileo://source/'+BASE,backupAction:BASE,tintColor:'#86DCA4'});

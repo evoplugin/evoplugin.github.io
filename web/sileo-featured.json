@@ -4,7 +4,7 @@
   "itemCornerRadius": 12,
   "banners": [
     {
-      "url": "https://evoplugin.github.io/assets/evolution-banner-v2.png",
+      "url": "https://evoplugin.github.io/assets/evolution-banner-v3.png",
       "title": "",
       "package": "io.evolution.reinstallerpro",
       "hideShadow": true
