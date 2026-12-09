@@ -7,7 +7,8 @@
     "reason": "Withdrawn after a confirmed SpringBoard crash / Safe Mode. Uninstall and Respring.",
     "testingVersions": [],
     "releaseVersions": [
-      "1.1.0"
+      "1.1.0",
+      "1.1.1"
     ]
   },
   "io.evolution.gesturesplus": {
@@ -18,7 +19,8 @@
     "reason": "Withdrawn after status bar, Control Center and lock screen layout regressions. Uninstall and Respring.",
     "testingVersions": [],
     "releaseVersions": [
-      "1.1.0"
+      "1.1.0",
+      "1.1.1"
     ]
   },
   "io.evolution.bootmanager": {

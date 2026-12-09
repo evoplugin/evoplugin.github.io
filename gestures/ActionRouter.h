@@ -1,12 +1,15 @@
 #ifndef EVOLUTION_ACTION_ROUTER_H
 #define EVOLUTION_ACTION_ROUTER_H
 #import "../shared/RuntimeGuard.h"
+static inline id GPObject(id target,NSString *name,id argument,BOOL hasArgument) {
+    SEL selector=NSSelectorFromString(name);EVType type[]={EVObject};
+    if(!target||!EVMethodMatches(object_isClass(target)?(Class)target:[target class],selector,object_isClass(target),EVObject,type,hasArgument?1:0))return nil;
+    NSInvocation *call=[NSInvocation invocationWithMethodSignature:[target methodSignatureForSelector:selector]];
+    call.target=target;call.selector=selector;if(hasArgument)[call setArgument:&argument atIndex:2];
+    @try{[call invoke];__unsafe_unretained id value=nil;[call getReturnValue:&value];return value;}@catch(NSException *exception){return nil;}
+}
 static inline id GPShared(NSString *name) {
-    Class cls=NSClassFromString(name);SEL selector=NSSelectorFromString(@"sharedInstance");
-    if(!EVMethodMatches(cls,selector,YES,EVObject,NULL,0))return nil;
-    NSInvocation *call=[NSInvocation invocationWithMethodSignature:[cls methodSignatureForSelector:selector]];
-    call.target=cls;call.selector=selector;[call invoke];
-    __unsafe_unretained id value=nil;[call getReturnValue:&value];return value;
+    return GPObject(NSClassFromString(name),@"sharedInstance",nil,NO);
 }
 static inline BOOL GPNoArguments(id target,NSString *name) {
     SEL selector=NSSelectorFromString(name);

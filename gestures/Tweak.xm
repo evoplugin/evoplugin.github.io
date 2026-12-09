@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #import "State.h"
 #import "../shared/RuntimeGuard.h"
-#import "BottomBar.inc"
+#import "SystemOverlay.inc"
 static id GPValue(id object,NSString *key){@try{return[object valueForKey:key];}@catch(NSException *exception){return nil;}}
 static void GPButtons(UIView *view){if(!GPEnabled||!GPLockButtons)return;UIControl *flash=GPValue(view,@"flashlightButton"),*camera=GPValue(view,@"cameraButton");BOOL hasFlash=[flash isKindOfClass:UIControl.class],hasCamera=[camera isKindOfClass:UIControl.class];if(hasFlash)flash.hidden=!GPFlash;if(hasCamera)camera.hidden=!GPCamera;if(GPSwap&&hasFlash&&hasCamera&&flash.superview==camera.superview&&!CGRectIsEmpty(flash.frame)&&!CGRectIsEmpty(camera.frame)){CGRect original=flash.frame;flash.frame=camera.frame;camera.frame=original;}}
 // Device type spoofing is deliberately removed after the confirmed

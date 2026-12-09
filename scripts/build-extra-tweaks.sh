@@ -14,10 +14,16 @@ done
 if [ "$module" = iconcustom ]; then
  cc -std=c11 -Wall -Wextra -Werror "$ROOT/iconcustom/tests/grid.c" -o "$RUNNER_TEMP/iconcustom-grid"
  "$RUNNER_TEMP/iconcustom-grid"
+ clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics "$ROOT/iconcustom/tests/grid-info.m" -o "$RUNNER_TEMP/iconcustom-grid-info"
+ "$RUNNER_TEMP/iconcustom-grid-info"
 fi
 if [ "$module" = gestures ]; then
  cc -std=c11 -Wall -Wextra -Werror "$ROOT/gestures/tests/gesture-policy.c" -o "$RUNNER_TEMP/gestures-policy"
  "$RUNNER_TEMP/gestures-policy"
+ cc -std=c11 -Wall -Wextra -Werror "$ROOT/gestures/tests/reveal-policy.c" -o "$RUNNER_TEMP/gestures-reveal"
+ "$RUNNER_TEMP/gestures-reveal"
+ clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics "$ROOT/gestures/tests/system-input.m" -o "$RUNNER_TEMP/gestures-input"
+ "$RUNNER_TEMP/gestures-input"
  clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics "$ROOT/gestures/tests/action-router.m" -o "$RUNNER_TEMP/gestures-router"
  "$RUNNER_TEMP/gestures-router"
 fi
