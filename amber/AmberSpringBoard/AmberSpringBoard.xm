@@ -2,10 +2,16 @@
 #import "../Header.h"
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
+#import "../RefreshPolicy.h"
 
 @interface SBUIFlashlightController : NSObject
 + (instancetype)sharedInstance;
 @property (assign) NSUInteger level;
+- (void)_setFlashlightLevel:(float)level;
+@end
+@interface EvoAmberFlashlightDevice : NSObject
+- (float)flashlightLevel;
+- (BOOL)setFlashlightLevel:(float)level withError:(NSError **)error;
 @end
 @interface CCUIFlashlightBackgroundViewController : UIViewController
 - (void)_updateGlyphForFlashlightLevel:(NSUInteger)level;
@@ -51,6 +57,34 @@ static NSString *AmberModeName(PSAmberMode mode) {
 }
 static id AmberValue(id object, NSString *key) {
     @try { return [object valueForKey:key]; } @catch (__unused NSException *exception) { return nil; }
+}
+static void AmberReapplyCurrentBrightness(SBUIFlashlightController *controller) {
+    if (!controller || ![controller respondsToSelector:@selector(level)] || ![controller respondsToSelector:@selector(setLevel:)]) return;
+    NSUInteger originalLevel = controller.level;
+    if (!originalLevel) return;
+    EvoAmberFlashlightDevice *hardware = AmberValue(controller, @"_flashlight");
+    if ([hardware respondsToSelector:@selector(flashlightLevel)]) {
+        float original = hardware.flashlightLevel;
+        float refresh = EvoAmberRefreshLevel(original);
+        if (!refresh) return;
+        // setLevel:sameValue is discarded by SpringBoard. Use its hardware
+        // submission path so the ISP hooks run immediately; keep the slider's
+        // integer level unchanged and restore the exact float, not level/4.
+        if ([controller respondsToSelector:@selector(_setFlashlightLevel:)]) {
+            [controller _setFlashlightLevel:refresh];
+            [controller _setFlashlightLevel:original];
+            return;
+        }
+        if ([hardware respondsToSelector:@selector(setFlashlightLevel:withError:)]) {
+            [hardware setFlashlightLevel:refresh withError:nil];
+            [hardware setFlashlightLevel:original withError:nil];
+            return;
+        }
+    }
+    // Legacy systems without an exposed float backend still receive a real
+    // hardware transition. Never delay restoration or turn on an idle torch.
+    controller.level = 0;
+    controller.level = originalLevel;
 }
 static void AmberInstallTap(UIView *view, CCUIFlashlightBackgroundViewController *controller) {
     if (![view isKindOfClass:[UIView class]]) return;
@@ -107,7 +141,7 @@ static void AmberPreferencesChanged(CFNotificationCenterRef center, void *observ
         CFPreferencesAppSynchronize(kDomain);
         AmberStoreMode(AmberCurrentMode());
         SBUIFlashlightController *flashlight = [objc_getClass("SBUIFlashlightController") sharedInstance];
-        if ([flashlight respondsToSelector:@selector(setLevel:)]) flashlight.level = flashlight.level;
+        AmberReapplyCurrentBrightness(flashlight);
         AmberRefresh(visibleAmberController, flashlight.level);
     });
 }
@@ -135,7 +169,7 @@ static void AmberPreferencesChanged(CFNotificationCenterRef center, void *observ
     unsigned mask = 0;
     for (int i=0; i<PSAmberModeCount; i++) if (AmberAllowsMode((PSAmberMode)i)) mask |= 1u << i;
     AmberStoreMode((PSAmberMode)EvoAmberNextMode(AmberEnabled(), mask, current));
-    flashlight.level = flashlight.level;
+    AmberReapplyCurrentBrightness(flashlight);
     [self _updateGlyphForFlashlightLevel:flashlight.level];
 }
 %end

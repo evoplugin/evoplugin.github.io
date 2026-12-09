@@ -1,3 +1,9 @@
+1.1.0 Beta 4
+- Apply a temperature change immediately instead of resubmitting a cached integer brightness.
+- Refresh one LED intensity step and restore the exact brightness float without moving the slider.
+- Keep an off flashlight off; synchronize camera-process preferences after a mode change.
+- Cover zero, invalid, boundary and 65,535 positive intensity values in the policy checks.
+
 1.1.0 Beta 3
 - Register flashlight hooks after FlashlightModule.bundle is loaded.
 - Rebind the header gesture after layout when UIKit replaces header views.

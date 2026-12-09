@@ -5,6 +5,7 @@
 static CFStringRef const amberModeKey = CFSTR("PSLEDMode");
 static CFStringRef const kDomain = CFSTR("com.apple.coremedia");
 static CFStringRef const amberSettingsNotification = CFSTR("io.evolution.amber/preferenceschanged");
+static CFStringRef const amberLEDChangedNotification = CFSTR("io.evolution.amber/ledchanged");
 typedef NS_ENUM(int, PSAmberMode) {
     PSAmberModeDefault = 0,
     PSAmberModeOrange,
@@ -41,4 +42,5 @@ static inline void AmberStoreMode(PSAmberMode mode) {
     CFPreferencesSetAppValue(amberModeKey, value, kDomain);
     CFPreferencesAppSynchronize(kDomain);
     CFRelease(value);
+    CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), amberLEDChangedNotification, NULL, NULL, YES);
 }

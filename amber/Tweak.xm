@@ -165,7 +165,12 @@ static void *findIndividualTorchLEDLevels(MSImageRef image, int ver) {
     return MSFindSymbol(image, symbol);
 }
 
+static void AmberHardwarePreferencesChanged(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef info) {
+    CFPreferencesAppSynchronize(kDomain);
+}
+
 %ctor {
+    CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, AmberHardwarePreferencesChanged, amberLEDChangedNotification, NULL, CFNotificationSuspensionBehaviorCoalesce);
     int hvers[] = { 16, 13, 10, 9, 6 };
     BOOL hookedQuad = NO;
     int dualVer = 0;
