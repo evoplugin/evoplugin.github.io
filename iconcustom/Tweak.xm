@@ -49,7 +49,7 @@ static BOOL ICRefreshQueued=NO;
 static NSInteger ICMode=2;
 static NSString *ICColor=@"#D8D8D8";
 static NSHashTable *ICLists;
-static char ICRootKey,ICMapKey,ICBaseWidthKey,ICBackgroundKey,ICHandleKey,ICOverlayKey,ICSignatureKey,ICGlassSignatureKey,ICDecoratingKey,ICCustomizeKey;
+static char ICMapKey,ICBaseWidthKey,ICBackgroundKey,ICHandleKey,ICOverlayKey,ICSignatureKey,ICGlassSignatureKey,ICDecoratingKey,ICCustomizeKey;
 static void ICInstall(void);
 static id ICValue(id object,NSString *key){@try{return[object valueForKey:key];}@catch(NSException *exception){return nil;}}
 static NSString *ICIdentifier(id icon){id value=ICValue(icon,@"applicationBundleID");return[value isKindOfClass:NSString.class]&&[value length]?value:nil;}
@@ -171,3 +171,4 @@ static void ICInstall(void){static BOOL core=NO,views=NO,appearance=NO,installin
 static void ICChanged(CFNotificationCenterRef center,void *observer,CFStringRef name,const void *object,CFDictionaryRef info){dispatch_async(dispatch_get_main_queue(),^{ICLoad();ICInstall();ICRefresh();if(!ICEnabled)EVCleanStartup(ICDomain);});}
 static void ICRespring(CFNotificationCenterRef center,void *observer,CFStringRef name,const void *object,CFDictionaryRef info){dispatch_async(dispatch_get_main_queue(),^{EVCleanProjectStartup();exit(0);});}
 %ctor{EVRecoverStartup(ICDomain);ICLists=[NSHashTable weakObjectsHashTable];ICLoad();ICInstall();[NSNotificationCenter.defaultCenter addObserverForName:NSBundleDidLoadNotification object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note){ICInstall();}];CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),NULL,ICChanged,CFSTR("io.evolution.iconcustom/changed"),NULL,CFNotificationSuspensionBehaviorCoalesce);CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),NULL,ICRespring,CFSTR("io.evolution/respring"),NULL,CFNotificationSuspensionBehaviorCoalesce);}
+
