@@ -59,6 +59,7 @@ try {
   deb('io.test.withdrawn','1.0.0~dev2','iphoneos-arm64');
   metadata['io.test.hidden']={...metadata['io.test.good'],name:'Hidden',hidden:true};saveMetadata();
   deb('io.test.hidden','1.1.0','iphoneos-arm');
+  deb('io.test.hidden','1.0.0','iphoneos-arm');
   fs.mkdirSync(path.join(temporary,'public/packages'),{recursive:true});
   fs.writeFileSync(path.join(temporary,'public/packages/withdrawn-stale.deb'),'stale');
   execFileSync(process.execPath,[path.join(temporary,'scripts/build-repository.mjs')],{stdio:'pipe'});
@@ -69,9 +70,10 @@ try {
   assert(!index.includes('io.test.withdrawn'));
   assert(index.includes('SileoDepiction: https://evoplugin.github.io/depictions/io.test.good.json'));
   assert(!index.includes('io.test.hidden'));
-  assert.equal(fs.readdirSync(path.join(temporary,'public/packages')).length,3);
-  assert.equal(fs.readdirSync(path.join(temporary,'public/theipos/packages')).length,3);
+  assert.equal(fs.readdirSync(path.join(temporary,'public/packages')).length,4);
+  assert.equal(fs.readdirSync(path.join(temporary,'public/theipos/packages')).length,4);
   assert(fs.existsSync(path.join(temporary,'public/packages/io.test.hidden_1.1.0_iphoneos-arm.deb')));
+  assert(fs.existsSync(path.join(temporary,'public/packages/io.test.hidden_1.0.0_iphoneos-arm.deb')));
   assert(!fs.readFileSync(path.join(temporary,'public/depictions/io.test.hidden.html'),'utf8').includes('Снято с публикации'));
   assert(fs.existsSync(path.join(temporary,'public/depictions/io.test.withdrawn.html')));
   const testing=JSON.parse(fs.readFileSync(path.join(temporary,'public/testing/catalog.json')));

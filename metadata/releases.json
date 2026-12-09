@@ -2,8 +2,15 @@
   "io.evolution.reinstallerpro": {
     "name": "IosHelper",
     "icon": "ioshelper-v4.png",
-    "description": "iOS 12.0-18.7.1 - Install IPA files, manage signing certificates and renew sideloaded apps.",
+    "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Install IPA files, manage signing certificates and renew sideloaded apps.",
     "versions": [
+      {
+        "version": "1.1.3",
+        "date": "2026-12-09",
+        "changes": [
+          "Обновлён целевой диапазон в описании: iOS 12.0-18.7.1 / 26.0-26.0.1. Совместимость с iOS 26 ещё не проверена."
+        ]
+      },
       {
         "version": "1.1.2",
         "date": "2026-12-09",
@@ -86,13 +93,21 @@
         "caption": "Настройки и сертификаты"
       }
     ],
-    "iosRange": "12.0 – 18.7.1"
+    "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
+    "compatibility": "For jailbroken devices. Rootful arm64 and rootless arm64/arm64e packages. The listed iOS range is the project target; complete device and OS coverage has not yet been verified. iOS 26.0-26.0.1 is an unverified project target."
   },
   "io.evolution.amber": {
     "name": "Amber+",
     "icon": "amber-v4.png",
-    "description": "iOS 12.0-18.7.1 - Switch flashlight LED modes instantly while keeping your brightness level.",
+    "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Switch flashlight LED modes instantly while keeping your brightness level.",
     "versions": [
+      {
+        "version": "1.1.3",
+        "date": "2026-12-09",
+        "changes": [
+          "Обновлён целевой диапазон в описании: iOS 12.0-18.7.1 / 26.0-26.0.1. Совместимость с iOS 26 ещё не проверена."
+        ]
+      },
       {
         "version": "1.1.2",
         "date": "2026-12-09",
@@ -176,7 +191,8 @@
         "caption": "Тёплый свет"
       }
     ],
-    "iosRange": "12.0 – 18.7.1"
+    "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
+    "compatibility": "For jailbroken devices. Rootful arm64 and rootless arm64/arm64e packages. The listed iOS range is the project target; complete device and OS coverage has not yet been verified. iOS 26.0-26.0.1 is an unverified project target."
   },
   "io.evolution.bootmanager": {
     "name": "BootManager",
@@ -246,8 +262,15 @@
   "io.evolution.iconcustom": {
     "name": "IconCustom",
     "icon": "iconcustom-v4.png",
-    "description": "iOS 12.0-18.7.1 - Customize home screen icon tiles, appearance and glass backgrounds.",
+    "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Customize home screen icon tiles, appearance and glass backgrounds.",
     "versions": [
+      {
+        "version": "1.1.4",
+        "date": "2026-12-09",
+        "changes": [
+          "Обновлён целевой диапазон в описании: iOS 12.0-18.7.1 / 26.0-26.0.1. Совместимость с iOS 26 ещё не проверена."
+        ]
+      },
       {
         "version": "1.1.3",
         "date": "2026-12-09",
@@ -316,11 +339,19 @@
     "banner": "assets/banners/iconcustom-v3.png",
     "license": "MIT",
     "screenshots": [],
-    "iosRange": "12.0 – 18.7.1",
-    "hidden": true
+    "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
+    "hidden": true,
+    "compatibility": "For jailbroken devices. Rootful arm64 and rootless arm64/arm64e packages. The listed iOS range is the project target; complete device and OS coverage has not yet been verified. iOS 26.0-26.0.1 is an unverified project target."
   },
   "io.evolution.gesturesplus": {
     "versions": [
+      {
+        "version": "1.1.3",
+        "date": "2026-12-09",
+        "changes": [
+          "Обновлён целевой диапазон в описании: iOS 12.0-18.7.1 / 26.0-26.0.1. Совместимость с iOS 26 ещё не проверена."
+        ]
+      },
       {
         "version": "1.1.2",
         "date": "2026-12-09",
@@ -367,7 +398,7 @@
         ]
       }
     ],
-    "description": "iOS 12.0-18.7.1 - Enable modern iPhone gestures, the home indicator and lock screen shortcuts.",
+    "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Enable modern iPhone gestures, the home indicator and lock screen shortcuts.",
     "name": "Gestures+",
     "icon": "gestures-v4.png",
     "note": "Версия 1.1.2 содержит изменения после проверки 1.1.1 на устройстве. Полная совместимость и отсутствие сбоев ещё не подтверждены.",
@@ -381,13 +412,23 @@
     "banner": "assets/banners/gestures-v3.png",
     "license": "MIT",
     "screenshots": [],
-    "iosRange": "12.0 – 18.7.1"
+    "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
+    "compatibility": "For jailbroken devices. Rootful arm64 and rootless arm64/arm64e packages. The listed iOS range is the project target; complete device and OS coverage has not yet been verified. iOS 26.0-26.0.1 is an unverified project target."
   },
   "io.evolution.tgupdatebypass": {
     "name": "TGUpdateBypass",
     "icon": "tgupdatebypass.png",
-    "description": "iOS 9.0-18.7.1 - Automatically suppress supported Telegram update reminders. No settings required.",
+    "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Automatically suppress supported Telegram update reminders. No settings required.",
     "versions": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-09",
+        "changes": [
+          "Первый обычный релиз 1.0: автоматическое включение без настроек, старый и новый парсеры Telegram.",
+          "Пользователь подтвердил работу предыдущей Beta 2 на iPhone 5s. Код обхода сохранён.",
+          "Обновлён целевой диапазон в описании: iOS 12.0-18.7.1 / 26.0-26.0.1. Совместимость с iOS 26 ещё не проверена."
+        ]
+      },
       {
         "version": "1.0.0~beta2",
         "date": "2026-12-09",
@@ -412,8 +453,8 @@
     "banner": "assets/banners/tgupdatebypass-v1.png",
     "license": "MIT",
     "screenshots": [],
-    "iosRange": "9.0 – 18.7.1",
-    "note": "Beta 2: работает сразу, без настроек. После установки открой Telegram заново. Совместимость со всеми версиями ещё не подтверждена; отказ сервера не устраняется скрытием окна.",
-    "compatibility": "Compatible 64-bit Telegram builds exposing the guarded MTProtoKit request parser. Legacy and modern request methods and three help.appUpdate response formats are supported, without a Telegram version allowlist. Rootful arm64: iOS 9.0+; rootless arm64/arm64e: iOS 15.0+. No armv7/32-bit package. Coverage through iOS 18.7.1 and every client release remains unverified."
+    "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
+    "note": "Релиз 1.0. Работает сразу, без настроек. После установки открой Telegram заново. Работа Beta 2 подтверждена пользователем на iPhone 5s; все версии Telegram и iOS 26 ещё не проверены.",
+    "compatibility": "Compatible 64-bit Telegram builds exposing the guarded MTProtoKit request parser. Legacy and modern request methods and three help.appUpdate response formats are supported, without a Telegram version allowlist. Rootful arm64: iOS 9.0+; rootless arm64/arm64e: iOS 15.0+. No armv7/32-bit package. Coverage through iOS 18.7.1 and every client release remains unverified. iOS 26.0-26.0.1 is an unverified project target."
   }
 }

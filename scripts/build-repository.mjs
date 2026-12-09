@@ -40,6 +40,12 @@ if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort
  if(quarantine[fields.Package]?.releaseVersions&&!quarantine[fields.Package].releaseVersions.includes(fields.Version))continue;
  if(!available.has(fields.Package))available.set(fields.Package,new Set());
  available.get(fields.Package).add(fields.Version);
+ // Hidden releases remain reachable through existing direct links after
+ // newer hidden builds are added; quarantine checks above still apply.
+ if(metadata[fields.Package]?.hidden){
+  fs.mkdirSync(path.join(out,'packages'),{recursive:true});
+  fs.copyFileSync(source,path.join(out,'packages',name));
+ }
  const key=fields.Package+'|'+fields.Architecture;
  const previous=latest.get(key);
  if(previous){try{execFileSync('dpkg',['--compare-versions',fields.Version,'gt',previous.fields.Version],{stdio:'ignore'});}catch{continue;}}

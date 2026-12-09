@@ -1,6 +1,6 @@
 # TGUpdateBypass
 
-Beta 2 runs automatically in compatible Telegram processes. There is no Settings page or Enabled switch. After installing/upgrading, Telegram is terminated normally so that the new tweak loads when the user reopens the app. Existing Telegram data is not deleted.
+Release 1.0.0 runs automatically in compatible Telegram processes. There is no Settings page or Enabled switch. After installing/upgrading, Telegram is terminated normally so that the new tweak loads when the user reopens the app. Existing Telegram data is not deleted.
 
 The scope uses the `Telegram` executable rather than a fixed bundle identifier, so re-signed copies can load it too. Extensions and SpringBoard are excluded. The package targets rootful arm64 on iOS 9.0+ and rootless arm64/arm64e on iOS 15.0+. Both Mach-O minimum versions are checked in CI. There is no armv7/32-bit package.
 
@@ -9,6 +9,8 @@ The tweak supports the legacy three-argument and modern four-argument MTRequest 
 Known complete help.getAppUpdate requests and top-level help.appUpdate responses from three API generations are handled. The client's own parser decodes help.noAppUpdate, preserving its native boxed response type. If unsupported, parsing falls back to the original response. The tweak does not drop transport requests, fabricate callbacks, modify login methods, spoof account or app credentials, inspect chat contents, or write/send diagnostics.
 
 Full compatibility with every Telegram build is NOT established. Source compatibility checks and successful compilation do not replace testing on an iPhone. A server-rejected protocol, app version or login cannot be restored merely by hiding an update window. Service notifications and OS security update warnings are separate mechanisms and are not indiscriminately suppressed.
+
+The owner reported that Beta 2 works on an iPhone 5s; the exact Telegram and iOS builds were not recorded. Release 1.0.0 preserves that bypass code. The shared repository description target is iOS 12.0-18.7.1 / 26.0-26.0.1. iOS 26 compatibility remains unverified.
 
 Evidence:
 - Legacy MTRequest (Telegram 5.1 submodule): https://github.com/peter-iakovlev/MtProtoKit/blob/e12b06d78569b89bb3aae0ce473d17426e9a278f/MTProtoKit/MTRequest.h

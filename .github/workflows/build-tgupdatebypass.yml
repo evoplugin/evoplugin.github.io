@@ -39,14 +39,14 @@ jobs:
           name: tgupdatebypass-debs
           path: dist/tgupdatebypass/*.deb
           if-no-files-found: error
-      - name: Publish beta packages
+      - name: Publish release packages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/apt'
         run: |
           git config user.name 'Evolution build'
           git config user.email 'evolution-build@users.noreply.github.com'
           git add packages/io.evolution.tgupdatebypass_*.deb
           git diff --cached --quiet && exit 0
-          git commit -m 'Publish TGUpdateBypass beta packages'
+          git commit -m 'Publish TGUpdateBypass packages'
           for attempt in 1 2 3 4; do
             git pull --rebase --autostash origin apt
             if git push origin HEAD:apt; then exit 0; fi

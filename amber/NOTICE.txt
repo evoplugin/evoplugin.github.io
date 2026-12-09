@@ -1,4 +1,6 @@
 Amber — Evolution edition
 Based on Amber by PoomSmart, https://github.com/PoomSmart/Amber, MIT license (see LICENSE).
 Evolution additions: Enabled preference, allowed-mode switches, Russian mode labels, guarded icon/label tap gestures, @NeooTechh link and custom icon.
-The iOS 12.0-18.7.1 prefix is the requested description format and target range. Actual support depends on architecture, jailbreak and flashlight hardware. Rootless builds require iOS 15+. iOS 12 interaction and all device/version combinations require runtime testing. No arbitrary RGB capability is provided.
+The iOS 12.0-18.7.1 / 26.0-26.0.1 prefix is the requested description format and target range. Actual support depends on architecture, jailbreak and flashlight hardware. Rootless builds require iOS 15+. iOS 12 interaction and all device/version combinations require runtime testing. No arbitrary RGB capability is provided.
+
+The iOS 26 range is a project target and has not been verified on a device.

@@ -5537,7 +5537,7 @@ index 38c846f..7f61f79 100644
 +Package: io.evolution.reinstallerpro
 +Name: IosHelper
 +Version: 1.1.0~beta3
-+Description: iOS 12.0-18.7.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
++Description: iOS 12.0-18.7.1 / 26.0-26.0.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
  Section: Utilities
 -Depends: firmware (>= 15.0)
 +Depends: firmware (>= 12.0)
@@ -5648,7 +5648,7 @@ index 416bf27..887bd5f 100644
 +Package: io.evolution.reinstallerpro
 +Name: IosHelper
 +Version: 1.1.0~beta3
-+Description: iOS 12.0-18.7.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
++Description: iOS 12.0-18.7.1 / 26.0-26.0.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
  Section: Utilities
  Depends: firmware (>= 15.0)
  Priority: optional
