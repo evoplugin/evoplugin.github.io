@@ -44,8 +44,9 @@
     "versions": [],
     "testingVersions": [],
     "releaseVersions": [
-      "0.1.0~beta2"
+      "0.1.0~beta3"
     ],
     "reason": "Only the reviewed integration candidate is indexed. Earlier build candidates were not published."
   }
 }
+

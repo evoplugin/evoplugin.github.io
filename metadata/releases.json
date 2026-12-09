@@ -473,7 +473,7 @@
     "description": "iOS 17 - Customize glass surfaces, icons, animations and system appearance in one place.",
     "versions": [
       {
-        "version": "0.1.0~beta2",
+        "version": "0.1.0~beta3",
         "date": "2026-12-09",
         "changes": [
           "Первая интеграционная бета для iOS 17: адаптированный движок Liquid Glass, общие настройки и собственные модули NewOS.",
@@ -492,3 +492,4 @@
     "compatibility": "For jailbroken iOS 17 only. The initial target is iPhone SE 2 on iOS 17.4.1; hardware validation is pending. Rootful arm64 and rootless arm64/arm64e. This is an iOS 26-inspired integration, with approximate icon/animation/Camera styling and original optional tones, not a complete OS or feature backport. The 26.7.3 label is cosmetic on the About page only. Original engine licenses and attribution are retained. iOS 12.0-18.7.1 support is planned, not implemented."
   }
 }
+

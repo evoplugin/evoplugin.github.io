@@ -23,7 +23,12 @@ static void NOSRespring(CFNotificationCenterRef center,void *observer,CFStringRe
   Class action=NSClassFromString(@"SBSRelaunchAction"),service=NSClassFromString(@"FBSSystemService");
   if(![action respondsToSelector:@selector(actionWithReason:options:targetURL:)]||![service respondsToSelector:@selector(sharedService)])return;
   id request=[action actionWithReason:@"NewOS" options:5 targetURL:nil];id manager=[service sharedService];
-  if(request&&[manager respondsToSelector:@selector(sendActions:withResult:)])[manager sendActions:[NSSet setWithObject:request] withResult:nil];
+  if(request&&[manager respondsToSelector:@selector(sendActions:withResult:)]){
+   ++NOSStartupGeneration;
+   CFPreferencesSetAppValue(CFSTR("NewOS.StartupPending"),kCFBooleanFalse,CFSTR("io.evolution.newos"));
+   CFPreferencesAppSynchronize(CFSTR("io.evolution.newos"));
+   [manager sendActions:[NSSet setWithObject:request] withResult:nil];
+  }
  });
 }
 %ctor{
@@ -34,3 +39,4 @@ static void NOSRespring(CFNotificationCenterRef center,void *observer,CFStringRe
  CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),NULL,NOSRespring,CFSTR("io.evolution.newos/Respring"),NULL,CFNotificationSuspensionBehaviorCoalesce);
  NOSArm();
 }
+
