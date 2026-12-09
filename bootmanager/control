@@ -1,9 +1,9 @@
 Package: io.evolution.bootmanager
 Name: BootManager
-Version: 1.1.0~beta1
+Version: 1.1.0~beta2
 Architecture: iphoneos-arm
 Description: iOS 12.0-18.7.1 - Personalize your jailbreak restart screen with a custom logo, size and position.
-Depends: mobilesubstrate, firmware (>= 12.0)
+Depends: firmware (>= 12.0)
 Author: Неотеч
 Maintainer: Неотеч
 Section: Tweaks

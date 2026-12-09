@@ -54,7 +54,7 @@ assert info['CFBundleIdentifier']=='io.evolution.bootmanager.app'
 assert info['CFBundleExecutable']=='BootManager'
 assert info['CFBundleDisplayName']=='BootManager'
 assert info['CFBundlePackageType']=='APPL'
-assert info['CFBundleVersion']=='11001'
+assert info['CFBundleVersion']=='11002'
 assert info['CFBundleSupportedPlatforms']==['iPhoneOS'] and info['LSRequiresIPhoneOS'] is True
 assert info['MinimumOSVersion']==('15.0' if '/var/jb/' in str(app) else '12.0')
 assert (app/info['CFBundleExecutable']).is_file()
@@ -65,7 +65,8 @@ for name,size in [('Icon-60@2x.png',120),('Icon-60@3x.png',180),('Icon-76.png',7
 print('BootManager app bundle: metadata, executable and all icon sizes verified.')
 PY
   install -m 0755 "$stage/${prefix}usr/libexec/bootmanager-helper" "$stage/${prefix}usr/libexec/bootmanager-validate"
-  for binary in "$stage/${prefix}Library/MobileSubstrate/DynamicLibraries/BootManager.dylib" "$stage/${prefix}Applications/BootManager.app/BootManager" "$stage/${prefix}usr/libexec/bootmanager-helper"; do
+  test ! -e "$stage/${prefix}Library/MobileSubstrate/DynamicLibraries/BootManager.dylib"
+  for binary in "$stage/${prefix}Applications/BootManager.app/BootManager" "$stage/${prefix}usr/libexec/bootmanager-helper"; do
     test -s "$binary"; ldid -e "$binary" >/dev/null
   done
   python3 - "$stage/${prefix}usr/libexec/bootmanager-helper" <<'PY'

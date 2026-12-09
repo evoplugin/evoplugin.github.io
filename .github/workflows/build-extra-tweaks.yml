@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       matrix:
         module: [iconcustom, gestures]
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 25
     env:
       THEOS: /tmp/evolution-theos

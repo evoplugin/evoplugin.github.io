@@ -3,6 +3,11 @@
 static NSString *BMPAssetPath(NSString *name){return BMPAssetName(name)?[[BM_DIRECTORY stringByAppendingPathComponent:@"project-assets"]stringByAppendingPathComponent:name]:nil;}
 static UIImage *BMPApple(BOOL dark){UIGraphicsBeginImageContextWithOptions(CGSizeMake(512,512),NO,1);NSString *glyph=@"\uf8ff";NSDictionary *attributes=@{NSFontAttributeName:[UIFont systemFontOfSize:430],NSForegroundColorAttributeName:dark?UIColor.blackColor:UIColor.whiteColor};CGSize size=[glyph sizeWithAttributes:attributes];[glyph drawAtPoint:CGPointMake((512-size.width)/2,(512-size.height)/2) withAttributes:attributes];UIImage *image=UIGraphicsGetImageFromCurrentImageContext();UIGraphicsEndImageContext();return image;}
 @class BMCanvas;
+@interface BMFullscreenPreview:UIViewController @end
+@implementation BMFullscreenPreview
+- (BOOL)prefersStatusBarHidden{return YES;}
+- (BOOL)prefersHomeIndicatorAutoHidden{return YES;}
+@end
 @interface BMItemView:UIImageView
 @property(nonatomic,strong) NSMutableDictionary *item;
 @property(nonatomic,weak) BMCanvas *canvas;
