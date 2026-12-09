@@ -13,11 +13,30 @@ permissions:
   id-token: write
 jobs:
   policy:
+    outputs:
+      modules: ${{ steps.modules.outputs.modules }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: modules
+        name: Select changed native modules
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PYMODULES'
+          import json,os,subprocess
+          before=os.environ.get('BEFORE','')
+          if len(before)==40 and set(before)!={'0'}:
+              changed=subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines()
+              shared=any(p.startswith('shared/') or p=='scripts/build-extra-tweaks.sh' for p in changed)
+              modules=[name for name in ['iconcustom','gestures'] if shared or any(p.startswith(name+'/') for p in changed)]
+          else: modules=[]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output: output.write('modules='+json.dumps(modules or ['iconcustom','gestures'])+'\n')
+          PYMODULES
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [iconcustom, gestures]
+        module: ${{ fromJSON(needs.policy.outputs.modules) }}
     runs-on: macos-15-intel
     timeout-minutes: 25
     env:
