@@ -82,7 +82,7 @@ text=text.replace(old,'''Class pickerClass = NSClassFromString(@"ATLApplicationL
 p.write_text(text,newline='\n')
 
 # Cap optional motion-highlight refreshes in the NewOS Lite profile.
-p=engine/'Shared/LGLiveBackdropView.m';text=p.read_text()
+p=engine/'Shared/LGLiveBackdropView.m';text='#import \"LGSharedSupport.h\"\n'+p.read_text()
 anchor='[sLGMotionDisplayLink addToRunLoop:NSRunLoop.mainRunLoop'
 assert anchor in text
 text=text.replace(anchor,'sLGMotionDisplayLink.preferredFramesPerSecond = LG_prefBool(@"NewOS.LiteMode", YES) ? 30 : 60;\n        '+anchor)
@@ -105,3 +105,4 @@ Depiction: https://evoplugin.github.io/depictions/io.evolution.newos.html
 Icon: https://evoplugin.github.io/assets/newos.png
 ''',encoding='utf-8',newline='\n')
 print('NewOS: pinned engine adapted; default-off router, independent preferences, original licenses and own modules installed.')
+
