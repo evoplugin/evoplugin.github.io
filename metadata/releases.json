@@ -473,7 +473,7 @@
     "description": "iOS 17 - Customize glass surfaces, icons, animations and system appearance in one place.",
     "versions": [
       {
-        "version": "0.1.0~beta1",
+        "version": "0.1.0~beta2",
         "date": "2026-12-09",
         "changes": [
           "Первая интеграционная бета для iOS 17: адаптированный движок Liquid Glass, общие настройки и собственные модули NewOS.",

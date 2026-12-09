@@ -38,5 +38,14 @@
     "disabled": true,
     "hidden": true,
     "testingVersions": []
+  },
+  "io.evolution.newos": {
+    "disabled": false,
+    "versions": [],
+    "testingVersions": [],
+    "releaseVersions": [
+      "0.1.0~beta2"
+    ],
+    "reason": "Only the reviewed integration candidate is indexed. Earlier build candidates were not published."
   }
 }
