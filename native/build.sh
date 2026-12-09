@@ -9,6 +9,7 @@ git clone "$UPSTREAM" "$SOURCE"
 git -C "$SOURCE" checkout --detach "$REVISION"
 git -C "$SOURCE" apply --check "$ROOT/native/reinstaller-pro.patch"
 git -C "$SOURCE" apply "$ROOT/native/reinstaller-pro.patch"
+bash "$ROOT/native/check-archive-safety.sh" "$SOURCE"
 # Generate the standard icon slots from the selected full-resolution image.
 python3 - "$SOURCE" "$ROOT/native/icon.png" <<'PY'
 import json,pathlib,subprocess,sys
@@ -53,4 +54,4 @@ PY
  dpkg-deb --root-owner-group -Zgzip -b "$stage" "$ROOT/packages/io.evolution.reinstallerpro_${version}_${arch}.deb"
  rm -r -- "$stage"
 done
-tar --exclude=.git --exclude=build --exclude=Pods --exclude=iOS/CydiaPackages --exclude=iOS/Package/var/jb/Applications --exclude=iOS/Package/var/jb/usr/libexec -czf "$ROOT/source-archives/IosHelper-1.0.0-beta-source.tar.gz" .
+tar --exclude=.git --exclude=build --exclude=Pods --exclude=iOS/CydiaPackages --exclude=iOS/Package/var/jb/Applications --exclude=iOS/Package/var/jb/usr/libexec -czf "$ROOT/source-archives/IosHelper-${version}-source.tar.gz" .

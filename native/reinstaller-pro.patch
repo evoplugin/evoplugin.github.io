@@ -431,10 +431,43 @@ index 451ceb5..553b244 100644
          if ([expiryDate compare:cutoffDate] == NSOrderedAscending && beforeApplications) {
              // expiry date is before the cutoff date.
 diff --git a/Shared/Application Database/RPVApplicationSigning.m b/Shared/Application Database/RPVApplicationSigning.m
-index a0b1ab9..9d7fd65 100644
+index a0b1ab9..0298838 100644
 --- a/Shared/Application Database/RPVApplicationSigning.m	
 +++ b/Shared/Application Database/RPVApplicationSigning.m	
-@@ -61,7 +61,7 @@ static RPVApplicationSigning *sharedInstance;
+@@ -7,6 +7,8 @@
+ //
+ 
+ #import "RPVApplicationSigning.h"
++#import "RPVResources.h"
++#import "RPVNotificationManager.h"
+ #import "EEBackend.h"
+ #import "RPVApplication.h"
+ #import "RPVApplicationDatabase.h"
+@@ -16,13 +18,23 @@
+ #import <dlfcn.h>
+ #import <objc/runtime.h>
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ // MCProfileConnection (ManagedConfiguration) - used to register a provisioning
+ // profile with the system so the OS trusts the signed app. Accessed purely via the
+ // ObjC runtime so there's no link-time dependency in non-UI targets.
+ @interface MCProfileConnection : NSObject
+ + (instancetype)sharedConnection;
++- (NSArray *)trustedCodeSigningIdentities;
++- (void)setTrustedCodeSigningIdentities:(NSArray *)identities;
+ @end
+ 
++@interface LSApplicationProxy : NSObject
+++ (instancetype)applicationProxyForIdentifier:(NSString *)identifier;
++- (NSString *)signerIdentity;
++- (NSString *)teamID;
++@end
+ /* Private headers */
+ @interface LSApplicationWorkspace : NSObject
+ + (instancetype)defaultWorkspace;
+@@ -61,7 +73,7 @@ static RPVApplicationSigning *sharedInstance;
  
      if (self) {
          self.observers = [NSMutableArray array];
@@ -443,8 +476,77 @@ index a0b1ab9..9d7fd65 100644
      }
  
      return self;
+@@ -290,6 +302,33 @@ static RPVApplicationSigning *sharedInstance;
+ // ("failed to verify code signature" at install / instant AMFI kill at launch, and no
+ // entry in Settings > VPN & Device Management). This mirrors what Sideloadly/AltStore
+ // do as a separate step. Best-effort + heavily logged so we can confirm the exact API.
++// Use only the installed app signed with this user's team. Preserve existing trust.
++// Private APIs are checked at runtime and the result is read back, never assumed.
++- (BOOL)_trustInstalledApplication:(NSString *)identifier {
++    @synchronized([RPVApplicationSigning class]) {
++        @try {
++            dlopen("/System/Library/PrivateFrameworks/ManagedConfiguration.framework/ManagedConfiguration",RTLD_LAZY);
++            id proxyClass=NSClassFromString(@"LSApplicationProxy");
++            if (![proxyClass respondsToSelector:@selector(applicationProxyForIdentifier:)]) return NO;
++            LSApplicationProxy *proxy=[proxyClass applicationProxyForIdentifier:identifier];
++            if (![proxy respondsToSelector:@selector(signerIdentity)] || ![proxy respondsToSelector:@selector(teamID)]) return NO;
++            NSString *team=[proxy teamID], *identity=[proxy signerIdentity];
++            if (![team isEqualToString:[RPVResources getTeamID]] || ![identity isKindOfClass:NSString.class] || !identity.length) return NO;
++            id connectionClass=NSClassFromString(@"MCProfileConnection");
++            if (![connectionClass respondsToSelector:@selector(sharedConnection)]) return NO;
++            id connection=[connectionClass sharedConnection];
++            if (![connection respondsToSelector:@selector(trustedCodeSigningIdentities)] || ![connection respondsToSelector:@selector(setTrustedCodeSigningIdentities:)]) return NO;
++            id existing=[connection trustedCodeSigningIdentities];
++            if (![existing isKindOfClass:NSArray.class]) return NO;
++            if ([existing containsObject:identity]) return YES;
++            NSMutableArray *updated=[existing mutableCopy]; [updated addObject:identity];
++            [connection setTrustedCodeSigningIdentities:updated];
++            id verified=[connection trustedCodeSigningIdentities];
++            return [verified isKindOfClass:NSArray.class] && [verified containsObject:identity];
++        } @catch (__unused NSException *exception) { return NO; }
++    }
++}
++
+ - (BOOL)_registerProvisioningProfileAtPath:(NSString *)profilePath {
+     NSMutableString *report = [NSMutableString string];
+     BOOL success = NO;
+@@ -417,6 +456,12 @@ static RPVApplicationSigning *sharedInstance;
+             }
+         }
+ 
++        if (result && [([RPVResources preferenceValueForKey:@"automaticallyTrustDeveloper"] ?: @YES) boolValue]) {
++            BOOL trusted=[self _trustInstalledApplication:bundleIdentifier];
++            if (!trusted) dispatch_async(dispatch_get_main_queue(), ^{
++                [[RPVNotificationManager sharedInstance] sendNotificationWithTitle:@"Проверка доверия" body:@"Приложение установлено. Если iOS запрашивает доверие разработчику, подтвердите его в Настройки → Основные → VPN и управление устройством." isDebugMessage:NO andNotificationID:nil];
++            });
++        }
+         if (result) {
+             // Update progress to 90% for this application.
+             for (id<RPVApplicationSigningProtocol> observer in [self.observers reverseObjectEnumerator]) {
+diff --git a/Shared/Application Database/RPVIpaBundleApplication.m b/Shared/Application Database/RPVIpaBundleApplication.m
+index d7db112..82f1afd 100644
+--- a/Shared/Application Database/RPVIpaBundleApplication.m	
++++ b/Shared/Application Database/RPVIpaBundleApplication.m	
+@@ -63,14 +63,13 @@ static BOOL (^_rpvDaemonFileCopyHandler)(NSString *srcPath, NSString *dstPath) =
+ 
+     BOOL scoped = [url startAccessingSecurityScopedResource];
+ 
+-    NSString *tmp = NSTemporaryDirectory();
+-    if (!tmp) tmp = @"/tmp";
++    NSString *tmp = @"/var/mobile/Library/Caches/io.evolution.reinstallerpro/Imports";
+ 
+     // Namespace the copy so concurrent imports don't clash, but keep the original
+     // filename so the .ipa extension (checked downstream) is preserved.
+     NSString *destDir = [tmp stringByAppendingPathComponent:[[NSUUID UUID] UUIDString]];
+-    [[NSFileManager defaultManager] createDirectoryAtPath:destDir withIntermediateDirectories:YES attributes:nil error:nil];
+-    NSString *dest = [destDir stringByAppendingPathComponent:[url lastPathComponent]];
++    [[NSFileManager defaultManager] createDirectoryAtPath:destDir withIntermediateDirectories:YES attributes:@{NSFilePosixPermissions:@0700} error:nil];
++    NSString *dest = [destDir stringByAppendingPathComponent:@"application.ipa"];
+ 
+     NSError *err = nil;
+     BOOL ok = [[NSFileManager defaultManager] copyItemAtURL:url toURL:[NSURL fileURLWithPath:dest] error:&err];
 diff --git a/Shared/Classes/UI/RPVInstalledViewController.h b/Shared/Classes/UI/RPVInstalledViewController.h
-index c4ed8d2..3abdfe2 100644
+index c4ed8d2..c66a45a 100644
 --- a/Shared/Classes/UI/RPVInstalledViewController.h
 +++ b/Shared/Classes/UI/RPVInstalledViewController.h
 @@ -16,6 +16,7 @@
@@ -452,15 +554,15 @@ index c4ed8d2..3abdfe2 100644
  #import "RPVApplicationSigning.h"
  
 -@interface RPVInstalledViewController : UIViewController <RPVInstalledSectionHeaderDelegate, UICollectionViewDelegate, UICollectionViewDataSource, UITableViewDelegate, UITableViewDataSource, RPVApplicationSigningProtocol, UIDocumentPickerDelegate>
-+@interface RPVInstalledViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, RPVApplicationSigningProtocol, UIDocumentPickerDelegate>
++@interface RPVInstalledViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, RPVApplicationSigningProtocol, UIDocumentPickerDelegate, UISearchBarDelegate>
 +@property(nonatomic,assign) NSInteger displayMode;
  -(void)installButtonTapped;
  @end
 diff --git a/Shared/Classes/UI/RPVInstalledViewController.m b/Shared/Classes/UI/RPVInstalledViewController.m
-index 8073af2..494e9e0 100644
+index 8073af2..3ac601a 100644
 --- a/Shared/Classes/UI/RPVInstalledViewController.m
 +++ b/Shared/Classes/UI/RPVInstalledViewController.m
-@@ -7,1158 +7,298 @@
+@@ -7,1158 +7,304 @@
  //
  
  #import "RPVInstalledViewController.h"
@@ -560,7 +662,8 @@ index 8073af2..494e9e0 100644
 +@property(nonatomic,strong) UILabel *stateLabel;
 +@property(nonatomic,strong) UIButton *importButton;
 +@property(nonatomic,strong) UIButton *renewButton;
-+@property(nonatomic,strong) UISegmentedControl *filter;
++@property(nonatomic,strong) UISearchBar *searchBar;
++@property(nonatomic,copy) NSArray<RPVApplication *> *renewable;
 +@property(nonatomic,copy) NSArray<RPVApplication *> *applications;
 +@property(nonatomic,copy) NSArray<RPVApplication *> *expiring;
 +@property(nonatomic,copy) NSArray<RPVApplication *> *other;
@@ -606,7 +709,7 @@ index 8073af2..494e9e0 100644
 -    self.currentSigningProgress = [NSMutableDictionary dictionary];
 -
 +    self.title = self.displayMode==1 ? @"Установка" : @"Подписи";
-+    self.applications = @[]; self.expiring = @[]; self.other = @[];
++    self.applications = @[]; self.expiring = @[]; self.other = @[]; self.renewable=@[];
 +    self.progress = [NSMutableDictionary dictionary];
 +    self.icons = [NSCache new];
      [[RPVApplicationSigning sharedInstance] addSigningUpdatesObserver:self];
@@ -816,7 +919,7 @@ index 8073af2..494e9e0 100644
 +        [stack.leadingAnchor constraintEqualToAnchor:self.dashboard.leadingAnchor constant:20],
 +        [stack.trailingAnchor constraintEqualToAnchor:self.dashboard.trailingAnchor constant:-20]]];
 +    UILabel *eyebrow = [UILabel new];
-+    eyebrow.text = @"EVOLUTION  /  1.0.0 BETA";
++    eyebrow.text = @"EVOLUTION  /  1.1.0 BETA";
 +    eyebrow.font = [UIFont fontWithName:@"Menlo-Regular" size:11];
 +    eyebrow.textColor = [UIColor colorWithWhite:0.55 alpha:1];
 +    [stack addArrangedSubview:eyebrow];
@@ -854,7 +957,7 @@ index 8073af2..494e9e0 100644
 +    self.importButton.hidden=self.displayMode!=1;
 +    [stack addArrangedSubview:self.importButton];
 +    self.renewButton = [UIButton buttonWithType:UIButtonTypeSystem];
-+    [self.renewButton setTitle:@"Продлить истекающие подписи" forState:UIControlStateNormal];
++    [self.renewButton setTitle:@"Продлить" forState:UIControlStateNormal];
 +    [self.renewButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
 +    self.renewButton.titleLabel.font = [UIFont systemFontOfSize:14 weight:UIFontWeightMedium];
 +    [self.renewButton.heightAnchor constraintEqualToConstant:32].active = YES;
@@ -865,13 +968,10 @@ index 8073af2..494e9e0 100644
 +        self.renewButton.layer.cornerRadius=14;
 +    }
 +    [stack addArrangedSubview:self.renewButton];
-+    self.filter = [[UISegmentedControl alloc] initWithItems:@[@"Все",@"Истекают",@"Другие"]];
-+    self.filter.selectedSegmentIndex = self.displayMode==1 ? 0 : 1;
-+    if (@available(iOS 13.0,*)) self.filter.selectedSegmentTintColor = [UIColor colorWithWhite:0.22 alpha:1];
-+    else self.filter.tintColor=[UIColor whiteColor];
-+    [self.filter setTitleTextAttributes:@{NSForegroundColorAttributeName:[UIColor whiteColor]} forState:UIControlStateNormal];
-+    [self.filter addTarget:self action:@selector(filterChanged) forControlEvents:UIControlEventValueChanged];
-+    [stack addArrangedSubview:self.filter];
++    self.searchBar=[UISearchBar new]; self.searchBar.delegate=self;
++    self.searchBar.placeholder=@"Поиск приложений"; self.searchBar.barStyle=UIBarStyleBlack;
++    self.searchBar.backgroundImage=[UIImage new]; self.searchBar.tintColor=[UIColor whiteColor];
++    [stack insertArrangedSubview:self.searchBar atIndex:0];
 +    self.tableView.tableHeaderView = self.dashboard;
  }
 -
@@ -1094,9 +1194,15 @@ index 8073af2..494e9e0 100644
 -            [self.expiringCollectionView reloadData];
 -            [self.recentTableView reloadData];
 +- (void)applicationsChanged:(NSNotification *)notification { [self reloadApplications]; }
-+- (void)filterChanged { [self.tableView reloadData]; }
++- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)text { [self.tableView reloadData]; }
++- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar { [searchBar resignFirstResponder]; }
 +- (NSArray<RPVApplication *> *)visibleApplications {
-+    return self.filter.selectedSegmentIndex==1 ? self.expiring : (self.filter.selectedSegmentIndex==2 ? self.other : self.applications);
++    NSArray *source=self.displayMode==1 ? self.applications : self.renewable;
++    NSString *query=[self.searchBar.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
++    if (!query.length) return source;
++    return [source filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(RPVApplication *app,NSDictionary *bindings) {
++        return [[app applicationName] rangeOfString:query options:NSCaseInsensitiveSearch|NSDiacriticInsensitiveSearch].location!=NSNotFound || [[app bundleIdentifier] rangeOfString:query options:NSCaseInsensitiveSearch].location!=NSNotFound;
++    }]];
 +}
 +- (void)reloadApplications {
 +    NSUInteger generation = ++self.reloadGeneration;
@@ -1251,9 +1357,10 @@ index 8073af2..494e9e0 100644
 +        dispatch_async(dispatch_get_main_queue(), ^{
 +            if (generation!=self.reloadGeneration) return;
 +            self.applications = all; self.other = external; self.expiring = expiring;
++            self.renewable=[all filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(id app,NSDictionary *bindings) { return ![external containsObject:app]; }]];
 +            self.summaryLabel.text = [NSString stringWithFormat:@"Приложений: %lu",(unsigned long)all.count];
 +            self.stateLabel.text = team.length ? [NSString stringWithFormat:@"Истекают скоро: %lu · Автопродление в настройках",(unsigned long)expiring.count] : @"Войдите в Apple ID в настройках для подписи";
-+            self.renewButton.enabled = expiring.count>0 && !self.signing;
++            self.renewButton.enabled = self.renewable.count>0 && !self.signing;
 +            self.importButton.enabled = !self.signing && !self.importing;
 +            [self.tableView.refreshControl endRefreshing];
 +            [self.tableView reloadData];
@@ -1269,7 +1376,7 @@ index 8073af2..494e9e0 100644
 -        return self.otherApplicationsDataSource.count > 0 ? self.otherApplicationsDataSource.count : 1;
 +- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section { return MAX(1,[self visibleApplications].count); }
 +- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
-+    return self.filter.selectedSegmentIndex==2 ? @"Приложения с другой подписью. При смене сертификата данные приложения могут быть потеряны." : @"Нажмите на приложение, чтобы проверить подпись или продлить её.";
++    return @"Нажмите на приложение, чтобы проверить подпись или продлить её.";
  }
 -
  - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -1526,7 +1633,7 @@ index 8073af2..494e9e0 100644
 +    RPVApplication *application = visible[indexPath.row];
 +    RPVApplicationDetailController *detail = [[RPVApplicationDetailController alloc] initWithApplication:application];
 +    detail.warnUserOnResign = [self.other containsObject:application];
-+    [detail setButtonTitle:@"Продлить подпись"];
++    [detail setButtonTitle:@"Продлить"];
 +    [self showDetail:detail];
 +}
 +- (void)showDetail:(RPVApplicationDetailController *)detail {
@@ -1538,11 +1645,12 @@ index 8073af2..494e9e0 100644
 +    [detail animateForPresentation];
 +}
 +- (void)confirmRenewal {
-+    if (!self.expiring.count || self.signing) return;
-+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Продлить подписи?" message:[NSString stringWithFormat:@"Приложений: %lu. Будет использован Apple ID из настроек.",(unsigned long)self.expiring.count] preferredStyle:UIAlertControllerStyleAlert];
++    NSArray *selected=[self visibleApplications];
++    if (!selected.count || self.signing) return;
++    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Продлить подписи?" message:[NSString stringWithFormat:@"Приложений: %lu. Будет использован Apple ID из настроек.",(unsigned long)selected.count] preferredStyle:UIAlertControllerStyleAlert];
 +    [alert addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
 +    [alert addAction:[UIAlertAction actionWithTitle:@"Подтвердить" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
-+        [[RPVApplicationSigning sharedInstance] resignSpecificApplications:self.expiring withTeamID:[RPVResources getTeamID] username:[RPVResources getUsername] password:[RPVResources getPassword]];
++        [[RPVApplicationSigning sharedInstance] resignSpecificApplications:selected withTeamID:[RPVResources getTeamID] username:[RPVResources getUsername] password:[RPVResources getPassword]];
 +    }]];
 +    [self presentViewController:alert animated:YES completion:nil];
  }
@@ -1873,7 +1981,7 @@ index 8073af2..494e9e0 100644
  - (void)installButtonTapped {
      UIDocumentPickerViewController *picker = nil;
  
-@@ -1170,7 +310,7 @@
+@@ -1170,7 +316,7 @@
          NSMutableArray<UTType *> *types = [NSMutableArray array];
          UTType *ipaType = [UTType typeWithFilenameExtension:@"ipa"];
          if (ipaType) [types addObject:ipaType];
@@ -1882,7 +1990,7 @@ index 8073af2..494e9e0 100644
          if (exportedIpaType && ![types containsObject:exportedIpaType]) [types addObject:exportedIpaType];
          // Safety net: if neither resolved, fall back to allowing all items rather than
          // presenting a picker that can select nothing.
-@@ -1192,6 +332,9 @@
+@@ -1192,6 +338,9 @@
      }
  
      picker.delegate = self;
@@ -1892,7 +2000,7 @@ index 8073af2..494e9e0 100644
      [self presentViewController:picker animated:YES completion:nil];
  }
  
-@@ -1206,7 +349,8 @@
+@@ -1206,7 +355,8 @@
  }
  
  - (void)_handlePickedIpaURL:(NSURL *)url {
@@ -1902,7 +2010,7 @@ index 8073af2..494e9e0 100644
  
      // Deliberately NOT bailing out on a non-".ipa" path extension here: files vended by a
      // third-party app's File Provider often arrive with a renamed/extension-less last path
-@@ -1234,8 +378,8 @@
+@@ -1234,8 +384,8 @@
      // instead of an empty, un-installable popup (or no reaction at all).
      if ([[ipaApplication bundleIdentifier] length] == 0) {
          dispatch_async(dispatch_get_main_queue(), ^{
@@ -1913,7 +2021,7 @@ index 8073af2..494e9e0 100644
                                                                  isDebugMessage:NO
                                                               andNotificationID:nil];
          });
-@@ -1249,7 +393,7 @@
+@@ -1249,7 +399,7 @@
          RPVApplicationDetailController *detailController = [[RPVApplicationDetailController alloc] initWithApplication:ipaApplication];
  
          // Update with current states.
@@ -1922,7 +2030,7 @@ index 8073af2..494e9e0 100644
          detailController.lockWhenInstalling = YES;
  
          // Add to the rootViewController of the application, as an effective overlay.
-@@ -1266,4 +410,5 @@
+@@ -1266,4 +416,5 @@
      });
  }
  
@@ -2535,10 +2643,18 @@ index fd69000..321bf94 100644
  
      return cell;
 diff --git a/Shared/Daemon/RPVDaemonListener.m b/Shared/Daemon/RPVDaemonListener.m
-index 8ff2d80..144d125 100644
+index 8ff2d80..f4da280 100644
 --- a/Shared/Daemon/RPVDaemonListener.m
 +++ b/Shared/Daemon/RPVDaemonListener.m
-@@ -13,9 +13,9 @@
+@@ -9,13 +9,17 @@
+ #import "RPVDaemonListener.h"
+ #import <mach/mach_error.h>
+ #import <notify.h>
++#import <sys/stat.h>
++#import <fcntl.h>
++#import <unistd.h>
++#import <errno.h>
+ #import "Headers/IOKit/pwr_mgt/IOPMLibPrivate.h"
  #import "RPVApplicationProtocol.h"
  
  #if TARGET_OS_TV
@@ -2550,7 +2666,7 @@ index 8ff2d80..144d125 100644
  #endif
  
  ///////////////////////////////////////////////////////////////////////////
-@@ -98,7 +98,7 @@ typedef enum : NSUInteger {
+@@ -98,7 +102,7 @@ typedef enum : NSUInteger {
  
  - (void)reloadSettings {
      // Reload settings.
@@ -2559,7 +2675,7 @@ index 8ff2d80..144d125 100644
  
      CFPreferencesAppSynchronize(CFSTR(APPLICATION_IDENTIFIER));
  
-@@ -118,7 +118,7 @@ typedef enum : NSUInteger {
+@@ -118,7 +122,7 @@ typedef enum : NSUInteger {
  
  - (void)setPreferenceKey:(NSString *)key withValue:(id)value {
      if (!key || !value) {
@@ -2568,7 +2684,7 @@ index 8ff2d80..144d125 100644
          return;
      }
  
-@@ -159,40 +159,40 @@ typedef enum : NSUInteger {
+@@ -159,40 +163,40 @@ typedef enum : NSUInteger {
      NSDate *nextFireDate = [self getPreferenceKey:@"nextFireDate"];
      NSTimeInterval nextFireInterval = [self heartbeatTimerInterval];
  
@@ -2618,7 +2734,7 @@ index 8ff2d80..144d125 100644
          CFRelease(scheduleDict);
      }
  
-@@ -201,7 +201,7 @@ typedef enum : NSUInteger {
+@@ -201,7 +205,7 @@ typedef enum : NSUInteger {
  }
  
  - (void)_restartSigningTimerWithInterval:(NSTimeInterval)interval {
@@ -2627,7 +2743,7 @@ index 8ff2d80..144d125 100644
  
      if (self.signingTimer)
          [self.signingTimer invalidate];
-@@ -213,22 +213,22 @@ typedef enum : NSUInteger {
+@@ -213,22 +217,22 @@ typedef enum : NSUInteger {
          [self _cancelAllWakeTimer];
  
          NSDate *wakeTime = [[NSDate date] dateByAddingTimeInterval:(interval - 10)];
@@ -2656,7 +2772,7 @@ index 8ff2d80..144d125 100644
          CFRelease(scheduleDict);
      }
  
-@@ -247,7 +247,7 @@ typedef enum : NSUInteger {
+@@ -247,7 +251,7 @@ typedef enum : NSUInteger {
          for (i = 0; i < count; i++) {
              CFDictionaryRef dict = (CFDictionaryRef)CFArrayGetValueAtIndex(events, i);
              CFStringRef id = (CFStringRef)CFDictionaryGetValue(dict, CFSTR(kIOPMPowerEventAppNameKey));
@@ -2665,7 +2781,7 @@ index 8ff2d80..144d125 100644
                  CFDateRef EventTime = (CFDateRef)CFDictionaryGetValue(dict, CFSTR(kIOPMPowerEventTimeKey));
                  CFStringRef EventType = (CFStringRef)CFDictionaryGetValue(dict, CFSTR(kIOPMPowerEventTypeKey));
                  IOReturn ret = IOPMCancelScheduledPowerEvent(EventTime, id, EventType);
-@@ -290,16 +290,16 @@ typedef enum : NSUInteger {
+@@ -290,16 +294,16 @@ typedef enum : NSUInteger {
      // Do checks for Low Power Mode stuff.
      BOOL isInLPM = [[NSProcessInfo processInfo] isLowPowerModeEnabled];
      if (isInLPM && ![self canSignInLowPowerMode]) {
@@ -2685,7 +2801,7 @@ index 8ff2d80..144d125 100644
      [self _initiateNewSigningRoutine];
  
      // Restart the timer with the full duration.
-@@ -309,19 +309,19 @@ typedef enum : NSUInteger {
+@@ -309,19 +313,19 @@ typedef enum : NSUInteger {
  - (void)_initiateNewSigningRoutine {
      // Launch our companion app backgrounded, and update the notification flag for it to
      // then initiate signing.
@@ -2708,7 +2824,7 @@ index 8ff2d80..144d125 100644
      [self _launchApplicationBackgroundedWithNotification:kShowQueuedUpdate];
  }
  
-@@ -332,7 +332,7 @@ typedef enum : NSUInteger {
+@@ -332,7 +336,7 @@ typedef enum : NSUInteger {
          // Error occured in launch.
  #if TARGET_OS_SIMULATOR
  #else
@@ -2717,7 +2833,7 @@ index 8ff2d80..144d125 100644
  #endif
      }
  
-@@ -366,7 +366,7 @@ typedef enum : NSUInteger {
+@@ -366,7 +370,7 @@ typedef enum : NSUInteger {
  }
  
  - (void)remoteObjectProxyErrorHandler:(RPVApplicationNotification)notification {
@@ -2726,7 +2842,7 @@ index 8ff2d80..144d125 100644
      // Drop the message onto a queue, and go from there
      if (!self.pendingXpcConnectionQueue)
          self.pendingXpcConnectionQueue = [NSMutableArray array];
-@@ -394,7 +394,7 @@ typedef enum : NSUInteger {
+@@ -394,7 +398,7 @@ typedef enum : NSUInteger {
  
      int result = SBSLaunchApplicationWithIdentifierAndLaunchOptions(CFSTR(APPLICATION_IDENTIFIER), (__bridge CFDictionaryRef)(launchOptions), 1);
  
@@ -2735,7 +2851,7 @@ index 8ff2d80..144d125 100644
      if (result == 0 && servicePid == 0) {
          // Aquire assertion now that we're launched.
          [self _aquireApplicationBackgroundAssertion];
-@@ -412,30 +412,30 @@ typedef enum : NSUInteger {
+@@ -412,30 +416,30 @@ typedef enum : NSUInteger {
      SBSProcessIDForDisplayIdentifier(CFSTR(APPLICATION_IDENTIFIER), &servicePid);
  
      if (servicePid != 0) {
@@ -2771,7 +2887,7 @@ index 8ff2d80..144d125 100644
      [self _releaseApplicationBackgroundAssertion];
  }
  
-@@ -443,7 +443,7 @@ typedef enum : NSUInteger {
+@@ -443,7 +447,7 @@ typedef enum : NSUInteger {
  #if TARGET_OS_SIMULATOR
      return;
  #else
@@ -2780,7 +2896,7 @@ index 8ff2d80..144d125 100644
  
      if (self.assertionFallbackTimer) {
          [self.assertionFallbackTimer invalidate];
-@@ -457,7 +457,7 @@ typedef enum : NSUInteger {
+@@ -457,7 +461,7 @@ typedef enum : NSUInteger {
  
  - (void)sb_didFinishLaunchingNotification {
      // Give the user a notification if they need to sign in to ReProvision after a respring/restart
@@ -2789,7 +2905,7 @@ index 8ff2d80..144d125 100644
  
      // Setup state for new SpringBoard launch
      self.springboardDidLaunchSeen = YES;
-@@ -466,7 +466,7 @@ typedef enum : NSUInteger {
+@@ -466,7 +470,7 @@ typedef enum : NSUInteger {
  
  - (void)sb_didUIUnlockNotification {
      // Start a signing routine since we had one trigger whilst locked.
@@ -2798,7 +2914,7 @@ index 8ff2d80..144d125 100644
  
      //    self.uiLockState = NO;
  
-@@ -484,7 +484,7 @@ typedef enum : NSUInteger {
+@@ -484,7 +488,7 @@ typedef enum : NSUInteger {
      if (self.springboardDidLaunchSeen) {
          self.springboardDidLaunchSeen = NO;
  
@@ -2807,7 +2923,7 @@ index 8ff2d80..144d125 100644
          [self _initiateApplicationCheckForCredentials];
      }
  }
-@@ -493,7 +493,7 @@ typedef enum : NSUInteger {
+@@ -493,7 +497,7 @@ typedef enum : NSUInteger {
      self.displayState = state > 0;
  
      if (state > 0) {
@@ -2816,7 +2932,7 @@ index 8ff2d80..144d125 100644
  
          // Restarting timer as needed.
          {
-@@ -501,20 +501,20 @@ typedef enum : NSUInteger {
+@@ -501,20 +505,20 @@ typedef enum : NSUInteger {
              NSTimeInterval nextFireInterval = [nextFireDate timeIntervalSinceDate:[NSDate date]];
  
              if (nextFireInterval <= 5) {  // seconds
@@ -2841,16 +2957,20 @@ index 8ff2d80..144d125 100644
          [self.signingTimer invalidate];
      }
  }
-@@ -525,7 +525,7 @@ typedef enum : NSUInteger {
+@@ -524,8 +528,11 @@ typedef enum : NSUInteger {
+ //////////////////////////////////////////////////////////////////////////
  
  - (BOOL)listener:(NSXPCListener *)listener shouldAcceptNewConnection:(NSXPCConnection *)newConnection {
++    pid_t applicationPID=0;
++    SBSProcessIDForDisplayIdentifier(CFSTR(APPLICATION_IDENTIFIER),&applicationPID);
++    if (applicationPID<=0 || newConnection.processIdentifier!=applicationPID) return NO;
      // Configure bi-directional communication
 -    NSLog(@"*** [reprovisiond] :: shouldAcceptNewConnection recieved.");
 +    NSLog(@"*** [reinstallerprod] :: shouldAcceptNewConnection recieved.");
  
      [newConnection setExportedInterface:[NSXPCInterface interfaceWithProtocol:@protocol(RPVDaemonProtocol)]];
      [newConnection setExportedObject:self];
-@@ -536,12 +536,12 @@ typedef enum : NSUInteger {
+@@ -536,12 +543,12 @@ typedef enum : NSUInteger {
      // When it is e.g. killed, then the invalidation handler is called
      __weak RPVDaemonListener *weakSelf = self;
      self.xpcConnection.interruptionHandler = ^{
@@ -2865,7 +2985,7 @@ index 8ff2d80..144d125 100644
          [weakSelf.xpcConnection invalidate];
          weakSelf.xpcConnection = nil;
      };
-@@ -554,13 +554,13 @@ typedef enum : NSUInteger {
+@@ -554,13 +561,13 @@ typedef enum : NSUInteger {
  
  - (void)applicationDidLaunch {
      if (!self.pendingXpcConnectionQueue || self.pendingXpcConnectionQueue.count == 0) {
@@ -2881,7 +3001,7 @@ index 8ff2d80..144d125 100644
  
      for (NSNumber *number in self.pendingXpcConnectionQueue) {
          RPVApplicationNotification notification = [number intValue];
-@@ -586,20 +586,20 @@ typedef enum : NSUInteger {
+@@ -586,20 +593,20 @@ typedef enum : NSUInteger {
  //////////////////////////////////////////////////////////////////////////
  
  - (void)applicationDidFinishTask {
@@ -2905,24 +3025,68 @@ index 8ff2d80..144d125 100644
  
      // Update our internal preferences from NSUserDefaults' shared suite.
      NSTimeInterval oldInterval = [self heartbeatTimerInterval];
-@@ -612,7 +612,7 @@ typedef enum : NSUInteger {
+@@ -612,37 +619,30 @@ typedef enum : NSUInteger {
  }
  
  - (void)copyFileAtPath:(NSString *)srcPath toPath:(NSString *)dstPath withReply:(void (^)(BOOL success))reply {
 -    NSLog(@"*** [reprovisiond] :: copyFileAtPath recieved: %@ -> %@", srcPath, dstPath);
-+    NSLog(@"*** [reinstallerprod] :: copyFileAtPath recieved: %@ -> %@", srcPath, dstPath);
- 
-     if (srcPath.length == 0 || dstPath.length == 0) {
-         reply(NO);
-@@ -634,7 +634,7 @@ typedef enum : NSUInteger {
-     NSError *err = nil;
-     BOOL ok = [fm copyItemAtPath:srcPath toPath:dstPath error:&err];
-     if (!ok) {
+-
+-    if (srcPath.length == 0 || dstPath.length == 0) {
+-        reply(NO);
+-        return;
+-    }
+-
+-    NSFileManager *fm = [NSFileManager defaultManager];
+-
+-    // The app normally creates the destination directory in its own tmp before asking,
+-    // but make sure it exists regardless.
+-    NSString *destDir = [dstPath stringByDeletingLastPathComponent];
+-    [fm createDirectoryAtPath:destDir withIntermediateDirectories:YES attributes:nil error:nil];
+-
+-    // Replace any stale destination from a previous attempt.
+-    if ([fm fileExistsAtPath:dstPath]) {
+-        [fm removeItemAtPath:dstPath error:nil];
+-    }
+-
+-    NSError *err = nil;
+-    BOOL ok = [fm copyItemAtPath:srcPath toPath:dstPath error:&err];
+-    if (!ok) {
 -        NSLog(@"*** [reprovisiond] :: copyFileAtPath failed: %@", err);
-+        NSLog(@"*** [reinstallerprod] :: copyFileAtPath failed: %@", err);
-         reply(NO);
-         return;
-     }
+-        reply(NO);
+-        return;
+-    }
+-
+-    // root just wrote the file; make sure the (mobile) app can read it back.
+-    [fm setAttributes:@{NSFilePosixPermissions : @(0644)} ofItemAtPath:dstPath error:nil];
+-
+-    reply(YES);
++    NSString *base=[[@"/var/mobile/Library/Caches" stringByResolvingSymlinksInPath] stringByAppendingPathComponent:@"io.evolution.reinstallerpro/Imports"];
++    NSString *parent=[[dstPath stringByDeletingLastPathComponent] stringByResolvingSymlinksInPath];
++    if (!srcPath.length || ![dstPath.lastPathComponent isEqualToString:@"application.ipa"] || ![[parent stringByDeletingLastPathComponent] isEqualToString:base] || ![[NSUUID alloc] initWithUUIDString:parent.lastPathComponent]) { reply(NO); return; }
++    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0), ^{
++        int input=open(srcPath.fileSystemRepresentation,O_RDONLY|O_NOFOLLOW);
++        int directory=-1,output=-1; BOOL success=NO; struct stat status; unsigned char signature[4];
++        if (input<0) { reply(NO); return; }
++        if (fstat(input,&status)==0 && S_ISREG(status.st_mode) && read(input,signature,4)==4 && memcmp(signature,"PK\003\004",4)==0 && lseek(input,0,SEEK_SET)>=0) {
++            directory=open(parent.fileSystemRepresentation,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);
++            if (directory>=0) output=openat(directory,"application.ipa",O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
++            if (output>=0) {
++                success=YES; unsigned char buffer[65536]; ssize_t count;
++                while ((count=read(input,buffer,sizeof(buffer)))>0) {
++                    ssize_t offset=0;
++                    while (offset<count) { ssize_t written=write(output,buffer+offset,count-offset); if (written<=0) { success=NO; break; } offset+=written; }
++                    if (!success) break;
++                }
++                if (count<0 || fchown(output,501,501)!=0 || fsync(output)!=0) success=NO;
++            }
++        }
++        close(input); if (output>=0) close(output);
++        if (!success && output>=0) unlinkat(directory,"application.ipa",0);
++        if (directory>=0) close(directory); reply(success);
++    });
+ }
+ 
+ //////////////////////////////////////////////////////////////////////////
 diff --git a/Shared/Daemon/entitlements.plist b/Shared/Daemon/entitlements.plist
 index 96a64d4..806ceb5 100644
 --- a/Shared/Daemon/entitlements.plist
@@ -3005,6 +3169,108 @@ index 019047c..8909a83 100644
      </array>
  
      <key>com.apple.security.iokit-user-client-class</key>
+diff --git a/Shared/libProvision/Apple Services/EEAppleServices.m b/Shared/libProvision/Apple Services/EEAppleServices.m
+index 42eaa00..3822097 100644
+--- a/Shared/libProvision/Apple Services/EEAppleServices.m	
++++ b/Shared/libProvision/Apple Services/EEAppleServices.m	
+@@ -11,6 +11,9 @@
+ #import "NSData+GZIP.h"
+ #import "RPVAuthentication.h"
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ NSString *const REClientID = @"XABBG36SBA";
+ NSString *const REProtocolVersion = @"QH65B2";
+ 
+diff --git a/Shared/libProvision/Apple Services/RPVLoginFallbackImpl.m b/Shared/libProvision/Apple Services/RPVLoginFallbackImpl.m
+index 8cdc7ce..b91f717 100644
+--- a/Shared/libProvision/Apple Services/RPVLoginFallbackImpl.m	
++++ b/Shared/libProvision/Apple Services/RPVLoginFallbackImpl.m	
+@@ -9,6 +9,9 @@
+ #import "RPVLoginFallbackImpl.h"
+ #import "AuthKit.h"
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ @interface RPVLoginFallbackImpl ()
+ @property (nonatomic, strong) AKAppleIDAuthenticationController* authenticationController;
+ @property (nonatomic, strong) NSString *clientInfoOverride;
+diff --git a/Shared/libProvision/Apple Services/RPVLoginImpl.m b/Shared/libProvision/Apple Services/RPVLoginImpl.m
+index 1370c8c..d799b52 100644
+--- a/Shared/libProvision/Apple Services/RPVLoginImpl.m	
++++ b/Shared/libProvision/Apple Services/RPVLoginImpl.m	
+@@ -21,7 +21,10 @@
+ 
+ #import <dlfcn.h>
+ 
+-#define DEBUG 1
++#ifdef DEBUG
++#undef DEBUG
++#endif
++#define DEBUG 0
+ 
+ struct ccrng_state *ccDRBGGetRngState(void);
+ 
+@@ -38,54 +41,9 @@ struct ccrng_state *ccDRBGGetRngState(void);
+ - (NSString *)serialNumber;
+ @end
+ 
+-static void writeToLogFile(const char *string) {
+-#if DEBUG
+-    NSString *txtFileName = @"/var/mobile/Documents/ReProvisionDebug.txt";
+-    NSString *final = [NSString stringWithFormat:@"(%@) %s\n", [NSDate date], string];
+-     
+-    NSFileHandle *fileHandle = [NSFileHandle fileHandleForWritingAtPath:txtFileName];
+-    if (fileHandle) {
+-        [fileHandle seekToEndOfFile];
+-        [fileHandle writeData:[final dataUsingEncoding:NSUTF8StringEncoding]];
+-        [fileHandle closeFile];
+-    } else {
+-        [final writeToFile:txtFileName
+-                atomically:NO
+-                  encoding:NSStringEncodingConversionAllowLossy
+-                     error:nil];
+-    }
+-#endif
+-}
+-
+-OS_FORMAT_PRINTF(1, 2)
+-static void log_error(const char *format, ...) {
+-    va_list args;
+-    va_start(args, format);
+-    char *str = NULL;
+-    vasprintf(&str, format, args);
+-    va_end(args);
+-
+-    NSLog(@"[ERROR] %s", str);
+-    writeToLogFile(str);
+-
+-    free(str);
+-}
+-
+-OS_FORMAT_PRINTF(1, 2)
+-static void log_debug(const char *format, ...) {
+-#if DEBUG
+-    va_list args;
+-    va_start(args, format);
+-    char *str = NULL;
+-    vasprintf(&str, format, args);
+-    va_end(args);
+-
+-    NSLog(@"[DEBUG] %s", str);
+-    writeToLogFile(str);
+-
+-    free(str);
+-#endif
+-}
++// Authentication payloads, tokens and responses must never be logged.
++static void log_error(const char *format, ...) { (void)format; }
++static void log_debug(const char *format, ...) { (void)format; }
+ 
+ static const char hexchars[] = "0123456789abcdef";
+ 
 diff --git a/Shared/libProvision/EEBackend.m b/Shared/libProvision/EEBackend.m
 index 4790687..ca1d559 100644
 --- a/Shared/libProvision/EEBackend.m
@@ -3019,10 +3285,20 @@ index 4790687..ca1d559 100644
      }
  
 diff --git a/Shared/libProvision/Provisioning/EEProvisioning.mm b/Shared/libProvision/Provisioning/EEProvisioning.mm
-index 2acc756..fe8bfc9 100644
+index 2acc756..cd8b253 100644
 --- a/Shared/libProvision/Provisioning/EEProvisioning.mm
 +++ b/Shared/libProvision/Provisioning/EEProvisioning.mm
-@@ -304,8 +304,8 @@
+@@ -24,6 +24,9 @@
+ 
+ #import <UIKit/UIKit.h>  // For device name
+ #import "RPVResources.h"
++
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
+ #endif
+ 
+ @implementation EEProvisioning
+@@ -304,8 +307,8 @@
            */
  
          NSString *privateKeyAccount = @"privateKey";
@@ -3033,7 +3309,7 @@ index 2acc756..fe8bfc9 100644
  
          BOOL hasValidCertificate = NO;
          NSDate *now = [NSDate date];
-@@ -380,8 +380,8 @@
+@@ -380,8 +383,8 @@
  
                          // Store new private key into the keychain for future usage.
                          NSString *privateKeyAccount = @"privateKey";
@@ -3044,7 +3320,7 @@ index 2acc756..fe8bfc9 100644
  
                          // Read certificate from result, and pass back to caller with the private key too.
                          completionHandler(nil, privateKey, certificate);
-@@ -407,8 +407,8 @@
+@@ -407,8 +410,8 @@
  
                                                 // Store new private key into the keychain for future usage.
                                                 NSString *privateKeyAccount = @"privateKey";
@@ -3055,7 +3331,7 @@ index 2acc756..fe8bfc9 100644
  
                                                 // Read certificate from result, and pass back to caller with the private key too.
                                                 completionHandler(nil, privateKey, certificate);
-@@ -433,10 +433,10 @@
+@@ -433,10 +436,10 @@
  
  - (NSString *)_identifierForCurrentMachine {
      // We're using a persistent UUID here, not a UDID or anything.
@@ -3068,11 +3344,72 @@ index 2acc756..fe8bfc9 100644
      }
      return uuid;
  }
+diff --git a/Shared/libProvision/SSZipArchive/SSZipArchive.m b/Shared/libProvision/SSZipArchive/SSZipArchive.m
+index 2081d23..21254a2 100755
+--- a/Shared/libProvision/SSZipArchive/SSZipArchive.m
++++ b/Shared/libProvision/SSZipArchive/SSZipArchive.m
+@@ -347,6 +347,7 @@ BOOL _fileIsSymbolicLink(const unz_file_info *fileInfo);
+                 [delegate zipArchiveProgressEvent:(NSInteger)currentPosition total:(NSInteger)fileSize];
+             }
+             
++            if (fileInfo.size_filename==0) { success=NO; break; }
+             char *filename = (char *)malloc(fileInfo.size_filename + 1);
+             if (filename == NULL)
+             {
+@@ -395,6 +396,13 @@ BOOL _fileIsSymbolicLink(const unz_file_info *fileInfo);
+             }
+             
+             NSString *fullPath = [destination stringByAppendingPathComponent:strPath];
++            NSString *archiveRoot=[destination.stringByStandardizingPath stringByResolvingSymlinksInPath];
++            NSString *safePath=[fullPath.stringByStandardizingPath stringByResolvingSymlinksInPath];
++            if ([strPath hasPrefix:@"/"] || [strPath.pathComponents containsObject:@".."] || (![safePath hasPrefix:[archiveRoot stringByAppendingString:@"/"]] && !(isDirectory && [safePath isEqualToString:archiveRoot]))) {
++                success=NO;
++                unzippingError=[NSError errorWithDomain:SSZipArchiveErrorDomain code:SSZipArchiveErrorCodeInvalidArguments userInfo:@{NSLocalizedDescriptionKey:@"Archive entry escapes the extraction directory."}];
++                break;
++            }
+             NSError *err = nil;
+             NSDictionary *directoryAttr;
+             if (preserveAttributes) {
+@@ -541,6 +549,10 @@ BOOL _fileIsSymbolicLink(const unz_file_info *fileInfo);
+                     break;
+                 }
+                 
++                NSString *linkTarget=[[[fullPath stringByDeletingLastPathComponent] stringByAppendingPathComponent:destinationPath].stringByStandardizingPath stringByResolvingSymlinksInPath];
++                if ([destinationPath hasPrefix:@"/"] || (![linkTarget isEqualToString:archiveRoot] && ![linkTarget hasPrefix:[archiveRoot stringByAppendingString:@"/"]])) {
++                    success=NO; unzippingError=[NSError errorWithDomain:SSZipArchiveErrorDomain code:SSZipArchiveErrorCodeInvalidArguments userInfo:@{NSLocalizedDescriptionKey:@"Archive symlink escapes the extraction directory."}]; break;
++                }
+                 // Check if the symlink exists and delete it if we're overwriting
+                 if (overwrite)
+                 {
+diff --git a/Shared/libProvision/Signing/EESigning.mm b/Shared/libProvision/Signing/EESigning.mm
+index 1282b2c..cf5d53f 100644
+--- a/Shared/libProvision/Signing/EESigning.mm
++++ b/Shared/libProvision/Signing/EESigning.mm
+@@ -7,6 +7,9 @@
+ //
+ 
+ #import "EESigning.h"
++
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
+ #include "ldid.hpp"
+ 
+ #include <openssl/err.h>
 diff --git a/iOS/Account/RPVAccount2FAViewController.m b/iOS/Account/RPVAccount2FAViewController.m
-index 84adb0f..9ec10ba 100644
+index 84adb0f..6e17c90 100644
 --- a/iOS/Account/RPVAccount2FAViewController.m
 +++ b/iOS/Account/RPVAccount2FAViewController.m
-@@ -30,13 +30,13 @@
+@@ -11,6 +11,9 @@
+ #import "RPVAccountFinalController.h"
+ #import "RPVAccountChecker.h"
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ @interface RPVAccount2FAViewController ()
+ 
+ @property (nonatomic, strong) NSString *emailAddress;
+@@ -30,13 +33,13 @@
      // Handle colour
      
      if (@available(iOS 13.0, *)) {
@@ -3091,10 +3428,20 @@ index 84adb0f..9ec10ba 100644
  }
  
 diff --git a/iOS/Account/RPVAccountFinalController.m b/iOS/Account/RPVAccountFinalController.m
-index 362f54d..4279118 100644
+index 362f54d..11f9be1 100644
 --- a/iOS/Account/RPVAccountFinalController.m
 +++ b/iOS/Account/RPVAccountFinalController.m
-@@ -27,10 +27,10 @@
+@@ -12,6 +12,9 @@
+ #import "RPVAccountChecker.h"
+ #import "RPVResources.h"
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ @interface RPVAccountFinalController ()
+ 
+ @property (nonatomic, strong) NSString *identity;
+@@ -27,10 +30,10 @@
      // Do any additional setup after loading the view.
  
      if (@available(iOS 13.0, *)) {
@@ -3107,7 +3454,7 @@ index 362f54d..4279118 100644
      }
  }
  
-@@ -52,9 +52,9 @@
+@@ -52,9 +55,9 @@
      self.tableView.dataSource = self;
      self.tableView.hidden = YES;
      if (@available(iOS 13.0, *)) {
@@ -3119,7 +3466,7 @@ index 362f54d..4279118 100644
      }
      self.tableView.scrollEnabled = NO;
      [self.tableView setEditing:YES animated:NO];
-@@ -71,7 +71,7 @@
+@@ -71,7 +74,7 @@
      if (@available(iOS 13.0, *)) {
          self.certificatesExplanation.textColor = [UIColor labelColor];
      } else {
@@ -3128,7 +3475,7 @@ index 362f54d..4279118 100644
      }
  
      [self.view addSubview:self.certificatesExplanation];
-@@ -237,7 +237,7 @@
+@@ -237,7 +240,7 @@
      });
  
      // Notify throughout the app that the user did sign in.
@@ -3137,7 +3484,7 @@ index 362f54d..4279118 100644
  }
  
  - (IBAction)_dismissAccountModal:(id)sender {
-@@ -274,7 +274,7 @@
+@@ -274,7 +277,7 @@
          machineName = [machineName stringByReplacingOccurrencesOfString:@"RPV- " withString:@""];
  
          if ([(NSString *)[dictionary objectForKey:@"machineName"] containsString:@"RPV"])
@@ -3146,11 +3493,35 @@ index 362f54d..4279118 100644
          else if ([(NSString *)[dictionary objectForKey:@"machineName"] isEqualToString:@"AltStore"])
              applicationName = @"AltStore";
          else if ([(NSString *)[dictionary objectForKey:@"machineName"] containsString:@"Cydia"]) {
+diff --git a/iOS/Account/RPVAccountPrivacyPolicyViewController.m b/iOS/Account/RPVAccountPrivacyPolicyViewController.m
+index 80a74ef..dadb5eb 100644
+--- a/iOS/Account/RPVAccountPrivacyPolicyViewController.m
++++ b/iOS/Account/RPVAccountPrivacyPolicyViewController.m
+@@ -8,6 +8,9 @@
+ 
+ #import "RPVAccountPrivacyPolicyViewController.h"
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ @interface RPVAccountPrivacyPolicyViewController ()
+ 
+ @end
 diff --git a/iOS/Account/RPVAccountTeamIDViewController.m b/iOS/Account/RPVAccountTeamIDViewController.m
-index 009b0f8..8253e77 100644
+index 009b0f8..9f448e9 100644
 --- a/iOS/Account/RPVAccountTeamIDViewController.m
 +++ b/iOS/Account/RPVAccountTeamIDViewController.m
-@@ -31,11 +31,11 @@
+@@ -9,6 +9,9 @@
+ #import "RPVAccountTeamIDViewController.h"
+ #import "RPVAccountFinalController.h"
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ @interface RPVAccountTeamIDViewController ()
+ 
+ @property (nonatomic, strong) NSArray *dataSource;
+@@ -31,11 +34,11 @@
      self.tableView.tableFooterView = nil;
      
      if (@available(iOS 13.0, *)) {
@@ -3167,10 +3538,20 @@ index 009b0f8..8253e77 100644
      
      [self.tableView reloadData];
 diff --git a/iOS/Account/RPVAccountViewController.m b/iOS/Account/RPVAccountViewController.m
-index 89928fa..9314061 100644
+index 89928fa..93f5031 100644
 --- a/iOS/Account/RPVAccountViewController.m
 +++ b/iOS/Account/RPVAccountViewController.m
-@@ -32,13 +32,13 @@
+@@ -13,6 +13,9 @@
+ #import "RPVAccountChecker.h"
+ #import "EEAppleServices.h"
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ @interface RPVAccountViewController ()
+ 
+ @property (nonatomic, strong) NSArray *_interimTeamIDArray;
+@@ -32,13 +35,13 @@
      // Handle colour
      
      if (@available(iOS 13.0, *)) {
@@ -3188,7 +3569,7 @@ index 89928fa..9314061 100644
      }
  }
  
-@@ -63,7 +63,7 @@
+@@ -63,7 +66,7 @@
      if (@available(iOS 13.0, *)) {
          self.titleLabel.textColor = [UIColor labelColor];
      } else {
@@ -3198,10 +3579,20 @@ index 89928fa..9314061 100644
      
      self.subtitleLabel.text = @"Sign in with your Apple ID";
 diff --git a/iOS/AppDelegate.m b/iOS/AppDelegate.m
-index b599d53..0482665 100644
+index b599d53..7cfe5de 100644
 --- a/iOS/AppDelegate.m
 +++ b/iOS/AppDelegate.m
-@@ -43,10 +43,10 @@
+@@ -23,6 +23,9 @@
+ #include <notify.h>
+ #import <objc/runtime.h>
+ 
++// Privacy: no authentication/session or personal file diagnostics in device logs.
++#define NSLog(...) ((void)0)
++
+ @interface PSAppDataUsagePolicyCache : NSObject
+ + (id)sharedInstance;
+ - (bool)setUsagePoliciesForBundle:(id)arg1 cellular:(bool)arg2 wifi:(bool)arg3;
+@@ -43,10 +46,10 @@
  // the app bundle location so we don't hardcode a single prefix.
  static BOOL RPVIsInstalledViaDpkg(void) {
      NSFileManager *fm = [NSFileManager defaultManager];
@@ -3214,7 +3605,7 @@ index b599d53..0482665 100644
      NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
      NSString *jbRoot = @"";
      NSRange appsRange = [bundlePath rangeOfString:@"/Applications/" options:NSBackwardsSearch];
-@@ -127,7 +127,41 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -127,7 +130,41 @@ static BOOL RPVIsInstalledViaDpkg(void) {
      [SAMKeychain setAccessibilityType:kSecAttrAccessibleAfterFirstUnlock];
  
      // Tint colour
@@ -3257,7 +3648,7 @@ index b599d53..0482665 100644
  
      // Stuff for RMessage (iOS 9 only)
      [[RMessageView appearance] setMessageIcon:[UIImage imageNamed:@"notifIcon"]];
-@@ -252,7 +286,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -252,7 +289,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
  - (void)_cleanupSharedInboxItemAtURL:(NSURL *)url {
      if (![url isFileURL]) return;
  
@@ -3266,7 +3657,7 @@ index b599d53..0482665 100644
      if (!container) return;
  
      NSString *inboxPath = [[container URLByAppendingPathComponent:@"Inbox" isDirectory:YES] path];
-@@ -277,7 +311,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -277,7 +314,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
          // an empty popup that crashes on install.
          if ([[ipaApplication bundleIdentifier] length] == 0) {
              [[RPVNotificationManager sharedInstance] sendNotificationWithTitle:@"Couldn't read IPA"
@@ -3275,7 +3666,7 @@ index b599d53..0482665 100644
                                                                  isDebugMessage:NO
                                                               andNotificationID:nil];
              return;
-@@ -286,7 +320,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -286,7 +323,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
          RPVApplicationDetailController *detailController = [[RPVApplicationDetailController alloc] initWithApplication:ipaApplication];
  
          // Update with current states.
@@ -3284,7 +3675,7 @@ index b599d53..0482665 100644
          detailController.lockWhenInstalling = YES;
  
          // Add to the rootViewController of the application, as an effective overlay.
-@@ -396,7 +430,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -396,7 +433,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
  //////////////////////////////////////////////////////////////////////////////////
  
  - (void)applicationSigningDidStart {
@@ -3293,7 +3684,7 @@ index b599d53..0482665 100644
      NSLog(@"Started signing...");
  }
  
-@@ -409,7 +443,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -409,7 +446,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
      [userInfo setObject:bundleIdentifier forKey:@"bundleIdentifier"];
      [userInfo setObject:[NSNumber numberWithInt:percent] ?: @0 forKey:@"percent"];
  
@@ -3302,7 +3693,7 @@ index b599d53..0482665 100644
  
      NSString *applicationName = [[[RPVApplicationDatabase sharedInstance] getApplicationContainsBundleIdentifier:bundleIdentifier] applicationName];
  
-@@ -455,13 +489,13 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -455,13 +492,13 @@ static BOOL RPVIsInstalledViaDpkg(void) {
          [userInfo setObject:bundleIdentifier forKey:@"bundleIdentifier"];
          [userInfo setObject:[NSNumber numberWithInt:100] forKey:@"percent"];
  
@@ -3318,7 +3709,7 @@ index b599d53..0482665 100644
  
      // Display any errors if needed.
      if (error) {
-@@ -572,7 +606,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -572,7 +609,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
          self.daemonConnection = nil;
      }
  
@@ -3327,7 +3718,7 @@ index b599d53..0482665 100644
      self.daemonConnection.remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(RPVDaemonProtocol)];
  
      self.daemonConnection.exportedInterface = [NSXPCInterface interfaceWithProtocol:@protocol(RPVApplicationProtocol)];
-@@ -627,7 +661,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -627,7 +664,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
      }
  
      // That's not good...
@@ -3336,7 +3727,7 @@ index b599d53..0482665 100644
  
      UIAlertAction *action = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleCancel handler:^(UIAlertAction *_Nonnull action){
      }];
-@@ -684,7 +718,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
+@@ -684,7 +721,7 @@ static BOOL RPVIsInstalledViaDpkg(void) {
          ![RPVResources getPassword] ||
          [[RPVResources getPassword] isEqualToString:@""] ||
          ![[RPVResources getCredentialsVersion] isEqualToString:CURRENT_CREDENTIALS_VERSION]) {
@@ -3515,10 +3906,19 @@ index 2362532..c661fbc 100644
                                   entitlementsViewController.titleLabel.text = @"Entitlements";
  
 diff --git a/iOS/Application Detail Pane/RPVCalendarCell.m b/iOS/Application Detail Pane/RPVCalendarCell.m
-index 273c2ce..23094e7 100644
+index 273c2ce..d713956 100644
 --- a/iOS/Application Detail Pane/RPVCalendarCell.m	
 +++ b/iOS/Application Detail Pane/RPVCalendarCell.m	
-@@ -39,7 +39,7 @@
+@@ -31,7 +31,7 @@
+ - (void)_loadSubviews {
+     self.weekdaySymbolLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, CELL_WIDTH, 25)];
+     self.weekdaySymbolLabel.text = @"X";
+-    self.weekdaySymbolLabel.textColor = [UIColor grayColor];
++    self.weekdaySymbolLabel.textColor = [UIColor colorWithWhite:1 alpha:0.65];
+     self.weekdaySymbolLabel.textAlignment = NSTextAlignmentCenter;
+     self.weekdaySymbolLabel.font = [UIFont systemFontOfSize:10 weight:UIFontWeightLight];
+     
+@@ -39,14 +39,16 @@
      
      self.dayNumberLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 25, CELL_WIDTH, CELL_WIDTH)];
      self.dayNumberLabel.text = @"00";
@@ -3527,7 +3927,17 @@ index 273c2ce..23094e7 100644
      self.dayNumberLabel.textAlignment = NSTextAlignmentCenter;
      self.dayNumberLabel.font = [UIFont systemFontOfSize:20];
      
-@@ -56,7 +56,7 @@
+     [self addSubview:self.dayNumberLabel];
+     
+     self.selectedDotView = [[UIView alloc] initWithFrame:CGRectMake(0, 25, CELL_WIDTH, CELL_WIDTH)];
+-    self.selectedDotView.backgroundColor = [UIApplication sharedApplication].keyWindow.tintColor;
++    self.selectedDotView.backgroundColor = [UIColor colorWithWhite:1 alpha:0.18];
++    self.selectedDotView.layer.borderWidth=0.7;
++    self.selectedDotView.layer.borderColor=[UIColor colorWithWhite:1 alpha:0.35].CGColor;
+     self.selectedDotView.hidden = YES;
+     self.selectedDotView.layer.cornerRadius = CELL_WIDTH/2.0;
+     self.selectedDotView.clipsToBounds = YES;
+@@ -56,7 +58,7 @@
  
  - (void)setSelected:(BOOL)selected {
      self.selectedDotView.hidden = !selected;
@@ -4521,7 +4931,7 @@ index 3f529b2..01f833b 100644
      
      <body>
 diff --git a/iOS/Info.plist b/iOS/Info.plist
-index 162e439..5e82842 100644
+index 162e439..d7a4930 100644
 --- a/iOS/Info.plist
 +++ b/iOS/Info.plist
 @@ -5,7 +5,7 @@
@@ -4547,7 +4957,7 @@ index 162e439..5e82842 100644
  	<string>APPL</string>
  	<key>CFBundleShortVersionString</key>
 -	<string>1.0</string>
-+	<string>1.0.0</string>
++	<string>1.1.0</string>
  	<key>CFBundleURLTypes</key>
  	<array>
  		<dict>
@@ -4563,7 +4973,7 @@ index 162e439..5e82842 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>1</string>
-+	<string>10001</string>
++	<string>11001</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>SBAppUsesLocalNotifications</key>
@@ -4865,10 +5275,10 @@ index 0000000..4cc7bec
 +@end
 diff --git a/iOS/IosHelperInterface.m b/iOS/IosHelperInterface.m
 new file mode 100644
-index 0000000..b98636a
+index 0000000..a58e69a
 --- /dev/null
 +++ b/iOS/IosHelperInterface.m
-@@ -0,0 +1,211 @@
+@@ -0,0 +1,226 @@
 +// IosHelper interface — Evolution, 2026. AGPL-3.0.
 +#import "IosHelperInterface.h"
 +#import "RPVInstalledViewController.h"
@@ -4899,8 +5309,10 @@ index 0000000..b98636a
 +    [path stroke]; UIImage *image=UIGraphicsGetImageFromCurrentImageContext(); UIGraphicsEndImageContext(); return image;
 +}
 +
-+@interface IHFilesController : UITableViewController <UIDocumentInteractionControllerDelegate>
++@interface IHFilesController : UITableViewController <UIDocumentInteractionControllerDelegate, UISearchBarDelegate>
 +@property(nonatomic,strong) NSURL *directory;
++@property(nonatomic,strong) UISearchBar *searchBar;
++@property(nonatomic,copy) NSArray<NSDictionary *> *allEntries;
 +@property(nonatomic,copy) NSArray<NSDictionary *> *entries;
 +@property(nonatomic,copy) NSString *failure;
 +@property(nonatomic,strong) UIDocumentInteractionController *preview;
@@ -4922,7 +5334,14 @@ index 0000000..b98636a
 +    UILabel *label=[[UILabel alloc] initWithFrame:CGRectMake(0,0,320,58)];
 +    label.text=[@"  " stringByAppendingString:self.directory.path]; label.textColor=[UIColor lightGrayColor];
 +    label.font=[UIFont fontWithName:@"Menlo-Regular" size:11]; label.numberOfLines=3;
-+    self.tableView.tableHeaderView=label;
++    UIView *header=[[UIView alloc] initWithFrame:CGRectMake(0,0,320,110)];
++    header.autoresizingMask=UIViewAutoresizingFlexibleWidth;
++    self.searchBar=[[UISearchBar alloc] initWithFrame:CGRectMake(0,0,320,50)];
++    self.searchBar.autoresizingMask=UIViewAutoresizingFlexibleWidth; self.searchBar.delegate=self;
++    self.searchBar.placeholder=@"Поиск в этой папке"; self.searchBar.barStyle=UIBarStyleBlack;
++    self.searchBar.backgroundImage=[UIImage new]; self.searchBar.tintColor=[UIColor whiteColor];
++    [header addSubview:self.searchBar]; label.frame=CGRectMake(8,50,304,58); label.autoresizingMask=UIViewAutoresizingFlexibleWidth; [header addSubview:label];
++    self.tableView.tableHeaderView=header;
 +    [self reloadFiles];
 +}
 +- (void)reloadFiles {
@@ -4943,10 +5362,16 @@ index 0000000..b98636a
 +        }];
 +        dispatch_async(dispatch_get_main_queue(), ^{
 +            if (generation!=self.generation) return;
-+            self.entries=entries; self.failure=error.localizedDescription;
++            self.allEntries=entries; self.failure=error.localizedDescription; [self filterFiles];
 +            [self.refreshControl endRefreshing]; [self.tableView reloadData];
 +        });
 +    });
++}
++- (void)searchBar:(UISearchBar *)bar textDidChange:(NSString *)text { [self filterFiles]; [self.tableView reloadData]; }
++- (void)searchBarSearchButtonClicked:(UISearchBar *)bar { [bar resignFirstResponder]; }
++- (void)filterFiles {
++    NSString *query=self.searchBar.text;
++    self.entries=query.length ? [self.allEntries filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(NSDictionary *entry,NSDictionary *bindings) { return [[entry[@"url"] lastPathComponent] rangeOfString:query options:NSCaseInsensitiveSearch|NSDiacriticInsensitiveSearch].location!=NSNotFound; }]] : self.allEntries;
 +}
 +- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section { return MAX(1,self.entries.count); }
 +- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section { return @"Просмотр файлов. Доступ к защищённым папкам зависит от прав jailbreak."; }
@@ -5013,7 +5438,7 @@ index 0000000..b98636a
 +        UINavigationController *navigation=[[UINavigationController alloc] initWithRootViewController:root];
 +        navigation.navigationBar.barStyle=UIBarStyleBlack; navigation.navigationBar.barTintColor=[UIColor blackColor]; navigation.navigationBar.tintColor=[UIColor whiteColor]; navigation.navigationBar.translucent=NO;
 +        navigation.navigationBar.titleTextAttributes=@{NSForegroundColorAttributeName:[UIColor whiteColor]};
-+        if (index<2) {
++        if (index==1) {
 +            UIBarButtonItem *add=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(showAddMenu:)];
 +            if (@available(iOS 14.0,*)) {
 +                __weak IHRootController *weakSelf=self;
@@ -5044,7 +5469,7 @@ index 0000000..b98636a
 +        [button addTarget:self action:@selector(selectPageButton:) forControlEvents:UIControlEventTouchUpInside]; [icons addArrangedSubview:button]; [buttons addObject:button];
 +    }
 +    self.buttons=buttons;
-+    UILabel *version=[UILabel new]; version.text=@"1.0.0\nBETA"; version.numberOfLines=2; version.textAlignment=NSTextAlignmentCenter; version.textColor=[UIColor colorWithWhite:0.5 alpha:1]; version.font=[UIFont fontWithName:@"Menlo-Regular" size:9]; version.translatesAutoresizingMaskIntoConstraints=NO;
++    UILabel *version=[UILabel new]; version.text=@"1.1.0\nBETA"; version.numberOfLines=2; version.textAlignment=NSTextAlignmentCenter; version.textColor=[UIColor colorWithWhite:0.5 alpha:1]; version.font=[UIFont fontWithName:@"Menlo-Regular" size:9]; version.translatesAutoresizingMaskIntoConstraints=NO;
 +    [rail addSubview:version]; [NSLayoutConstraint activateConstraints:@[[version.centerXAnchor constraintEqualToAnchor:rail.centerXAnchor],[version.bottomAnchor constraintEqualToAnchor:rail.safeAreaLayoutGuide.bottomAnchor constant:-16]]];
 +    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(showAccount:) name:@"RPVDisplayAccountSignInController" object:nil];
 +    [self selectPage:0];
@@ -5081,7 +5506,7 @@ index 0000000..b98636a
 +}
 +@end
 diff --git a/iOS/Package-rootful/DEBIAN/control b/iOS/Package-rootful/DEBIAN/control
-index 38c846f..a0f4f68 100644
+index 38c846f..e40dad2 100644
 --- a/iOS/Package-rootful/DEBIAN/control
 +++ b/iOS/Package-rootful/DEBIAN/control
 @@ -1,15 +1,14 @@
@@ -5091,7 +5516,7 @@ index 38c846f..a0f4f68 100644
 -Description: Re-sign applications on your device
 +Package: io.evolution.reinstallerpro
 +Name: IosHelper
-+Version: 1.0.0~beta1
++Version: 1.1.0~beta1
 +Description: iOS 12.0-18.7.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
  Section: Utilities
 -Depends: firmware (>= 15.0)
@@ -5108,9 +5533,9 @@ index 38c846f..a0f4f68 100644
 -Icon: file:///Applications/ReProvision.app/AppIcon60x60@2x.png
 +Maintainer: Evolution
 +Homepage: https://evoplugin.github.io/
-+Icon: file:///Applications/IosHelper.app/AppIcon60x60@2x.png
++Icon: https://evoplugin.github.io/assets/ioshelper.png
 diff --git a/iOS/Package-rootful/DEBIAN/postinst b/iOS/Package-rootful/DEBIAN/postinst
-index 2c741fb..a1968ce 100644
+index 2c741fb..7d0dc04 100644
 --- a/iOS/Package-rootful/DEBIAN/postinst
 +++ b/iOS/Package-rootful/DEBIAN/postinst
 @@ -2,7 +2,7 @@
@@ -5122,9 +5547,15 @@ index 2c741fb..a1968ce 100644
  
  function finish() {
  	f="${1}"
-@@ -18,8 +18,8 @@ function finish() {
+@@ -17,9 +17,14 @@ function finish() {
+ 	echo "finish:${f}" >&${cydia[0]}
  }
  
++# Remove the legacy authentication debug log, which could contain session data.
++if [ -f /var/mobile/Documents/ReProvisionDebug.txt ] && [ ! -L /var/mobile/Documents/ReProvisionDebug.txt ]; then
++  rm -f /var/mobile/Documents/ReProvisionDebug.txt
++fi
++
  # Clear Inbox folder
 -if [ -d "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox" ]; then
 -	rm -rf "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox"
@@ -5133,7 +5564,7 @@ index 2c741fb..a1968ce 100644
  fi
  
  # Locate launchctl
-@@ -49,7 +49,7 @@ for c in "/usr/bin/uicache" "/bin/uicache"; do
+@@ -49,7 +54,7 @@ for c in "/usr/bin/uicache" "/bin/uicache"; do
  	if [ -x "$c" ]; then UICACHE="$c"; break; fi
  done
  if [ -n "$UICACHE" ]; then
@@ -5185,7 +5616,7 @@ index e9f528f..90e08c7 100644
      <key>UserName</key>
      <string>root</string>
 diff --git a/iOS/Package/DEBIAN/control b/iOS/Package/DEBIAN/control
-index 416bf27..f28a428 100644
+index 416bf27..0be1893 100644
 --- a/iOS/Package/DEBIAN/control
 +++ b/iOS/Package/DEBIAN/control
 @@ -1,15 +1,14 @@
@@ -5195,7 +5626,7 @@ index 416bf27..f28a428 100644
 -Description: Re-sign applications on your device
 +Package: io.evolution.reinstallerpro
 +Name: IosHelper
-+Version: 1.0.0~beta1
++Version: 1.1.0~beta1
 +Description: iOS 12.0-18.7.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
  Section: Utilities
  Depends: firmware (>= 15.0)
@@ -5211,9 +5642,9 @@ index 416bf27..f28a428 100644
 -Icon: file:///var/jb/Applications/ReProvision.app/AppIcon60x60@2x.png
 +Maintainer: Evolution
 +Homepage: https://evoplugin.github.io/
-+Icon: file:///var/jb/Applications/IosHelper.app/AppIcon60x60@2x.png
++Icon: https://evoplugin.github.io/assets/ioshelper.png
 diff --git a/iOS/Package/DEBIAN/postinst b/iOS/Package/DEBIAN/postinst
-index ea0fa09..e24d864 100755
+index ea0fa09..5ad299b 100755
 --- a/iOS/Package/DEBIAN/postinst
 +++ b/iOS/Package/DEBIAN/postinst
 @@ -1,7 +1,7 @@
@@ -5225,9 +5656,15 @@ index ea0fa09..e24d864 100755
  
  function finish() {
  	f="${1}"
-@@ -17,8 +17,8 @@ function finish() {
+@@ -16,9 +16,14 @@ function finish() {
+ 	echo "finish:${f}" >&${cydia[0]}
  }
  
++# Remove the legacy authentication debug log, which could contain session data.
++if [ -f /var/mobile/Documents/ReProvisionDebug.txt ] && [ ! -L /var/mobile/Documents/ReProvisionDebug.txt ]; then
++  rm -f /var/mobile/Documents/ReProvisionDebug.txt
++fi
++
  # Clear Inbox folder
 -if [ -d "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox" ]; then
 -	rm -rf "/var/mobile/Library/Application Support/Containers/jp.soh.reprovision.ios/Documents/Inbox"
@@ -5236,7 +5673,7 @@ index ea0fa09..e24d864 100755
  fi
  
  # Locate launchctl (rootless paths first, then fallbacks)
-@@ -48,7 +48,7 @@ for c in "${JB_PREFIX}/usr/bin/uicache" "${JB_PREFIX}/bin/uicache" "/usr/bin/uic
+@@ -48,7 +53,7 @@ for c in "${JB_PREFIX}/usr/bin/uicache" "${JB_PREFIX}/bin/uicache" "/usr/bin/uic
  	if [ -x "$c" ]; then UICACHE="$c"; break; fi
  done
  if [ -n "$UICACHE" ]; then
@@ -5288,7 +5725,7 @@ index 273d014..766a9e2 100644
      <key>UserName</key>
      <string>root</string>
 diff --git a/iOS/PackageVersion.plist b/iOS/PackageVersion.plist
-index 7a5cf0e..7e04250 100644
+index 7a5cf0e..5dd079b 100644
 --- a/iOS/PackageVersion.plist
 +++ b/iOS/PackageVersion.plist
 @@ -3,14 +3,14 @@
@@ -5299,7 +5736,7 @@ index 7a5cf0e..7e04250 100644
 +    <string>1</string>
      <key>Minor</key>
 -    <string>8</string>
-+    <string>0</string>
++    <string>1</string>
      <key>BugFix</key>
 -    <string>4</string>
 +    <string>0</string>
@@ -5397,7 +5834,7 @@ index f14f0fc..73d4498 100644
  
  - (void)didReceiveMemoryWarning {
 diff --git a/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m b/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m
-index 3ed1f82..1658d6a 100644
+index 3ed1f82..4243655 100644
 --- a/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m	
 +++ b/iOS/Root Controllers/iPad/RPVSplitViewMasterTableViewController.m	
 @@ -23,7 +23,7 @@
@@ -5453,7 +5890,7 @@ index 3ed1f82..1658d6a 100644
 -    }
 -    
 +    cell.textLabel.text = indexPath.row==0 ? @"Приложения" : @"Настройки";
-+    cell.imageView.image = [UIImage systemImageNamed:indexPath.row==0 ? @"square.stack.3d.up" : @"slider.horizontal.3"];
++    if (@available(iOS 13.0,*)) cell.imageView.image = [UIImage systemImageNamed:indexPath.row==0 ? @"square.stack.3d.up" : @"slider.horizontal.3"];
 +    cell.textLabel.textColor = [UIColor whiteColor];
      return cell;
  }
@@ -5517,10 +5954,10 @@ index f3438e4..0d15578 100644
          fprintf(stderr, "registration failed (%u)\n", status);
          return;
 diff --git a/iOS/Settings Panes/RPVSettingsController.m b/iOS/Settings Panes/RPVSettingsController.m
-index f9ba179..218be6f 100644
+index f9ba179..529d78c 100644
 --- a/iOS/Settings Panes/RPVSettingsController.m	
 +++ b/iOS/Settings Panes/RPVSettingsController.m	
-@@ -1,362 +1,87 @@
+@@ -1,362 +1,89 @@
 -//
 -//  EESettingsController.m
 -//  Extender Installer
@@ -5660,10 +6097,12 @@ index f9ba179..218be6f 100644
 +    NSArray *parts = [username componentsSeparatedByString:@"|"];
 +    NSString *email = parts.count>1 ? parts[1] : username;
 +    PSSpecifier *account = [PSSpecifier groupSpecifierWithName:@"Apple ID"];
-+    [account setProperty:email.length ? email : @"Вход нужен для установки и продления подписи." forKey:@"footerText"];
++    [account setProperty:email.length ? @"Вход выполнен. Адрес Apple ID скрыт." : @"Вход нужен для установки и продления подписи." forKey:@"footerText"];
 +    [items addObject:account];
 +    [items addObject:[self button:username.length ? @"Выйти из Apple ID" : @"Войти в Apple ID" action:username.length ? @selector(signOut:) : @selector(signIn:)]];
 +    [items addObject:[self button:@"Сертификаты" action:@selector(showCertificates:)]];
++    PSSpecifier *trust=[PSSpecifier preferenceSpecifierNamed:@"Доверять своей подписи" target:self set:@selector(setPreferenceValue:specifier:) get:@selector(readPreferenceValue:) detail:nil cell:PSSwitchCell edit:nil];
++    [trust setProperty:@"automaticallyTrustDeveloper" forKey:@"key"]; [trust setProperty:@YES forKey:@"default"]; [items addObject:trust];
 +    PSSpecifier *renewal = [PSSpecifier groupSpecifierWithName:@"Автопродление"];
 +    [renewal setProperty:@"Работает в активном jailbreak. После полного перезапуска jailbreak запускается повторно." forKey:@"footerText"];
 +    [items addObject:renewal];
@@ -5840,7 +6279,7 @@ index f9ba179..218be6f 100644
 +    [threshold setProperty:@"io.evolution.reinstallerpro.ios/resigningThresholdDidChange" forKey:@"PostNotification"];
 +    [items addObject:threshold];
 +    PSSpecifier *about = [PSSpecifier groupSpecifierWithName:@"IosHelper"];
-+    [about setProperty:@"1.0.0 Beta · Evolution" forKey:@"footerText"];
++    [about setProperty:@"1.1.0 Beta · Evolution" forKey:@"footerText"];
 +    [items addObject:about];
 +    [items addObject:[self button:@"Telegram · @NeooTechh" action:@selector(openTelegram:)]];
 +    [items addObject:[self button:@"Лицензии" action:@selector(showLicenses:)]];
@@ -5938,7 +6377,7 @@ index f9ba179..218be6f 100644
 -    }
 +- (id)readPreferenceValue:(PSSpecifier *)specifier {
 +    NSString *key = [specifier propertyForKey:@"key"];
-+    return [RPVResources preferenceValueForKey:key] ?: ([key isEqualToString:@"resign"] ? @YES : @2);
++    return [RPVResources preferenceValueForKey:key] ?: (([key isEqualToString:@"resign"] || [key isEqualToString:@"automaticallyTrustDeveloper"]) ? @YES : @2);
  }
 -
  - (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {

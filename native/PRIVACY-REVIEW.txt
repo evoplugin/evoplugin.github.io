@@ -1,0 +1,16 @@
+IosHelper 1.1.0 Beta - source privacy review, 2026-12-09
+
+Findings corrected in this update:
+1. The inherited authentication implementation forced DEBUG=1 and wrote authentication diagnostics to ReProvisionDebug.txt. HTTP request headers also included console diagnostics. Authentication disk logging is removed, sensitive translation units suppress console diagnostics, and the package update removes the old generated authentication log.
+2. The inherited privileged XPC service accepted every connecting client. The service now accepts only the app PID registered for the package's bundle identifier by SpringBoard.
+3. The privileged file-copy fallback accepted arbitrary destination paths. Imports now use a private cache directory, a UUID child directory and a fixed application.ipa filename. The helper checks the source ZIP signature, opens regular files without following symlinks, creates a new destination without overwriting existing files, and gives the result to mobile with mode 0600.
+4. The inherited ZIP extractor did not bound entry paths and symlink targets to the extraction directory. Both are now bounded; malformed empty names are rejected. A macOS test runs the actual modified extractor against a valid layout and traversal/absolute/symlink escape fixtures before package compilation.
+
+Reviewed network flows:
+Signing and authentication use HTTPS endpoints under developerservices2.apple.com and gsa.apple.com. Credentials/tokens use the system Keychain. IPA downloads are explicitly initiated from a supplied URL or selected file. Telegram and license/source links open only on user action. No added analytics or developer upload endpoint was found in these flows.
+
+Developer trust:
+The optional automatic trust attempt is limited to an app whose installed signer team matches the signed-in user's team. Existing trusted identities are preserved and the resulting trust list is read back. Unsupported or denied private APIs produce a manual-trust notice; success is not assumed. Apple verification, Developer Mode and a valid profile may still be required.
+
+Limits:
+This is a source review and package/build verification, not a complete security certification or a capture of on-device network traffic. Apple authentication, XPC acceptance, trust changes and hardware behavior need verification on actual devices. Legacy upstream cryptographic dependencies remain; compatibility and security cannot be guaranteed across every device and jailbreak in the requested version range.

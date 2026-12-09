@@ -25,7 +25,7 @@ static NSString *AmberModeName(PSAmberMode mode) {
     switch (mode) {
         case PSAmberModeOrange: return @"Тёплый";
         case PSAmberModeBoth: return @"Все LED";
-        default: return @"Обычный";
+        default: return @"Холодный";
     }
 }
 static id AmberValue(id object, NSString *key) {
@@ -34,7 +34,7 @@ static id AmberValue(id object, NSString *key) {
 static void AmberInstallTap(UIView *view, CCUIFlashlightBackgroundViewController *controller) {
     if (![view isKindOfClass:[UIView class]] || objc_getAssociatedObject(view, &AmberTapInstalledKey)) return;
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:controller action:@selector(evolutionAmberTapped:)];
-    tap.cancelsTouchesInView = NO;
+    tap.cancelsTouchesInView = YES;
     [view addGestureRecognizer:tap];
     view.userInteractionEnabled = YES;
     objc_setAssociatedObject(view, &AmberTapInstalledKey, tap, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -56,17 +56,12 @@ static void AmberRefresh(CCUIFlashlightBackgroundViewController *controller, NSU
         label.adjustsFontSizeToFitWidth = YES;
         label.minimumScaleFactor = 0.7;
     }
-    UIColor *color = [UIColor whiteColor];
-    if (AmberEnabled() && level && mode == PSAmberModeOrange) color = [UIColor colorWithRed:1 green:0.62 blue:0.16 alpha:1];
-    if (AmberEnabled() && level && mode == PSAmberModeBoth) color = [UIColor colorWithRed:1 green:0.86 blue:0.65 alpha:1];
+    UIColor *color = [UIColor colorWithWhite:0.56 alpha:1];
+    if (AmberEnabled() && mode == PSAmberModeDefault) color = [UIColor whiteColor];
+    if (AmberEnabled() && mode == PSAmberModeOrange) color = [UIColor colorWithRed:1 green:0.62 blue:0.16 alpha:1];
     if ([image isKindOfClass:[UIImageView class]]) {
         image.tintColor = color;
-        UIImage *glyph = [UIImage imageNamed:level ? @"FlashlightOn" : @"FlashlightOff" inBundle:[NSBundle bundleForClass:[controller class]]];
-        if ([glyph respondsToSelector:@selector(_flatImageWithColor:)]) {
-            glyph = [glyph _flatImageWithColor:color];
-            if ([controller respondsToSelector:@selector(setHeaderGlyphImage:)]) [controller setHeaderGlyphImage:glyph];
-            else if ([controller respondsToSelector:@selector(setGlyphImage:)]) [controller setGlyphImage:glyph];
-        }
+        image.image = [image.image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
     }
 }
 static void AmberPreferencesChanged(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef info) {
@@ -92,7 +87,7 @@ static void AmberPreferencesChanged(CFNotificationCenterRef center, void *observ
 - (void)evolutionAmberTapped:(UITapGestureRecognizer *)recognizer {
     if (recognizer.state != UIGestureRecognizerStateRecognized) return;
     SBUIFlashlightController *flashlight = [objc_getClass("SBUIFlashlightController") sharedInstance];
-    if (!AmberEnabled() || flashlight.level == 0) { AmberRefresh(self, flashlight.level); return; }
+    if (!AmberEnabled()) { AmberRefresh(self, flashlight.level); return; }
     PSAmberMode current = AmberCurrentMode();
     unsigned mask = 0;
     for (int i=0; i<PSAmberModeCount; i++) if (AmberAllowsMode((PSAmberMode)i)) mask |= 1u << i;
