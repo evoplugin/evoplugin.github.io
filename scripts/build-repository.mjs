@@ -15,12 +15,19 @@ if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const packageRoot=path.join(root,'packages');
 let index='';const catalog=[];
+const latest=new Map();
 if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort()){
  if(!/^[a-zA-Z0-9._+~%-]+\.deb$/.test(name))continue;
  const source=path.join(packageRoot,name);const data=fs.readFileSync(source);
  const control=execFileSync('dpkg-deb',['--field',source],{encoding:'utf8'}).trim();
  const fields=Object.fromEntries(control.split(/\r?\n/).filter(l=>/^[\w-]+: /.test(l)).map(l=>{const n=l.indexOf(': ');return[l.slice(0,n),l.slice(n+2)];}));
  if(!fields.Package||!fields.Version||!['iphoneos-arm64','iphoneos-arm','all'].includes(fields.Architecture))throw Error('Invalid package: '+name);
+ const key=fields.Package+'|'+fields.Architecture;
+ const previous=latest.get(key);
+ if(previous){try{execFileSync('dpkg',['--compare-versions',fields.Version,'gt',previous.fields.Version],{stdio:'ignore'});}catch{continue;}}
+ latest.set(key,{name,source,data,control,fields});
+}
+for(const {name,source,data,control,fields} of latest.values()){
  const filename='packages/'+name;
  const hash=algorithm=>createHash(algorithm).update(data).digest('hex');
  index+=control+'\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
@@ -41,3 +48,4 @@ const alias=path.join(out,'theipos');fs.mkdirSync(alias,{recursive:true});
 for(const name of ['Release','Packages','Packages.gz','CydiaIcon.png'])fs.copyFileSync(path.join(out,name),path.join(alias,name));
 if(fs.existsSync(path.join(out,'packages')))fs.cpSync(path.join(out,'packages'),path.join(alias,'packages'),{recursive:true});
 console.log(`Evolution repository: ${catalog.length} verified package(s).`);
+
