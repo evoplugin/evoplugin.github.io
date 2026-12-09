@@ -27,7 +27,7 @@
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Amber";
+    self.title = @"Amber+";
     if (@available(iOS 13.0, *)) self.view.tintColor = [UIColor labelColor];
     else self.view.tintColor = [UIColor blackColor];
 }

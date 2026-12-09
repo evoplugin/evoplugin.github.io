@@ -97,7 +97,7 @@ static void AmberInstallTap(UIView *view, CCUIFlashlightBackgroundViewController
     }
     tap.enabled=AmberEnabled();
     view.userInteractionEnabled = YES;
-    view.accessibilityHint = @"Нажмите, чтобы сменить режим Amber";
+    view.accessibilityHint = @"Нажмите, чтобы сменить режим Amber+";
     for (UIView *ancestor=view; ancestor; ancestor=ancestor.superview) {
         for (UIGestureRecognizer *other in ancestor.gestureRecognizers) {
             if (other!=tap && ![other isKindOfClass:[EvoAmberHeaderTap class]] && [other isKindOfClass:[UITapGestureRecognizer class]]) {
@@ -121,7 +121,7 @@ static void AmberRefresh(CCUIFlashlightBackgroundViewController *controller, NSU
     AmberInstallTap(image, controller);
     AmberInstallTap(label, controller);
     PSAmberMode mode = AmberCurrentMode();
-    NSString *title = AmberEnabled() ? [@"Режим: " stringByAppendingString:AmberModeName(mode)] : @"Amber выключен";
+    NSString *title = AmberEnabled() ? [@"Режим: " stringByAppendingString:AmberModeName(mode)] : @"Amber+ выключен";
     if ([controller respondsToSelector:@selector(setHeaderTitle:)]) [controller setHeaderTitle:title];
     if ([label isKindOfClass:[UILabel class]]) {
         label.text = title;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>title</key><string>Amber</string><key>items</key><array>
-<dict><key>cell</key><string>PSGroupCell</string><key>label</key><string>Amber</string><key>footerText</key><string>iOS 12.0-18.7.1 - Tap the expanded flashlight icon to switch LED modes.</string></dict>
+<plist version="1.0"><dict><key>title</key><string>Amber+</string><key>items</key><array>
+<dict><key>cell</key><string>PSGroupCell</string><key>label</key><string>Amber+</string><key>footerText</key><string>iOS 12.0-18.7.1 - Tap the expanded flashlight icon to switch LED modes.</string></dict>
 <dict><key>cell</key><string>PSSwitchCell</string><key>label</key><string>Enabled</string><key>defaults</key><string>com.apple.coremedia</string><key>key</key><string>PSAmberEnabled</string><key>default</key><true/></dict>
 <dict><key>cell</key><string>PSGroupCell</string><key>label</key><string>Доступные режимы</string><key>footerText</key><string>Нажатие переключает только включённые режимы. Если все выключены, используется обычный свет.</string></dict>
 <dict><key>cell</key><string>PSSwitchCell</string><key>label</key><string>Холодный свет</string><key>defaults</key><string>com.apple.coremedia</string><key>key</key><string>PSAmberAllowWhite</string><key>default</key><true/></dict>

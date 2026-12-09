@@ -1,7 +1,6 @@
 #import <Preferences/PSViewController.h>
 #import <UIKit/UIKit.h>
 #import <PhotosUI/PhotosUI.h>
-#import <MobileCoreServices/MobileCoreServices.h>
 #import "../Common.h"
 
 @interface BMCanvas : UIView
@@ -97,13 +96,13 @@
 - (void)changeSize:(UISlider *)slider { self.configuration[@"size"] = @(slider.value); [self.canvas setNeedsDisplay]; }
 - (void)changeBackground:(UISegmentedControl *)sender { self.configuration[@"light"] = @(sender.selectedSegmentIndex == 1); [self.canvas setNeedsDisplay]; }
 - (void)resetLogo { self.logo = nil; self.configuration[@"custom"] = @NO; self.configuration[@"size"] = @.18; self.configuration[@"x"] = @.5; self.configuration[@"y"] = @.5; self.sizeSlider.value = .18; self.canvas.logo = nil; [self.canvas setNeedsDisplay]; }
-- (void)pickFile { UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:@[(__bridge NSString *)kUTTypeImage] inMode:UIDocumentPickerModeImport]; picker.delegate = self; [self presentViewController:picker animated:YES completion:nil]; }
+- (void)pickFile { UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc] initWithDocumentTypes:@[@"public.image"] inMode:UIDocumentPickerModeImport]; picker.delegate = self; [self presentViewController:picker animated:YES completion:nil]; }
 - (void)pickPhoto { if (@available(iOS 14.0,*)) { PHPickerConfiguration *configuration = [PHPickerConfiguration new]; configuration.filter = [PHPickerFilter imagesFilter]; configuration.selectionLimit = 1; PHPickerViewController *picker = [[PHPickerViewController alloc] initWithConfiguration:configuration]; picker.delegate = self; [self presentViewController:picker animated:YES completion:nil]; } }
 - (void)useImage:(UIImage *)image { if (!image) { [self message:@"Не удалось открыть изображение. Выбери PNG, JPEG или HEIC размером до 30 МБ."]; return; } self.logo = image; self.configuration[@"custom"] = @YES; self.canvas.logo = image; [self.canvas setNeedsDisplay]; }
 - (void)documentPicker:(UIDocumentPickerViewController *)controller didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls { NSURL *url = urls.firstObject; if (url) [self useImage:[self thumbnailAtURL:url]]; }
 - (void)picker:(PHPickerViewController *)picker didFinishPicking:(NSArray<PHPickerResult *> *)results API_AVAILABLE(ios(14.0)) {
     [picker dismissViewControllerAnimated:YES completion:nil]; NSItemProvider *provider = results.firstObject.itemProvider; if (!provider) return;
-    [provider loadFileRepresentationForTypeIdentifier:(__bridge NSString *)kUTTypeImage completionHandler:^(NSURL *url,NSError *error) { UIImage *image = url ? [self thumbnailAtURL:url] : nil; dispatch_async(dispatch_get_main_queue(),^{ [self useImage:image]; }); }];
+    [provider loadFileRepresentationForTypeIdentifier:@"public.image" completionHandler:^(NSURL *url,NSError *error) { UIImage *pickedImage = url ? [self thumbnailAtURL:url] : nil; dispatch_async(dispatch_get_main_queue(),^{ [self useImage:pickedImage]; }); }];
 }
 - (void)fullscreen { UIViewController *preview = [UIViewController new]; preview.modalPresentationStyle = UIModalPresentationFullScreen; BMCanvas *canvas = [[BMCanvas alloc] initWithFrame:UIScreen.mainScreen.bounds]; canvas.autoresizingMask = UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight; canvas.configuration = self.configuration; canvas.logo = self.logo; preview.view = canvas; [canvas addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(closePreview)]]; [self presentViewController:preview animated:YES completion:nil]; }
 - (void)closePreview { [self dismissViewControllerAnimated:YES completion:nil]; }

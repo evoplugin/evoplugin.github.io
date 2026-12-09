@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
+import {generateDepictions} from './package-depictions.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'public');
 fs.mkdirSync(out,{recursive:true});
@@ -16,7 +17,7 @@ fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','iosh
 if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const packageRoot=path.join(root,'packages');
-let index='';const catalog=[];
+let index='';const catalog=[];const available=new Map();
 const latest=new Map();
 if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort()){
  if(!/^[a-zA-Z0-9._+~%-]+\.deb$/.test(name))continue;
@@ -24,6 +25,8 @@ if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort
  const control=execFileSync('dpkg-deb',['--field',source],{encoding:'utf8'}).trim();
  const fields=Object.fromEntries(control.split(/\r?\n/).filter(l=>/^[\w-]+: /.test(l)).map(l=>{const n=l.indexOf(': ');return[l.slice(0,n),l.slice(n+2)];}));
  if(!fields.Package||!fields.Version||!['iphoneos-arm64','iphoneos-arm','all'].includes(fields.Architecture))throw Error('Invalid package: '+name);
+ if(!available.has(fields.Package))available.set(fields.Package,new Set());
+ available.get(fields.Package).add(fields.Version);
  const key=fields.Package+'|'+fields.Architecture;
  const previous=latest.get(key);
  if(previous){try{execFileSync('dpkg',['--compare-versions',fields.Version,'gt',previous.fields.Version],{stdio:'ignore'});}catch{continue;}}
@@ -32,11 +35,13 @@ if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort
 for(const {name,source,data,control,fields} of latest.values()){
  const filename='packages/'+name;
  const hash=algorithm=>createHash(algorithm).update(data).digest('hex');
- index+=control+'\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
+ const details=control.replace(/^SileoDepiction:.*\n?/gm,'').replace(/^Depiction:.*\n?/gm,'').trim();
+ index+=details+'\nDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.html\nSileoDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.json\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
  fs.mkdirSync(path.join(out,'packages'),{recursive:true});fs.copyFileSync(source,path.join(out,filename));
  catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description});
 }
 fs.writeFileSync(path.join(out,'Packages'),index);
+generateDepictions(root,out,available,catalog);
 fs.writeFileSync(path.join(out,'Packages.gz'),gzipSync(Buffer.from(index),{level:9}));
 let release='Origin: Evolution\nLabel: Evolution\nSuite: stable\nVersion: 1.0\nCodename: evolution\nArchitectures: iphoneos-arm64 iphoneos-arm\nComponents: main\nDescription: Evolution - independent iOS tweaks\nDate: '+new Date().toUTCString()+'\n';
 for(const [algorithm,field]of[['md5','MD5Sum'],['sha256','SHA256']]){
