@@ -1,7 +1,5 @@
 Device stability incident — 2026-12-09
 
-Reported device: iPhone SE 2, iOS 17.4.1, 26Home 1.1.7.
-
 IconCustom 1.0.0 Beta 1 triggered SpringBoard crashes / Safe Mode.
 The user confirmed normal operation after uninstalling IconCustom.
 Exact crashing stack is not available. The grid tests and native compilation
@@ -10,7 +8,7 @@ The optional SBIconController isEditing hook was removed from development source
 This is a precaution, not a confirmed diagnosis of the IconCustom crash.
 
 Gestures+ 1.0.0 Beta 1 caused a red status bar, incorrect layout and Control Center
-regressions. The user confirmed the normal interface returned after uninstalling
+regressions. Normal interface operation returned after uninstalling
 Gestures+ and Respring. Its broad BSPlatform homeButtonType override has been
 removed from development source, together with the global UIKit subproject.
 The replacement gesture implementation remains unfinished.

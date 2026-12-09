@@ -30,7 +30,7 @@ Tests:
 
 Still required before public release:
 - Actual SpringBoard crash stack from the original IconCustom failure.
-- Incremental feature checks on SE 2 / iOS 17.4.1, with and without 26Home 1.1.7.
+- Incremental physical-device checks, with and without third-party home screen tweaks.
 - Disable/re-enable, respring, full pages, widgets, folders, rotation, native drag,
   lock screen and Control Center regression checks.
 - Broader OS/device verification; an iOS deployment target is not compatibility proof.
