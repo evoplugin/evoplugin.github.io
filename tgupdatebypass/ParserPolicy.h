@@ -8,7 +8,8 @@ static inline id TGParseUpdateAnswer(TGResponseParser parser,NSData *original,BO
  return parser(original);
 }
 static inline TGResponseParser TGWrapUpdateParser(TGResponseParser parser,BOOL updateRequest){
- if(!parser)return nil;TGResponseParser original=[parser copy];
- return[^id(NSData *data){BOOL response=[data isKindOfClass:NSData.class]&&TGIsUpdateResponse(data.bytes,data.length);return TGParseUpdateAnswer(original,data,updateRequest||response);} copy];
+ // Preserve the exact parser object for every unrelated request.
+ if(!parser||!updateRequest)return parser;TGResponseParser original=[parser copy];
+ return[^id(NSData *data){return TGParseUpdateAnswer(original,data,YES);} copy];
 }
 #endif

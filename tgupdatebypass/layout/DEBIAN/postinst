@@ -1,6 +1,5 @@
 #!/bin/sh
 if [ "$1" = configure ]; then
-  killall -TERM Telegram >/dev/null 2>&1 || true
-  echo 'TGUpdateBypass is active. Reopen Telegram.'
+  echo 'TGUpdateBypass is active. Fully close and reopen Telegram once to load this update.'
 fi
 exit 0

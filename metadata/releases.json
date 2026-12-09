@@ -421,6 +421,16 @@
     "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Automatically suppress supported Telegram update reminders. No settings required.",
     "versions": [
       {
+        "version": "1.0.1",
+        "date": "2026-12-09",
+        "changes": [
+          "Перехват ограничен точным help.getAppUpdate. Для чатов, медиа и остальных запросов сохраняется исходный объект парсера.",
+          "Убран перехват getter responseParser и повторная проверка хуков после успешного подключения.",
+          "Убран принудительный перезапуск Telegram при установке. После обновления полностью закрой и открой приложение один раз.",
+          "Изменения подготовлены после сообщения о задержках и белом мигании; исправление на устройстве ещё требует проверки."
+        ]
+      },
+      {
         "version": "1.0.0",
         "date": "2026-12-09",
         "changes": [
@@ -454,7 +464,7 @@
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
-    "note": "Релиз 1.0. Работает сразу, без настроек. После установки открой Telegram заново. Работа Beta 2 подтверждена пользователем на iPhone 5s; все версии Telegram и iOS 26 ещё не проверены.",
+    "note": "Работает автоматически, без настроек. После обновления полностью закрой и снова открой Telegram один раз. Версия 1.0.1 сужает перехват после сообщения о задержках; результат исправления на устройстве ещё не подтверждён. iOS 26 не проверена.",
     "compatibility": "Compatible 64-bit Telegram builds exposing the guarded MTProtoKit request parser. Legacy and modern request methods and three help.appUpdate response formats are supported, without a Telegram version allowlist. Rootful arm64: iOS 9.0+; rootless arm64/arm64e: iOS 15.0+. No armv7/32-bit package. Coverage through iOS 18.7.1 and every client release remains unverified. iOS 26.0-26.0.1 is an unverified project target."
   }
 }
