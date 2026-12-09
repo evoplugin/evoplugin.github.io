@@ -41,7 +41,7 @@ try {
  assert(!html.includes('sileo://')&&!html.includes('.deb'));
  console.log('Depictions: published history, withdrawal notice and HTML escaping passed.');
 
- if(process.platform!=='win32') {
+ if(process.platform==='linux') {
   for(const name of ['scripts','web','assets','native','packages'])fs.mkdirSync(path.join(temporary,name),{recursive:true});
   for(const name of ['build-repository.mjs','package-depictions.mjs','build-testing-repository.mjs'])fs.copyFileSync(path.join(root,'scripts',name),path.join(temporary,'scripts',name));
   fs.writeFileSync(path.join(temporary,'web/sileo-featured.json'),'{}');
@@ -83,7 +83,7 @@ try {
   fs.writeFileSync(path.join(temporary,'metadata/quarantine.json'),JSON.stringify(quarantine));
   console.log('APT: latest versions, all-version quarantine and removal of stale DEBs passed.');
   console.log('Testing source: explicit versions only; withdrawn versions rejected even when incorrectly allowlisted.');
- } else console.log('APT integration requires dpkg on the Linux CI runner.');
+ } else console.log('APT integration requires dpkg and a case-sensitive Linux CI filesystem.');
  metadata['io.test.good'].versions=[];saveMetadata();
  assert.throws(()=>generateDepictions(temporary,temporary,available,[]),/Missing published history/);
 } finally {

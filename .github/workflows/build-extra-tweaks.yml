@@ -12,7 +12,18 @@ permissions:
   pages: write
   id-token: write
 jobs:
+  policy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/tests/repository-policy.mjs
   build:
+    needs: policy
     strategy:
       fail-fast: false
       matrix:
@@ -40,7 +51,6 @@ jobs:
           tar -xJf "$RUNNER_TEMP/ios-sdk.tar.xz" -C "$THEOS/sdks"
       - name: Build and check packages
         run: |
-          node scripts/tests/repository-policy.mjs
           bash scripts/build-extra-tweaks.sh '${{ matrix.module }}'
       - uses: actions/upload-artifact@v4
         with:
@@ -72,7 +82,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Publish $MODULE beta packages"
           for attempt in 1 2 3 4; do
-            git pull --rebase origin apt
+            git pull --rebase --autostash origin apt
             if git push origin HEAD:apt; then exit 0; fi
             sleep 2
           done

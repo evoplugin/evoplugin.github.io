@@ -37,6 +37,8 @@ static BOOL GPPerformAction(GPAction action) {
 @interface GPBarWindow:UIWindow @end
 @implementation GPBarWindow
 - (BOOL)canBecomeKeyWindow{return NO;}
+- (BOOL)_canBecomeKeyWindow{return NO;}
+- (BOOL)_canAffectStatusBarAppearance{return NO;}
 - (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event {
     GPBarController *root=(GPBarController *)self.rootViewController;
     if(!GPEnabled||!GPGestures||GPLocked()||GPPanelVisible()||!CGRectContainsPoint(root.activationRect,point))return nil;
