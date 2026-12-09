@@ -466,5 +466,29 @@
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
     "note": "Работает автоматически, без настроек. После обновления полностью закрой и снова открой Telegram один раз. Версия 1.0.1 сужает перехват после сообщения о задержках; результат исправления на устройстве ещё не подтверждён. iOS 26 не проверена.",
     "compatibility": "Compatible 64-bit Telegram builds exposing the guarded MTProtoKit request parser. Legacy and modern request methods and three help.appUpdate response formats are supported, without a Telegram version allowlist. Rootful arm64: iOS 9.0+; rootless arm64/arm64e: iOS 15.0+. No armv7/32-bit package. Coverage through iOS 18.7.1 and every client release remains unverified. iOS 26.0-26.0.1 is an unverified project target."
+  },
+  "io.evolution.newos": {
+    "name": "NewOS",
+    "icon": "newos.png",
+    "description": "iOS 17 - Customize glass surfaces, icons, animations and system appearance in one place.",
+    "versions": [
+      {
+        "version": "0.1.0~beta1",
+        "date": "2026-12-09",
+        "changes": [
+          "Первая интеграционная бета для iOS 17: адаптированный движок Liquid Glass, общие настройки и собственные модули NewOS.",
+          "Стекло: часы, Dock, папки, уведомления, Пункт управления и поддерживаемые элементы приложений.",
+          "Режимы изображений иконок, профиль анимаций, оформление панелей камеры, авторские звуки и отдельная строка версии 26.7.3.",
+          "Enabled выключен по умолчанию. Это первая сборка без проверки на устройстве; полная копия iOS 26 ещё не реализована."
+        ]
+      }
+    ],
+    "accent": "#60D8C8",
+    "banner": "assets/banners/newos-v1.png",
+    "license": "CC BY-NC 4.0 + MIT",
+    "screenshots": [],
+    "iosRange": "17.x",
+    "note": "Первая бета для iOS 17. Enabled → пресет NewOS → Respring. Пакет заменяет установленный движок Liquid (Gl)ass через менеджер пакетов. Проверки на устройстве ещё не было.",
+    "compatibility": "For jailbroken iOS 17 only. The initial target is iPhone SE 2 on iOS 17.4.1; hardware validation is pending. Rootful arm64 and rootless arm64/arm64e. This is an iOS 26-inspired integration, with approximate icon/animation/Camera styling and original optional tones, not a complete OS or feature backport. The 26.7.3 label is cosmetic on the About page only. Original engine licenses and attribution are retained. iOS 12.0-18.7.1 support is planned, not implemented."
   }
 }

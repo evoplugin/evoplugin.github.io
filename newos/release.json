@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0~beta1",
+  "target": "iOS 17.x",
+  "futureTarget": "iOS 12.0-18.7.1",
+  "displayVersion": "26.7.3",
+  "developer": "Неотеч"
+}

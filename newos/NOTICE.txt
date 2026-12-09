@@ -1,0 +1,8 @@
+NewOS is a free noncommercial adaptation by Неотеч.
+Glass rendering, surface controls and renderer recovery are based on Liquid (Gl)ass by dylv / winaviation:
+https://github.com/winaviation-tweaks/liquidass
+Pinned revision: 3656bb1d3f09d3e1ed7ea5132ddf04a270934ea8
+The original CC BY-NC 4.0 license and third-party MIT notices are included in LICENSES, the Settings license screen and the corresponding-source archive.
+NewOS adds its own root settings, native icon image transformations, an animation timing profile, Camera bar styling, optional original UI tones and a cosmetic About-page version label. Preference namespaces are independent; the host router treats a missing master toggle as disabled. Automatic diagnostic-archive creation from the upstream main module is replaced with a startup recovery gate. The optional motion refresh rate is capped in Lite mode.
+The icon was supplied by the repository owner. No claim of authorship is made over the supplied reference art.
+This first build targets iOS 17 only. It does not install iOS 26, replace Apple frameworks, provide Apple Intelligence or a complete Camera redesign, or change the actual operating-system version. Runtime verification on the owner's device is still required.
