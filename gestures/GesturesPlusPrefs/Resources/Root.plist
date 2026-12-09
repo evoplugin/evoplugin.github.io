@@ -26,14 +26,6 @@
 		</dict>
 		<dict>
 			<key>cell</key>
-			<string>PSButtonCell</string>
-			<key>label</key>
-			<string>Состояние</string>
-			<key>action</key>
-			<string>showRuntimeStatus</string>
-		</dict>
-		<dict>
-			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>label</key>
 			<string>Жесты Домой и переключателя</string>

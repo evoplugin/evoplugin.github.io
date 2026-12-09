@@ -1,9 +1,17 @@
 {
   "io.evolution.reinstallerpro": {
     "name": "IosHelper",
-    "icon": "ioshelper.png",
+    "icon": "ioshelper-v4.png",
     "description": "iOS 12.0-18.7.1 - Install IPA files, manage signing certificates and renew sideloaded apps.",
     "versions": [
+      {
+        "version": "1.1.2",
+        "date": "2026-12-09",
+        "changes": [
+          "Новая иконка IosHelper в приложении и менеджерах пакетов.",
+          "Обозначение версии обновлено до 1.1.2."
+        ]
+      },
       {
         "version": "1.1.0",
         "date": "2026-12-09",
@@ -54,7 +62,8 @@
       "1.1.0~beta2",
       "1.1.0~beta1",
       "1.0.0~beta1",
-      "0.1.0.1~beta"
+      "0.1.0.1~beta",
+      "1.1.0"
     ],
     "accent": "#68CBA0",
     "banner": "assets/banners/ioshelper-v2.png",
@@ -81,9 +90,16 @@
   },
   "io.evolution.amber": {
     "name": "Amber+",
-    "icon": "amber.png",
+    "icon": "amber-v4.png",
     "description": "iOS 12.0-18.7.1 - Switch flashlight LED modes instantly while keeping your brightness level.",
     "versions": [
+      {
+        "version": "1.1.2",
+        "date": "2026-12-09",
+        "changes": [
+          "Новая жёлтая иконка с фонариком в настройках и менеджерах пакетов."
+        ]
+      },
       {
         "version": "1.1.0",
         "date": "2026-12-09",
@@ -140,7 +156,8 @@
       "1.1.0~beta3",
       "1.1.0~beta2",
       "1.1.0~beta1",
-      "1.0.0~beta1"
+      "1.0.0~beta1",
+      "1.1.0"
     ],
     "accent": "#E9A845",
     "banner": "assets/banners/amber-v2.png",
@@ -228,9 +245,19 @@
   },
   "io.evolution.iconcustom": {
     "name": "IconCustom",
-    "icon": "iconcustom.png",
+    "icon": "iconcustom-v4.png",
     "description": "iOS 12.0-18.7.1 - Customize home screen icon tiles, appearance and glass backgrounds.",
     "versions": [
+      {
+        "version": "1.1.2",
+        "date": "2026-12-09",
+        "changes": [
+          "Оформление открывается через штатный Customize. Убраны отдельная кнопка и раздел в настройках.",
+          "Нижняя панель: мелкие/крупные значки, Авто/Тёмные/Светлые/С оттенком, выбор цвета и галочка Liquid Glass.",
+          "Перекраска перенесена в изображения значков; охватывает Dock и папки.",
+          "Размер выбирается в меню удержания приложения. При редактировании и перетаскивании сохраняется системная сетка. Полная проверка на устройстве ещё требуется."
+        ]
+      },
       {
         "version": "1.1.1",
         "date": "2026-12-09",
@@ -268,11 +295,12 @@
         ]
       }
     ],
-    "note": "После обновления проверь Enabled и выполни Respring. Версия 1.1.1 содержит исправления; отсутствие сбоев на реальном устройстве ещё не подтверждено.",
+    "note": "Версия 1.1.2 содержит изменения после проверки 1.1.1 на устройстве. Полная совместимость и отсутствие сбоев ещё не подтверждены.",
     "publishedVersions": [
       "1.0.0~beta2",
       "1.0.0~beta1",
-      "1.1.0"
+      "1.1.0",
+      "1.1.1"
     ],
     "accent": "#A89AEF",
     "banner": "assets/banners/iconcustom-v2.png",
@@ -282,6 +310,15 @@
   },
   "io.evolution.gesturesplus": {
     "versions": [
+      {
+        "version": "1.1.2",
+        "date": "2026-12-09",
+        "changes": [
+          "Обработчик использует обычный системный pan с фильтрацией начала касания у края.",
+          "Добавлен вызов Пункта управления свайпом вниз справа сверху.",
+          "Первая протяжка снизу показывает полоску, следующая — Домой или переключатель. Проверка на устройстве ещё требуется."
+        ]
+      },
       {
         "version": "1.1.1",
         "date": "2026-12-09",
@@ -321,12 +358,13 @@
     ],
     "description": "iOS 12.0-18.7.1 - Enable modern iPhone gestures, the home indicator and lock screen shortcuts.",
     "name": "Gestures+",
-    "icon": "gestures.png",
-    "note": "После обновления проверь Enabled и выполни Respring. Версия 1.1.1 содержит исправления; отсутствие сбоев на реальном устройстве ещё не подтверждено.",
+    "icon": "gestures-v4.png",
+    "note": "Версия 1.1.2 содержит изменения после проверки 1.1.1 на устройстве. Полная совместимость и отсутствие сбоев ещё не подтверждены.",
     "publishedVersions": [
       "1.0.0~beta2",
       "1.0.0~beta1",
-      "1.1.0"
+      "1.1.0",
+      "1.1.1"
     ],
     "accent": "#74BDEB",
     "banner": "assets/banners/gestures-v2.png",

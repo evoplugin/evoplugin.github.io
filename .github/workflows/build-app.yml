@@ -10,7 +10,7 @@ permissions:
   id-token: write
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +40,12 @@ jobs:
           git add packages source-archives
           git diff --cached --quiet && exit 0
           git commit -m 'Publish IosHelper 1.0.0 beta and corresponding source'
-          git pull --rebase origin apt
-          git push origin HEAD:apt
+          for attempt in 1 2 3 4; do
+            git pull --rebase --autostash origin apt
+            if git push origin HEAD:apt; then exit 0; fi
+            sleep 2
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

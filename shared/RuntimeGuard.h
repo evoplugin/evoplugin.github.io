@@ -6,7 +6,7 @@
 #include <string.h>
 
 typedef NS_ENUM(unsigned char, EVType) {
-    EVVoid, EVObject, EVBool, EVUnsigned, EVGrid, EVRect, EVInteger
+    EVVoid, EVObject, EVBool, EVUnsigned, EVGrid, EVRect, EVInteger, EVBlock
 };
 
 static inline const char *EVUnqualified(const char *type) {
@@ -20,6 +20,7 @@ static inline BOOL EVTypeMatches(const char *raw, EVType expected) {
     switch (expected) {
         case EVVoid: return strcmp(type, "v") == 0;
         case EVObject: return type[0] == '@' && type[1] != '?';
+        case EVBlock: return strcmp(type, "@?") == 0;
         case EVBool: return strcmp(type, "B") == 0 || strcmp(type, "c") == 0;
         case EVUnsigned: return strcmp(type, @encode(NSUInteger)) == 0;
         case EVInteger: return strcmp(type, @encode(NSUInteger)) == 0 || strcmp(type, @encode(NSInteger)) == 0;

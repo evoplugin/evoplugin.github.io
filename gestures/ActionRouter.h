@@ -15,8 +15,9 @@ static inline BOOL GPNoArguments(id target,NSString *name) {
     SEL selector=NSSelectorFromString(name);
     if(!target||(!EVMethodMatches([target class],selector,NO,EVVoid,NULL,0)&&!EVMethodMatches([target class],selector,NO,EVBool,NULL,0)))return NO;
     NSInvocation *call=[NSInvocation invocationWithMethodSignature:[target methodSignatureForSelector:selector]];
-    call.target=target;call.selector=selector;[call invoke];return YES;
+    call.target=target;call.selector=selector;@try{[call invoke];if(EVMethodMatches([target class],selector,NO,EVBool,NULL,0)){BOOL accepted=NO;[call getReturnValue:&accepted];return accepted;}return YES;}@catch(NSException *exception){return NO;}
 }
+static inline BOOL GPControlCenterCommand(id target){SEL selector=NSSelectorFromString(@"presentAnimated:completion:");EVType types[]={EVBool,EVBlock};if(!target||!EVMethodMatches([target class],selector,NO,EVVoid,types,2))return NO;NSInvocation *call=[NSInvocation invocationWithMethodSignature:[target methodSignatureForSelector:selector]];call.target=target;call.selector=selector;BOOL animated=YES;id completion=nil;[call setArgument:&animated atIndex:2];[call setArgument:&completion atIndex:3];@try{[call invoke];return YES;}@catch(NSException *exception){return NO;}}
 static inline BOOL GPSwitcherCommand(id target) {
     if(GPNoArguments(target,@"toggleSwitcherNoninteractively"))return YES;
     SEL selector=NSSelectorFromString(@"toggleSwitcherNoninteractivelyWithSource:");

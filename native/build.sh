@@ -9,7 +9,7 @@ git clone "$UPSTREAM" "$SOURCE"
 git -C "$SOURCE" checkout --detach "$REVISION"
 git -C "$SOURCE" apply --check "$ROOT/native/reinstaller-pro.patch"
 git -C "$SOURCE" apply "$ROOT/native/reinstaller-pro.patch"
-python3 - "$SOURCE" "$ROOT/metadata/current-release.json" <<'PY'
+python3 - "$SOURCE" "$ROOT/native/release.json" <<'PY'
 import json,pathlib,plistlib,re,sys
 source=pathlib.Path(sys.argv[1]); version=json.load(open(sys.argv[2]))['version']
 assert re.fullmatch(r'\d+\.\d+\.\d+',version)
@@ -17,6 +17,11 @@ major,minor,bugfix=version.split('.')
 p=source/'iOS/PackageVersion.plist'; value=plistlib.loads(p.read_bytes());value.update(Major=major,Minor=minor,BugFix=bugfix,Stage='',PackageRevision='');p.write_bytes(plistlib.dumps(value))
 for name in ('iOS/Package/DEBIAN/control','iOS/Package-rootful/DEBIAN/control'):
     p=source/name;p.write_text(re.sub(r'^Version:.*$',f'Version: {version}',p.read_text(),flags=re.M))
+for name in ('Shared/Classes/UI/RPVInstalledViewController.m','iOS/IosHelperInterface.m'):
+    p=source/name
+    p.write_text(p.read_text().replace('1.1.0',version).replace(' BETA','').replace(chr(92)+'nBETA',''))
+for name in ('iOS/Package/DEBIAN/control','iOS/Package-rootful/DEBIAN/control'):
+    p=source/name;p.write_text(re.sub(r'^Icon:.*$', 'Icon: https://evoplugin.github.io/assets/ioshelper-v4.png', p.read_text(), flags=re.M))
 PY
 bash "$ROOT/native/check-archive-safety.sh" "$SOURCE"
 # Generate the standard icon slots from the selected full-resolution image.

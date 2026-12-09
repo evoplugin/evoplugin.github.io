@@ -10,7 +10,7 @@ permissions:
   id-token: write
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 35
     env:
       THEOS: /tmp/evolution-theos
@@ -53,8 +53,12 @@ jobs:
           git add packages
           git diff --cached --quiet && exit 0
           git commit -m 'Publish Amber beta packages'
-          git pull --rebase origin apt
-          git push origin HEAD:apt
+          for attempt in 1 2 3 4; do
+            git pull --rebase --autostash origin apt
+            if git push origin HEAD:apt; then exit 0; fi
+            sleep 2
+          done
+          exit 1
   publish:
     needs: build
     runs-on: ubuntu-latest

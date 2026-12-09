@@ -1,7 +1,7 @@
 #ifndef EVOLUTION_GESTURE_POLICY_H
 #define EVOLUTION_GESTURE_POLICY_H
 #include <math.h>
-typedef enum {GPNone,GPHome,GPSwitcher} GPAction;
+typedef enum {GPNone,GPHome,GPSwitcher,GPControlCenter} GPAction;
 typedef struct {double x,y,start,lastMotion,lastUp;int active,fired,cancelled;} GPTrack;
 static inline void GPBegin(GPTrack *state,double x,double y,double time) {
     *state=(GPTrack){.x=x,.y=y,.start=time,.lastMotion=time,.active=isfinite(x)&&isfinite(y)&&isfinite(time)};

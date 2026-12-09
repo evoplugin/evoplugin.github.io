@@ -8,7 +8,8 @@
     "testingVersions": [],
     "releaseVersions": [
       "1.1.0",
-      "1.1.1"
+      "1.1.1",
+      "1.1.2"
     ]
   },
   "io.evolution.gesturesplus": {
@@ -20,7 +21,8 @@
     "testingVersions": [],
     "releaseVersions": [
       "1.1.0",
-      "1.1.1"
+      "1.1.1",
+      "1.1.2"
     ]
   },
   "io.evolution.bootmanager": {

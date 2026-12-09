@@ -16,6 +16,10 @@ if [ "$module" = iconcustom ]; then
  "$RUNNER_TEMP/iconcustom-grid"
  clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics "$ROOT/iconcustom/tests/grid-info.m" -o "$RUNNER_TEMP/iconcustom-grid-info"
  "$RUNNER_TEMP/iconcustom-grid-info"
+ clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics -framework CoreImage "$ROOT/iconcustom/tests/image-appearance.m" -o "$RUNNER_TEMP/iconcustom-images"
+ "$RUNNER_TEMP/iconcustom-images"
+ clang -fobjc-arc -Wall -Wextra -Werror -framework Foundation "$ROOT/iconcustom/tests/menu-policy.m" -o "$RUNNER_TEMP/iconcustom-menu"
+ "$RUNNER_TEMP/iconcustom-menu"
 fi
 if [ "$module" = gestures ]; then
  cc -std=c11 -Wall -Wextra -Werror "$ROOT/gestures/tests/gesture-policy.c" -o "$RUNNER_TEMP/gestures-policy"
@@ -50,6 +54,10 @@ import pathlib,plistlib,sys
 stage=pathlib.Path(sys.argv[1]);target=sys.argv[2]
 prefix=stage/'var/jb' if (stage/'var/jb').exists() else stage
 bundle=prefix/'Library/PreferenceBundles'/f'{target}Prefs.bundle'
+if target=='IconCustom':
+    entry=prefix/'Library/PreferenceLoader/Preferences/IconCustom.plist'
+    if entry.exists(): entry.unlink()
+    assert not entry.exists(), 'IconCustom is controlled from Home Screen Customize only'
 info=plistlib.loads((bundle/'Info.plist').read_bytes())
 assert info['NSPrincipalClass']==f'{target}PrefsController'
 assert info['CFBundleExecutable']==f'{target}Prefs'

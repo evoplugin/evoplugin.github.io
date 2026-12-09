@@ -22,6 +22,7 @@ if(fs.existsSync(path.join(root,'assets','evolution-banner-v2.png')))fs.copyFile
 for(const name of ['iconcustom','gestures'])if(fs.existsSync(path.join(root,name,'icon.png')))fs.copyFileSync(path.join(root,name,'icon.png'),path.join(out,'assets',name+'.png'));
 fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','ioshelper.png'));
 if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
+for(const name of ['ioshelper','amber','iconcustom','gestures'])if(fs.existsSync(path.join(out,'assets',name+'.png')))fs.copyFileSync(path.join(out,'assets',name+'.png'),path.join(out,'assets',name+'-v4.png'));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const packageRoot=path.join(root,'packages');
 const quarantine=JSON.parse(fs.readFileSync(path.join(root,'metadata','quarantine.json'),'utf8'));
