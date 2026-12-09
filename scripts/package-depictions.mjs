@@ -9,6 +9,7 @@ export function generateDepictions(root,out,available,catalog,options={}){
  const ids=new Set([...available.keys(),...Object.keys(quarantine).filter(id=>quarantine[id].disabled||quarantine[id].versions?.length)]);
  for(const id of ids){
   const known=available.get(id)||new Set();const withdrawal=quarantine[id];
+  if(withdrawal?.hidden)continue;
   const current=catalog.find(p=>p.id===id);
   const withdrawn=withdrawal?.disabled===true||(!current&&!!withdrawal?.versions?.length);
   const item=metadata[id];if(!item)continue;

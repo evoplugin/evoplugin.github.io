@@ -7,7 +7,7 @@ web/: website sources.
 scripts/build-repository.mjs: validates real DEB metadata and builds APT indexes and their hashes.
 native/: reproducible IosHelper adaptation from the pinned upstream revision, icon and AGPL license.
 amber/: Amber+ flashlight mode tweak and preferences.
-bootmanager/: standalone BootManager application, startup display and fixed-command helper.
+BootManager was removed from publication at the owner request. Its automatic build is disabled; source history is retained.
 iconcustom/, gestures/: quarantined investigations; not available through APT.
 packages/: built packages. Only non-quarantined versions enter the generated public source.
 source-archives/: corresponding source for released native builds.

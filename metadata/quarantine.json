@@ -25,6 +25,9 @@
       "1.0.0~beta2",
       "1.1.0~beta1"
     ],
-    "reason": "Earlier builds were withdrawn while standalone application packaging was corrected."
+    "reason": "Removed at the repository owner request. Publication and builds stopped.",
+    "disabled": true,
+    "hidden": true,
+    "testingVersions": []
   }
 }
