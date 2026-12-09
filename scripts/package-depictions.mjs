@@ -6,14 +6,14 @@ export function generateDepictions(root,out,available,catalog){
  const metadata=JSON.parse(fs.readFileSync(path.join(root,'metadata','releases.json'),'utf8'));
  const quarantine=JSON.parse(fs.readFileSync(path.join(root,'metadata','quarantine.json'),'utf8'));
  const directory=path.join(out,'depictions');fs.mkdirSync(directory,{recursive:true});
- const ids=new Set([...available.keys(),...Object.keys(quarantine).filter(id=>quarantine[id].disabled)]);
+ const ids=new Set([...available.keys(),...Object.keys(quarantine).filter(id=>quarantine[id].disabled||quarantine[id].versions?.length)]);
  for(const id of ids){
   const known=available.get(id)||new Set();const withdrawal=quarantine[id];
-  const withdrawn=withdrawal?.disabled===true;
-  const item=metadata[id];if(!item)continue;
-  const versions=item.versions.filter(v=>known.has(v.version)||(withdrawn&&withdrawal.versions?.includes(v.version)));
-  if(!versions.length)throw Error('Missing published history for '+id);
   const current=catalog.find(p=>p.id===id);
+  const withdrawn=withdrawal?.disabled===true||(!current&&!!withdrawal?.versions?.length);
+  const item=metadata[id];if(!item)continue;
+  const versions=item.versions.filter(v=>known.has(v.version)||withdrawal?.versions?.includes(v.version));
+  if(!versions.length)throw Error('Missing published history for '+id);
   const warning=withdrawn?'Снято с публикации. '+withdrawal.reason:'';
   const version=current?.version||versions[0].version;
   const history=versions.map(v=>'## '+v.version.replace('~beta',' Beta ')+'\n\n'+v.changes.map(c=>'- '+c).join('\n')).join('\n\n');

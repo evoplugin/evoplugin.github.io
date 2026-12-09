@@ -1,12 +1,23 @@
 {
   "io.evolution.iconcustom": {
     "disabled": true,
-    "versions": ["1.0.0~beta1"],
+    "versions": [
+      "1.0.0~beta1"
+    ],
     "reason": "Withdrawn after a confirmed SpringBoard crash / Safe Mode. Uninstall and Respring."
   },
   "io.evolution.gesturesplus": {
     "disabled": true,
-    "versions": ["1.0.0~beta1"],
+    "versions": [
+      "1.0.0~beta1"
+    ],
     "reason": "Withdrawn after status bar, Control Center and lock screen layout regressions. Uninstall and Respring."
+  },
+  "io.evolution.bootmanager": {
+    "versions": [
+      "1.0.0~beta1",
+      "1.0.0~beta2"
+    ],
+    "reason": "Earlier builds were withdrawn while standalone application packaging was corrected."
   }
 }

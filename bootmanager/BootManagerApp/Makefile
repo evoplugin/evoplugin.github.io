@@ -8,6 +8,7 @@ endif
 include $(THEOS)/makefiles/common.mk
 APPLICATION_NAME = BootManager
 BootManager_FILES = main.m ../BootManagerPrefs/BootManagerPrefsController.m
+BootManager_RESOURCE_FILES = Info.plist
 BootManager_CFLAGS = -fobjc-arc -DBM_STANDALONE=1 -Wno-deprecated-declarations -Wno-unguarded-availability-new
 BootManager_FRAMEWORKS = UIKit Foundation ImageIO
 BootManager_WEAK_FRAMEWORKS = PhotosUI

@@ -1,4 +1,4 @@
-BootManager 1.0.0 Beta 2 — Evolution — Неотеч
+BootManager 1.0.0 Beta 3 — Evolution — Неотеч
 
 Open the BootManager application on the Home Screen. Import a photo (iOS 14+) or an image file (iOS 12+),
 drag only the logo, adjust its size and background, then confirm Apply.
