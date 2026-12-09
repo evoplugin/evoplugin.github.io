@@ -21,6 +21,27 @@
 
 static char AmberTapInstalledKey;
 static __weak CCUIFlashlightBackgroundViewController *visibleAmberController;
+static void AmberInstallUIHooks(void);
+
+// Only header taps get priority. Slider pans and outside taps keep their behavior.
+@interface EvoAmberHeaderTap : UITapGestureRecognizer
+@end
+@implementation EvoAmberHeaderTap
+- (BOOL)canBePreventedByGestureRecognizer:(UIGestureRecognizer *)other {
+    return [other isKindOfClass:[UITapGestureRecognizer class]] ? NO : [super canBePreventedByGestureRecognizer:other];
+}
+- (BOOL)canPreventGestureRecognizer:(UIGestureRecognizer *)other {
+    return [other isKindOfClass:[UITapGestureRecognizer class]] ? YES : [super canPreventGestureRecognizer:other];
+}
+@end
+
+static BOOL AmberOwnsTouch(UITouch *touch) {
+    for (UIView *view=touch.view; view; view=view.superview) {
+        UIGestureRecognizer *tap=objc_getAssociatedObject(view,&AmberTapInstalledKey);
+        if (tap.enabled) return YES;
+    }
+    return NO;
+}
 static NSString *AmberModeName(PSAmberMode mode) {
     switch (mode) {
         case PSAmberModeOrange: return @"Тёплый";
@@ -32,13 +53,30 @@ static id AmberValue(id object, NSString *key) {
     @try { return [object valueForKey:key]; } @catch (__unused NSException *exception) { return nil; }
 }
 static void AmberInstallTap(UIView *view, CCUIFlashlightBackgroundViewController *controller) {
-    if (![view isKindOfClass:[UIView class]] || objc_getAssociatedObject(view, &AmberTapInstalledKey)) return;
-    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:controller action:@selector(evolutionAmberTapped:)];
-    tap.cancelsTouchesInView = YES;
-    [view addGestureRecognizer:tap];
+    if (![view isKindOfClass:[UIView class]]) return;
+    EvoAmberHeaderTap *tap=objc_getAssociatedObject(view,&AmberTapInstalledKey);
+    if (!tap) {
+        tap = [[EvoAmberHeaderTap alloc] initWithTarget:controller action:@selector(evolutionAmberTapped:)];
+        tap.cancelsTouchesInView = YES;
+        [view addGestureRecognizer:tap];
+        objc_setAssociatedObject(view, &AmberTapInstalledKey, tap, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    tap.enabled=AmberEnabled();
     view.userInteractionEnabled = YES;
-    objc_setAssociatedObject(view, &AmberTapInstalledKey, tap, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     view.accessibilityHint = @"Нажмите, чтобы сменить режим Amber";
+    for (UIView *ancestor=view; ancestor; ancestor=ancestor.superview) {
+        for (UIGestureRecognizer *other in ancestor.gestureRecognizers) {
+            if (other!=tap && ![other isKindOfClass:[EvoAmberHeaderTap class]] && [other isKindOfClass:[UITapGestureRecognizer class]]) {
+                [other requireGestureRecognizerToFail:tap];
+            }
+        }
+    }
+}
+static void AmberBindHeader(CCUIFlashlightBackgroundViewController *controller) {
+    UIView *image=AmberValue(controller,@"_headerImageView");
+    if (![image isKindOfClass:[UIImageView class]]) image=AmberValue(controller,@"_glyphImageView");
+    AmberInstallTap(image,controller);
+    AmberInstallTap(AmberValue(controller,@"_headerTitleLabel"),controller);
 }
 static void AmberRefresh(CCUIFlashlightBackgroundViewController *controller, NSUInteger level) {
     if (!controller) return;
@@ -73,6 +111,7 @@ static void AmberPreferencesChanged(CFNotificationCenterRef center, void *observ
         AmberRefresh(visibleAmberController, flashlight.level);
     });
 }
+%group AmberFlashlightUI
 %hook CCUIFlashlightBackgroundViewController
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
@@ -82,6 +121,10 @@ static void AmberPreferencesChanged(CFNotificationCenterRef center, void *observ
 - (void)_updateGlyphForFlashlightLevel:(NSUInteger)level {
     %orig;
     AmberRefresh(self, level);
+}
+- (void)viewDidLayoutSubviews {
+    %orig;
+    AmberBindHeader(self);
 }
 %new
 - (void)evolutionAmberTapped:(UITapGestureRecognizer *)recognizer {
@@ -96,6 +139,45 @@ static void AmberPreferencesChanged(CFNotificationCenterRef center, void *observ
     [self _updateGlyphForFlashlightLevel:flashlight.level];
 }
 %end
+%end
+
+%group AmberContainerUI
+%hook CCUIContentModuleContainerViewController
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)recognizer shouldReceiveTouch:(UITouch *)touch {
+    if ([recognizer isKindOfClass:[UITapGestureRecognizer class]] && AmberOwnsTouch(touch)) return NO;
+    return %orig;
+}
+%end
+%end
+
+static void AmberInstallUIHooks(void) {
+    // FlashlightModule.bundle is loaded lazily. Never initialize a Logos hook
+    // against Nil in the SpringBoard constructor, or it will remain unhooked.
+    static BOOL flashlightInstalled=NO, containerInstalled=NO;
+    @synchronized([EvoAmberHeaderTap class]) {
+        if (!flashlightInstalled && objc_getClass("CCUIFlashlightBackgroundViewController")) {
+            %init(AmberFlashlightUI);
+            flashlightInstalled=YES;
+        }
+        if (!containerInstalled && objc_getClass("CCUIContentModuleContainerViewController")) {
+            %init(AmberContainerUI);
+            containerInstalled=YES;
+        }
+    }
+}
+
+%hook CCUIModuleCollectionViewController
+- (void)_populateModuleViewControllers {
+    %orig;
+    AmberInstallUIHooks();
+}
+%end
+
 %ctor {
+    %init;
+    AmberInstallUIHooks();
+    [[NSNotificationCenter defaultCenter] addObserverForName:NSBundleDidLoadNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(__unused NSNotification *notification) {
+        AmberInstallUIHooks();
+    }];
     CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, AmberPreferencesChanged, amberSettingsNotification, NULL, CFNotificationSuspensionBehaviorCoalesce);
 }

@@ -1,0 +1,8 @@
+1.1.0 Beta 3
+- Register flashlight hooks after FlashlightModule.bundle is loaded.
+- Rebind the header gesture after layout when UIKit replaces header views.
+- Give icon/label taps priority over the expanded module's dismissal tap.
+- Keep slider pans and outside dismissal taps available.
+
+Reported on iPhone SE 2, iOS 17.4.1. Build and mode-policy checks are automated;
+the corrected interaction must be verified on the physical device after Respring.
