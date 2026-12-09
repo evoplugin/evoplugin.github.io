@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "packages": [
+    {
+      "id": "io.evolution.reinstallerpro",
+      "from": "1.1.0~beta3",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm",
+      "sha256": "e607c68a3d739c2e2f3207b193aa869f08711beaf9f92d1c8f4a27c46dd3085d",
+      "payloadUnchanged": true
+    },
+    {
+      "id": "io.evolution.reinstallerpro",
+      "from": "1.1.0~beta3",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm64",
+      "sha256": "4d8cde74a77628a881e6ba2f6746c3790d197c5d7639c65731d34077b5b204fa",
+      "payloadUnchanged": true
+    },
+    {
+      "id": "io.evolution.amber",
+      "from": "1.1.0~beta5",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm",
+      "sha256": "1353a7733f37ecfa90f7675a079fe320349f63ac2e914d9e53163b9ebf07f894",
+      "payloadUnchanged": true
+    },
+    {
+      "id": "io.evolution.amber",
+      "from": "1.1.0~beta5",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm64",
+      "sha256": "4781ff0ea62b54720a6a6e6ba9301b88bc161ae9633786409fb1d28c959a9ada",
+      "payloadUnchanged": true
+    },
+    {
+      "id": "io.evolution.iconcustom",
+      "from": "1.0.0~beta2",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm",
+      "sha256": "498f552ffdf0eb55e62124fb33e27b7305a2c3a20ed93733e934cf156919ff61",
+      "payloadUnchanged": true
+    },
+    {
+      "id": "io.evolution.iconcustom",
+      "from": "1.0.0~beta2",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm64",
+      "sha256": "7e8dff42d2ff7311562d8c74ae6e79752369ce51b325fafefd360bf1b240890b",
+      "payloadUnchanged": true
+    },
+    {
+      "id": "io.evolution.gesturesplus",
+      "from": "1.0.0~beta2",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm",
+      "sha256": "3976d4f280aa7b84c74c377916422d36234d3d472a6b7ae597ebbd989ef97b8c",
+      "payloadUnchanged": true
+    },
+    {
+      "id": "io.evolution.gesturesplus",
+      "from": "1.0.0~beta2",
+      "version": "1.1.0",
+      "architecture": "iphoneos-arm64",
+      "sha256": "c9301392da9055bd300f7291dc2c63f7cff41fe767b6b194e7013bd6c1dbce2d",
+      "payloadUnchanged": true
+    }
+  ]
+}
