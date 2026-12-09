@@ -559,7 +559,7 @@ index c4ed8d2..c66a45a 100644
  -(void)installButtonTapped;
  @end
 diff --git a/Shared/Classes/UI/RPVInstalledViewController.m b/Shared/Classes/UI/RPVInstalledViewController.m
-index 8073af2..3ac601a 100644
+index 8073af2..2bf07ef 100644
 --- a/Shared/Classes/UI/RPVInstalledViewController.m
 +++ b/Shared/Classes/UI/RPVInstalledViewController.m
 @@ -7,1158 +7,304 @@
@@ -1400,7 +1400,7 @@ index 8073af2..3ac601a 100644
 +    if (!visible.count) {
 +        cell.accessibilityIdentifier = @"ioshelper.empty";
 +        content.text = @"Здесь пока пусто";
-+        content.secondaryText = @"Добавьте IPA кнопкой выше или измените фильтр";
++        content.secondaryText = @"Установите IPA во вкладке «Установка» или измените поиск";
 +        content.image = [UIImage systemImageNamed:@"square.stack"];
 +        cell.accessoryType = UITableViewCellAccessoryNone;
 +    } else {
@@ -1445,7 +1445,7 @@ index 8073af2..3ac601a 100644
 +        cell.detailTextLabel.font=[UIFont systemFontOfSize:11]; cell.detailTextLabel.numberOfLines=2;
 +        cell.imageView.image=nil;
 +        if (!visible.count) {
-+            cell.textLabel.text=@"Здесь пока пусто"; cell.detailTextLabel.text=@"Добавьте IPA через «+» или измените фильтр";
++            cell.textLabel.text=@"Здесь пока пусто"; cell.detailTextLabel.text=@"Установите IPA во вкладке «Установка» или измените поиск";
 +            cell.accessoryType=UITableViewCellAccessoryNone;
 +        } else {
 +            RPVApplication *app=visible[indexPath.row]; NSString *identifier=[app bundleIdentifier];
@@ -4931,7 +4931,7 @@ index 3f529b2..01f833b 100644
      
      <body>
 diff --git a/iOS/Info.plist b/iOS/Info.plist
-index 162e439..d7a4930 100644
+index 162e439..ec93a9b 100644
 --- a/iOS/Info.plist
 +++ b/iOS/Info.plist
 @@ -5,7 +5,7 @@
@@ -4973,7 +4973,7 @@ index 162e439..d7a4930 100644
  	</array>
  	<key>CFBundleVersion</key>
 -	<string>1</string>
-+	<string>11001</string>
++	<string>11002</string>
  	<key>LSRequiresIPhoneOS</key>
  	<true/>
  	<key>SBAppUsesLocalNotifications</key>
@@ -5506,17 +5506,17 @@ index 0000000..a58e69a
 +}
 +@end
 diff --git a/iOS/Package-rootful/DEBIAN/control b/iOS/Package-rootful/DEBIAN/control
-index 38c846f..e40dad2 100644
+index 38c846f..935579f 100644
 --- a/iOS/Package-rootful/DEBIAN/control
 +++ b/iOS/Package-rootful/DEBIAN/control
-@@ -1,15 +1,14 @@
+@@ -1,15 +1,13 @@
 -Package: jp.soh.reprovision
 -Name: ReProvision Reborn (Rootful)
 -Version: 0.8.3~release
 -Description: Re-sign applications on your device
 +Package: io.evolution.reinstallerpro
 +Name: IosHelper
-+Version: 1.1.0~beta1
++Version: 1.1.0~beta2
 +Description: iOS 12.0-18.7.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
  Section: Utilities
 -Depends: firmware (>= 15.0)
@@ -5526,12 +5526,13 @@ index 38c846f..e40dad2 100644
 -Replaces: com.matchstic.reprovision
 +Conflicts: jp.soh.reprovision, com.matchstic.reprovision
  Architecture: iphoneos-arm
- Author: Soh Satoh, Matt Clarke
- dev: Matt Clarke
+-Author: Soh Satoh, Matt Clarke
+-dev: Matt Clarke
 -Maintainer: Soh Satoh
 -Homepage: https://satoh.dev/works#rr
 -Icon: file:///Applications/ReProvision.app/AppIcon60x60@2x.png
-+Maintainer: Evolution
++Author: Неотеч
++Maintainer: Неотеч
 +Homepage: https://evoplugin.github.io/
 +Icon: https://evoplugin.github.io/assets/ioshelper.png
 diff --git a/iOS/Package-rootful/DEBIAN/postinst b/iOS/Package-rootful/DEBIAN/postinst
@@ -5616,17 +5617,17 @@ index e9f528f..90e08c7 100644
      <key>UserName</key>
      <string>root</string>
 diff --git a/iOS/Package/DEBIAN/control b/iOS/Package/DEBIAN/control
-index 416bf27..0be1893 100644
+index 416bf27..c92a47b 100644
 --- a/iOS/Package/DEBIAN/control
 +++ b/iOS/Package/DEBIAN/control
-@@ -1,15 +1,14 @@
+@@ -1,15 +1,13 @@
 -Package: jp.soh.reprovision
 -Name: ReProvision Reborn (Rootless)
 -Version: 0.8.3~release
 -Description: Re-sign applications on your device
 +Package: io.evolution.reinstallerpro
 +Name: IosHelper
-+Version: 1.1.0~beta1
++Version: 1.1.0~beta2
 +Description: iOS 12.0-18.7.1 - Install IPA files, manage signing certificates, and automatically renew sideloaded apps.
  Section: Utilities
  Depends: firmware (>= 15.0)
@@ -5635,12 +5636,13 @@ index 416bf27..0be1893 100644
 -Replaces: com.matchstic.reprovision
 +Conflicts: jp.soh.reprovision, com.matchstic.reprovision
  Architecture: iphoneos-arm64
- Author: Soh Satoh, Matt Clarke
- dev: Matt Clarke
+-Author: Soh Satoh, Matt Clarke
+-dev: Matt Clarke
 -Maintainer: Soh Satoh
 -Homepage: https://satoh.dev/works#rr
 -Icon: file:///var/jb/Applications/ReProvision.app/AppIcon60x60@2x.png
-+Maintainer: Evolution
++Author: Неотеч
++Maintainer: Неотеч
 +Homepage: https://evoplugin.github.io/
 +Icon: https://evoplugin.github.io/assets/ioshelper.png
 diff --git a/iOS/Package/DEBIAN/postinst b/iOS/Package/DEBIAN/postinst
@@ -5725,7 +5727,7 @@ index 273d014..766a9e2 100644
      <key>UserName</key>
      <string>root</string>
 diff --git a/iOS/PackageVersion.plist b/iOS/PackageVersion.plist
-index 7a5cf0e..5dd079b 100644
+index 7a5cf0e..8ca0070 100644
 --- a/iOS/PackageVersion.plist
 +++ b/iOS/PackageVersion.plist
 @@ -3,14 +3,14 @@
@@ -5745,7 +5747,7 @@ index 7a5cf0e..5dd079b 100644
 +    <string></string>
      <key>Stage</key>
 -    <string>~release</string>
-+    <string>~beta1</string>
++    <string>~beta2</string>
    </dict>
  </plist>
 diff --git a/iOS/RPVResources.m b/iOS/RPVResources.m
@@ -5954,7 +5956,7 @@ index f3438e4..0d15578 100644
          fprintf(stderr, "registration failed (%u)\n", status);
          return;
 diff --git a/iOS/Settings Panes/RPVSettingsController.m b/iOS/Settings Panes/RPVSettingsController.m
-index f9ba179..529d78c 100644
+index f9ba179..2c42329 100644
 --- a/iOS/Settings Panes/RPVSettingsController.m	
 +++ b/iOS/Settings Panes/RPVSettingsController.m	
 @@ -1,362 +1,89 @@
@@ -6279,7 +6281,7 @@ index f9ba179..529d78c 100644
 +    [threshold setProperty:@"io.evolution.reinstallerpro.ios/resigningThresholdDidChange" forKey:@"PostNotification"];
 +    [items addObject:threshold];
 +    PSSpecifier *about = [PSSpecifier groupSpecifierWithName:@"IosHelper"];
-+    [about setProperty:@"1.1.0 Beta · Evolution" forKey:@"footerText"];
++    [about setProperty:@"1.1.0 Beta · Неотеч" forKey:@"footerText"];
 +    [items addObject:about];
 +    [items addObject:[self button:@"Telegram · @NeooTechh" action:@selector(openTelegram:)]];
 +    [items addObject:[self button:@"Лицензии" action:@selector(showLicenses:)]];

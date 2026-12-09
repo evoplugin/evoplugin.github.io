@@ -5,7 +5,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 git clone https://github.com/PoomSmart/PSHeader.git "$THEOS/include/PSHeader"
 git -C "$THEOS/include/PSHeader" checkout --detach e550353cee1bda80884e38b31204133a7048118d
 mkdir -p "$ROOT/packages"
-cp "$ROOT/amber/icon.png" "$ROOT/amber/AmberPrefs/Resources/icon.png"
+for entry in 'icon.png:29' 'icon@2x.png:58' 'icon@3x.png:87'; do
+  name="${entry%:*}"; size="${entry#*:}"
+  sips -z "$size" "$size" "$ROOT/amber/settings-icon.png" --out "$ROOT/amber/AmberPrefs/Resources/$name" >/dev/null
+done
 chmod 0755 "$ROOT/amber/layout/DEBIAN/postinst"
 for scheme in rootless rootful; do
   if [ "$scheme" = rootless ]; then
