@@ -1,0 +1,36 @@
+Unreleased stability investigation — 2026-12-09
+
+IconCustom / Gestures+ 1.0.0~dev2 are not public releases.
+metadata/quarantine.json must stay disabled for both package identifiers.
+Do not install these artifacts on the user's phone unattended.
+
+IconCustom changes:
+- Defaults to disabled, including one-time migration of earlier enabled settings.
+- Checks existing Objective-C methods and exact return/argument ABI before hooks.
+- Rejects missing or changed private APIs rather than adding a missing selector.
+- Boxes private structure getters through KVC and validates their encodings.
+- Reuses the blur effect; avoids repeated frame writes and recursive icon snapshots.
+- Removes interception of every UIAction named Customize, which could interfere
+  with 26Home. Per-icon handles and Settings provide customization instead.
+- The 26Home-specific Edit > Customize integration remains pending verification.
+
+Gestures+ changes:
+- Removes device-type spoofing and the global UIKit hook entirely.
+- Defaults to disabled, including migration of earlier enabled settings.
+- Checks quick-action/pill method signatures before installing optional hooks.
+- Preserves the system-calculated flashlight/camera button geometry.
+- Home/app-switcher gesture replacement remains unfinished. Existing native pill
+  handling does not create a working gesture system on a Home-button device.
+
+Tests:
+- Runtime guard tests cover missing selectors, inherited originals, class/instance
+  confusion, wrong argument counts and incompatible scalar/structure encodings.
+- Grid tests cover packing bounds, overlap and full-page refusal.
+- Native rootful/rootless compilation is separate from physical-device testing.
+
+Still required before public release:
+- Actual SpringBoard crash stack from the original IconCustom failure.
+- Incremental feature checks on SE 2 / iOS 17.4.1, with and without 26Home 1.1.7.
+- Disable/re-enable, respring, full pages, widgets, folders, rotation, native drag,
+  lock screen and Control Center regression checks.
+- Broader OS/device verification; an iOS deployment target is not compatibility proof.
