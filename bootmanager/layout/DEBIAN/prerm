@@ -1,0 +1,5 @@
+#!/bin/sh
+prefix=""
+case "${DPKG_MAINTSCRIPT_ARCH:-}" in iphoneos-arm64) prefix="/var/jb";; esac
+case "$1" in remove|deconfigure) "$prefix/usr/libexec/bootmanager-helper" restore || true;; esac
+exit 0

@@ -1,0 +1,1 @@
+{ entry = { bundle = BootManagerPrefs; cell = PSLinkCell; detail = BootManagerPrefsController; icon = "icon.png"; isController = 1; label = BootManager; }; }

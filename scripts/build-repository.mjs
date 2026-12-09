@@ -11,6 +11,7 @@ fs.cpSync(path.join(root,'web'),out,{recursive:true});
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 fs.copyFileSync(path.join(root,'assets','evolution.png'),path.join(out,'CydiaIcon.png'));
 fs.copyFileSync(path.join(root,'assets','evolution-banner-v1.png'),path.join(out,'assets','evolution-banner-v1.png'));
+if(fs.existsSync(path.join(root,'bootmanager','icon.png')))fs.copyFileSync(path.join(root,'bootmanager','icon.png'),path.join(out,'assets','bootmanager.png'));
 fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','ioshelper.png'));
 if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
