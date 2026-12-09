@@ -45,7 +45,7 @@ p=engine/'Makefile';text=p.read_text().replace('UIKit QuartzCore CoreText CoreGr
 p.write_text(text,newline='\n')
 p=engine/'LiquidAssPrefs/Makefile';text=p.read_text().replace('UIKit QuartzCore CoreText CoreGraphics CoreMotion','UIKit QuartzCore CoreText CoreGraphics CoreMotion AudioToolbox')
 text=text.replace('LiquidAssPrefs_EXTRA_FRAMEWORKS += AltList','')
-text=text.replace('LiquidAssPrefs_RESOURCE_FILES = ../changelogs','LiquidAssPrefs_RESOURCE_FILES = ../changelogs\nLiquidAssPrefs_RESOURCE_DIRS += ../NewOSLicenses')
+text=text.replace('LiquidAssPrefs_RESOURCE_FILES = ../changelogs','LiquidAssPrefs_RESOURCE_FILES = ../changelogs\nLiquidAssPrefs_RESOURCE_DIRS = Resources ../NewOSLicenses')
 p.write_text(text,newline='\n')
 
 # Keep compatibility API deprecations visible without treating them as ABI errors.
