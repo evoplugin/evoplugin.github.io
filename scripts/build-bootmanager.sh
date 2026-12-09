@@ -2,6 +2,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 : "${THEOS:?Theos toolchain required}"
+clang -fobjc-arc -Wall -Wextra -Werror -framework Foundation "$ROOT/bootmanager/tests/project.m" -o "$RUNNER_TEMP/bootmanager-project"
+"$RUNNER_TEMP/bootmanager-project"
 mkdir -p "$ROOT/packages" "$ROOT/bootmanager/BootManagerPrefs/Resources" "$ROOT/bootmanager/BootManagerApp/Resources"
 for entry in 'Icon-60@2x.png:120' 'Icon-60@3x.png:180' 'Icon-76.png:76' 'Icon-76@2x.png:152' 'Icon-83.5@2x.png:167'; do
   name="${entry%:*}"; size="${entry#*:}"
@@ -52,7 +54,7 @@ assert info['CFBundleIdentifier']=='io.evolution.bootmanager.app'
 assert info['CFBundleExecutable']=='BootManager'
 assert info['CFBundleDisplayName']=='BootManager'
 assert info['CFBundlePackageType']=='APPL'
-assert info['CFBundleVersion']=='10004'
+assert info['CFBundleVersion']=='11001'
 assert info['CFBundleSupportedPlatforms']==['iPhoneOS'] and info['LSRequiresIPhoneOS'] is True
 assert info['MinimumOSVersion']==('15.0' if '/var/jb/' in str(app) else '12.0')
 assert (app/info['CFBundleExecutable']).is_file()

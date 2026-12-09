@@ -1,7 +1,6 @@
-BootManager 1.0.0 Beta 3 — Evolution — Неотеч
+BootManager 1.1.0 Beta 1 — Evolution — Неотеч
 
-Open the BootManager application on the Home Screen. Import a photo (iOS 14+) or an image file (iOS 12+),
-drag only the logo, adjust its size and background, then confirm Apply.
+Open BootManager on the Home Screen, then tap Editor. Add up to 100 photos, Apple logos, a background photo or RGB color. Tap an object to resize, stretch width/height, rotate, mirror, reorder or delete it. Test is a fullscreen preview; Apply requires confirmation. The editable project is saved locally. Photos are downsampled before use; only the final flattened image reaches SpringBoard and the image helper.
 Nothing is uploaded. Imports are downsampled and exported without source metadata.
 
 Modes:
