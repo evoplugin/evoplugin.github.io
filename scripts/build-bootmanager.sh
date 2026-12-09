@@ -26,8 +26,10 @@ swift "$RUNNER_TEMP/bootmanager-icons.swift" "$ROOT/bootmanager/icon.png" "$ROOT
 chmod 0755 "$ROOT/bootmanager/layout/DEBIAN/postinst" "$ROOT/bootmanager/layout/DEBIAN/prerm"
 for scheme in rootless rootful; do
   if [ "$scheme" = rootless ]; then
+    /usr/libexec/PlistBuddy -c 'Set :MinimumOSVersion 15.0' "$ROOT/bootmanager/BootManagerApp/Info.plist"
     make -C "$ROOT/bootmanager" clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
   else
+    /usr/libexec/PlistBuddy -c 'Set :MinimumOSVersion 12.0' "$ROOT/bootmanager/BootManagerApp/Info.plist"
     make -C "$ROOT/bootmanager" clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME= ARCHS=arm64
   fi
 done
@@ -50,7 +52,9 @@ assert info['CFBundleIdentifier']=='io.evolution.bootmanager.app'
 assert info['CFBundleExecutable']=='BootManager'
 assert info['CFBundleDisplayName']=='BootManager'
 assert info['CFBundlePackageType']=='APPL'
-assert info['CFBundleVersion']=='10003'
+assert info['CFBundleVersion']=='10004'
+assert info['CFBundleSupportedPlatforms']==['iPhoneOS'] and info['LSRequiresIPhoneOS'] is True
+assert info['MinimumOSVersion']==('15.0' if '/var/jb/' in str(app) else '12.0')
 assert (app/info['CFBundleExecutable']).is_file()
 for name,size in [('Icon-60@2x.png',120),('Icon-60@3x.png',180),('Icon-76.png',76),('Icon-76@2x.png',152),('Icon-83.5@2x.png',167)]:
     data=(app/name).read_bytes()

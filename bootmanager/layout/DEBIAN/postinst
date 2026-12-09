@@ -1,11 +1,21 @@
 #!/bin/sh
 set -e
 prefix=""
-case "${DPKG_MAINTSCRIPT_ARCH:-}" in iphoneos-arm64) prefix="/var/jb";; esac
+case "${DPKG_MAINTSCRIPT_ARCH:-}" in
+ iphoneos-arm64) prefix="/var/jb";;
+ "") if [ -x /var/jb/usr/libexec/bootmanager-helper ] && [ ! -x /usr/libexec/bootmanager-helper ]; then prefix="/var/jb"; fi;;
+esac
 helper="$prefix/usr/libexec/bootmanager-helper"
 chown 0:0 "$helper"
 chmod 4755 "$helper"
+app="$prefix/Applications/BootManager.app"
+test -s "$app/Info.plist"
+chmod 0755 "$app/BootManager"
+chmod 0644 "$app/Info.plist"
 for uicache in "$prefix/usr/bin/uicache" "$prefix/bin/uicache" /usr/bin/uicache; do
- if [ -x "$uicache" ]; then "$uicache" -p "$prefix/Applications/BootManager.app" || true; break; fi
+ if [ -x "$uicache" ]; then
+  "$uicache" -f -p "$app" || "$uicache" -p "$app" || printf '%s\n' 'BootManager: icon registration failed; run uicache for the app after installation.' >&2
+  break
+ fi
 done
 exit 0
