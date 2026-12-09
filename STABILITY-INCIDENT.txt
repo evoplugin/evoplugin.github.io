@@ -18,11 +18,14 @@ excludes every version while disabled=true; CI may build them for investigation
 but must not commit their DEBs to the public package set. The existing Beta 1
 artifacts remain in Git history for diagnosis and are not offered by APT.
 
-BootManager 1.0.0 Beta 2 (desktop application), IosHelper 1.1.0 Beta 3 and Amber+
-1.1.0 Beta 5 remain indexed. Their builds passed; this is not a claim of complete
+BootManager 1.0.0 Beta 3 corrects missing application metadata in Beta 2. Its build
+now validates Info.plist, the application executable and every desktop icon size.
+Earlier BootManager versions are withdrawn. IosHelper 1.1.0 Beta 3 and Amber+
+1.1.0 Beta 5 remain available. Passing builds are not a claim of complete
 physical-device verification.
 
 Before releasing IconCustom again, obtain the SpringBoard crash exception and
 crashed-thread stack, validate the relevant Objective-C method signatures, and
 verify the repaired behavior on the affected device. Do not treat compilation
 or grid packing tests as proof that SpringBoard hooks are safe to enable.
+
