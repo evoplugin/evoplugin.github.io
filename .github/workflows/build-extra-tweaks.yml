@@ -1,5 +1,8 @@
 name: Build IconCustom and Gestures+
 on:
+  pull_request:
+    branches: [apt]
+    paths: ['iconcustom/**','gestures/**','shared/**','scripts/build-extra-tweaks.sh','.github/workflows/build-extra-tweaks.yml']
   push:
     branches: [apt]
     paths: ['iconcustom/**','gestures/**','shared/**','scripts/build-extra-tweaks.sh','.github/workflows/build-extra-tweaks.yml']
@@ -36,13 +39,16 @@ jobs:
           curl --fail --location --retry 3 https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz --output "$RUNNER_TEMP/ios-sdk.tar.xz"
           tar -xJf "$RUNNER_TEMP/ios-sdk.tar.xz" -C "$THEOS/sdks"
       - name: Build and check packages
-        run: bash scripts/build-extra-tweaks.sh '${{ matrix.module }}'
+        run: |
+          node scripts/tests/repository-policy.mjs
+          bash scripts/build-extra-tweaks.sh '${{ matrix.module }}'
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.module }}-debs
-          path: packages/*.deb
+          path: dist/${{ matrix.module }}/*.deb
           if-no-files-found: error
       - name: Publish package files
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/apt'
         env:
           MODULE: ${{ matrix.module }}
         run: |
@@ -50,8 +56,13 @@ jobs:
           import json,sys
           ids={'iconcustom':'io.evolution.iconcustom','gestures':'io.evolution.gesturesplus'}
           q=json.load(open('metadata/quarantine.json'))
-          blocked=q.get(ids[sys.argv[1]],{}).get('disabled',False)
-          if blocked: print('Build-only: device-stability quarantine prevents package publication.')
+          module=sys.argv[1]; policy=q.get(ids[module],{})
+          version=next(line.split(':',1)[1].strip() for line in open(module+'/control') if line.startswith('Version:'))
+          withdrawn=version in policy.get('versions',[])
+          testing=version in policy.get('testingVersions',[]) and not withdrawn
+          blocked=withdrawn or (policy.get('disabled',False) and not testing)
+          if testing: print('Candidate is permitted only in the explicit opt-in testing source; main quarantine remains enabled.')
+          elif blocked: print('Build-only: device-stability quarantine prevents package publication.')
           sys.exit(1 if blocked else 0)
           PY
           then exit 0; fi
@@ -67,6 +78,7 @@ jobs:
           done
           exit 1
   publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/apt'
     needs: build
     runs-on: ubuntu-latest
     steps:

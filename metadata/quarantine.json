@@ -4,14 +4,20 @@
     "versions": [
       "1.0.0~beta1"
     ],
-    "reason": "Withdrawn after a confirmed SpringBoard crash / Safe Mode. Uninstall and Respring."
+    "reason": "Withdrawn after a confirmed SpringBoard crash / Safe Mode. Uninstall and Respring.",
+    "testingVersions": [
+      "1.0.0~beta2"
+    ]
   },
   "io.evolution.gesturesplus": {
     "disabled": true,
     "versions": [
       "1.0.0~beta1"
     ],
-    "reason": "Withdrawn after status bar, Control Center and lock screen layout regressions. Uninstall and Respring."
+    "reason": "Withdrawn after status bar, Control Center and lock screen layout regressions. Uninstall and Respring.",
+    "testingVersions": [
+      "1.0.0~beta2"
+    ]
   },
   "io.evolution.bootmanager": {
     "versions": [

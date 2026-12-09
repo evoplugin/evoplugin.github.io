@@ -1,0 +1,39 @@
+IconCustom / Gestures+ Beta 2 — manual testing candidates
+
+The main source keeps both identifiers disabled. Only exact testingVersions in
+metadata/quarantine.json enter https://evoplugin.github.io/testing/ after CI passes.
+Withdrawn versions remain blocked even if accidentally added to the test allowlist.
+Both candidates install with Enabled off; installation does not activate the hooks.
+
+Gestures+:
+- Settings-only configuration. A narrow bottom-center input overlay routes an upward
+  swipe to the system Home action and an upward swipe with a pause to the switcher.
+- Double-tapping the pill also opens the native switcher. Lock state blocks actions.
+- The overlay is never the key window. No device-type spoof, global UIKit hooks,
+  safe-area changes, status-bar changes or Control Center layout changes are used.
+- Lock screen button visibility/swap uses system controls and their native geometry.
+- This is a discrete gesture implementation, not a full interactive FluidSwitcher port.
+
+IconCustom:
+- Main controls live on the Home Screen in editing mode: drag the bottom-right handle
+  for 1x1, 1x2 or 1x4; tap it for per-app styling; Customize styles all icons.
+- The Customize button is owned by IconCustom; 26Home's menu is not intercepted.
+- Keep the native icon renderer in automatic mode; optional glass backgrounds use a
+  cached system blur. Unsupported image renderers retain their native image.
+- Native cell maps are only replaced after a complete non-overlapping packing plan.
+  A full page refuses resizing instead of dropping icons. Folders/dock are excluded.
+- Native method existence and exact ABI are checked before installing each hook group.
+
+Both:
+- Preferences bundles include their required Info.plist and controller metadata.
+- A startup marker disables the package's own Enabled preference after an interrupted
+  startup, on its next normal load. Controlled project resprings clear both markers.
+- This guard cannot guarantee recovery from every crash or replace device validation.
+
+Validation: runtime ABI tests, interrupted/clean startup tests, grid packing tests,
+gesture policy tests, native action routing tests, extracted DEB structure checks,
+rootless/rootful compilation and source separation checks.
+
+Still unverified: actual original crash diagnosis, physical-device behavior with
+26Home, lock screen/Control Center regressions, drag/rotation/widgets and OS coverage.
+Do not silently enable these candidates or describe all iOS versions as tested.

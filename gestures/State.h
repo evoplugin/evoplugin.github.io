@@ -1,6 +1,5 @@
 #import <Foundation/Foundation.h>
 #import <CoreFoundation/CoreFoundation.h>
-static BOOL GPEnabled=YES,GPBar=YES,GPLockButtons=YES,GPFlash=YES,GPCamera=YES,GPSwap=NO;
+static BOOL GPEnabled=NO,GPGestures=YES,GPBar=YES,GPLockButtons=YES,GPFlash=YES,GPCamera=YES,GPSwap=NO;
 static BOOL GPBool(CFStringRef key,BOOL fallback){Boolean exists=false;BOOL value=CFPreferencesGetAppBooleanValue(key,CFSTR("io.evolution.gesturesplus"),&exists);return exists?value:fallback;}
-static void GPLoad(void){CFPreferencesAppSynchronize(CFSTR("io.evolution.gesturesplus"));GPEnabled=GPBool(CFSTR("Enabled"),YES);GPBar=GPBool(CFSTR("HomeBar"),YES);GPLockButtons=GPBool(CFSTR("LockButtons"),YES);GPFlash=GPBool(CFSTR("Flashlight"),YES);GPCamera=GPBool(CFSTR("Camera"),YES);GPSwap=GPBool(CFSTR("SwapButtons"),NO);}
-static void GPChanged(CFNotificationCenterRef center,void *observer,CFStringRef name,const void *object,CFDictionaryRef info){GPLoad();}
+static void GPLoad(void){CFStringRef domain=CFSTR("io.evolution.gesturesplus");CFPreferencesAppSynchronize(domain);id revision=CFBridgingRelease(CFPreferencesCopyAppValue(CFSTR("SafetyRevision"),domain));if(![revision isKindOfClass:NSNumber.class]||[revision integerValue]<3){CFPreferencesSetAppValue(CFSTR("Enabled"),kCFBooleanFalse,domain);CFPreferencesSetAppValue(CFSTR("SafetyRevision"),(__bridge CFNumberRef)@3,domain);CFPreferencesAppSynchronize(domain);}GPEnabled=GPBool(CFSTR("Enabled"),NO);GPGestures=GPBool(CFSTR("HomeGestures"),YES);GPBar=GPBool(CFSTR("HomeBar"),YES);GPLockButtons=GPBool(CFSTR("LockButtons"),YES);GPFlash=GPBool(CFSTR("Flashlight"),YES);GPCamera=GPBool(CFSTR("Camera"),YES);GPSwap=GPBool(CFSTR("SwapButtons"),NO);}

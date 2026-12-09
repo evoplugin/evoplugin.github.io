@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {generateDepictions} from './package-depictions.mjs';
+import {buildTestingRepository} from './build-testing-repository.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'public');
 // Rebuild this fixed generated directory so removed packages cannot survive
@@ -62,3 +63,4 @@ const alias=path.join(out,'theipos');fs.mkdirSync(alias,{recursive:true});
 for(const name of ['Release','Packages','Packages.gz','CydiaIcon.png','sileo-featured.json'])fs.copyFileSync(path.join(out,name),path.join(alias,name));
 if(fs.existsSync(path.join(out,'packages')))fs.cpSync(path.join(out,'packages'),path.join(alias,'packages'),{recursive:true});
 console.log(`Evolution repository: ${catalog.length} verified package(s).`);
+buildTestingRepository(root,out);

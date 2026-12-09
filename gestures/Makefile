@@ -7,7 +7,7 @@ endif
 include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = GesturesPlus
 GesturesPlus_FILES = Tweak.xm
-GesturesPlus_FRAMEWORKS = UIKit Foundation CoreFoundation
+GesturesPlus_FRAMEWORKS = UIKit Foundation CoreFoundation CoreGraphics QuartzCore
 GesturesPlus_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unguarded-availability-new
 SUBPROJECTS = GesturesPlusPrefs
 include $(THEOS_MAKE_PATH)/tweak.mk

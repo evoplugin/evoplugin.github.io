@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 const base='https://evoplugin.github.io/';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function generateDepictions(root,out,available,catalog){
+export function generateDepictions(root,out,available,catalog,options={}){
  const metadata=JSON.parse(fs.readFileSync(path.join(root,'metadata','releases.json'),'utf8'));
- const quarantine=JSON.parse(fs.readFileSync(path.join(root,'metadata','quarantine.json'),'utf8'));
+ const quarantine=options.quarantine??JSON.parse(fs.readFileSync(path.join(root,'metadata','quarantine.json'),'utf8'));
  const directory=path.join(out,'depictions');fs.mkdirSync(directory,{recursive:true});
  const ids=new Set([...available.keys(),...Object.keys(quarantine).filter(id=>quarantine[id].disabled||quarantine[id].versions?.length)]);
  for(const id of ids){
@@ -19,7 +19,7 @@ export function generateDepictions(root,out,available,catalog){
   const history=versions.map(v=>'## '+v.version.replace('~beta',' Beta ')+'\n\n'+v.changes.map(c=>'- '+c).join('\n')).join('\n\n');
   const markdown={class:'DepictionMarkdownView',markdown:history};
   const depiction={minVersion:'0.4',class:'DepictionTabView',headerImage:base+'assets/evolution-banner-v1.png',tabs:[
-   {class:'DepictionStackView',tabname:'Описание',views:[{class:'DepictionHeaderView',title:item.name,useBoldText:true},...(warning?[{class:'DepictionMarkdownView',markdown:'**'+warning+'**'}]:[]),{class:'DepictionMarkdownView',markdown:item.description+(item.note?'\n\n'+item.note:'')},{class:'DepictionTableTextView',title:'Разработчик',text:'Неотеч'},{class:'DepictionTableTextView',title:withdrawn?'Последняя снятая версия':'Версия',text:version},{class:'DepictionTableButtonView',title:'@NeooTechh',action:'https://t.me/NeooTechh'}]},
+   {class:'DepictionStackView',tabname:'Описание',views:[{class:'DepictionHeaderView',title:item.name,useBoldText:true},...(warning?[{class:'DepictionMarkdownView',markdown:'**'+warning+'**'}]:[]),{class:'DepictionMarkdownView',markdown:item.description+(item.note?'\n\n'+item.note:'')+(options.notice?'\n\n'+options.notice:'')},{class:'DepictionTableTextView',title:'Разработчик',text:'Неотеч'},{class:'DepictionTableTextView',title:withdrawn?'Последняя снятая версия':'Версия',text:version},{class:'DepictionTableButtonView',title:'@NeooTechh',action:'https://t.me/NeooTechh'}]},
    {class:'DepictionStackView',tabname:'История версий',views:[markdown]}
   ]};
   fs.writeFileSync(path.join(directory,id+'.json'),JSON.stringify(depiction,null,2)+'\n');

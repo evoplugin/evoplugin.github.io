@@ -7,6 +7,7 @@ endif
 include $(THEOS)/makefiles/common.mk
 BUNDLE_NAME = IconCustomPrefs
 IconCustomPrefs_FILES = Controller.m
+IconCustomPrefs_RESOURCE_FILES = Info.plist
 IconCustomPrefs_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 IconCustomPrefs_FRAMEWORKS = UIKit Foundation CoreFoundation
 IconCustomPrefs_PRIVATE_FRAMEWORKS = Preferences

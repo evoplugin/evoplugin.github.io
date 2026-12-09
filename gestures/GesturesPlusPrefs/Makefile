@@ -7,6 +7,7 @@ endif
 include $(THEOS)/makefiles/common.mk
 BUNDLE_NAME = GesturesPlusPrefs
 GesturesPlusPrefs_FILES = Controller.m
+GesturesPlusPrefs_RESOURCE_FILES = Info.plist
 GesturesPlusPrefs_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 GesturesPlusPrefs_FRAMEWORKS = UIKit Foundation CoreFoundation
 GesturesPlusPrefs_PRIVATE_FRAMEWORKS = Preferences

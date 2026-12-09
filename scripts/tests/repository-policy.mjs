@@ -17,7 +17,7 @@ const metadata={
   {version:'1.0.0~dev2',changes:['Not a release']},
   {version:'1.0.0~beta1',changes:['Withdrawn beta']}]}
 };
-const quarantine={'io.test.withdrawn':{disabled:true,versions:['1.0.0~beta1'],reason:'Do not install <unsafe>.'}};
+const quarantine={'io.test.withdrawn':{disabled:true,versions:['1.0.0~beta1'],testingVersions:['1.0.0~dev2'],reason:'Do not install <unsafe>.'}};
 try {
  fs.mkdirSync(path.join(temporary,'metadata'));
  const saveMetadata=()=>fs.writeFileSync(path.join(temporary,'metadata/releases.json'),JSON.stringify(metadata));
@@ -43,7 +43,7 @@ try {
 
  if(process.platform!=='win32') {
   for(const name of ['scripts','web','assets','native','packages'])fs.mkdirSync(path.join(temporary,name),{recursive:true});
-  for(const name of ['build-repository.mjs','package-depictions.mjs'])fs.copyFileSync(path.join(root,'scripts',name),path.join(temporary,'scripts',name));
+  for(const name of ['build-repository.mjs','package-depictions.mjs','build-testing-repository.mjs'])fs.copyFileSync(path.join(root,'scripts',name),path.join(temporary,'scripts',name));
   fs.writeFileSync(path.join(temporary,'web/sileo-featured.json'),'{}');
   for(const name of ['assets/evolution.png','assets/evolution-banner-v1.png','native/icon.png'])fs.writeFileSync(path.join(temporary,name),'fixture');
   function deb(id,version,arch) {
@@ -69,7 +69,20 @@ try {
   assert.equal(fs.readdirSync(path.join(temporary,'public/packages')).length,2);
   assert.equal(fs.readdirSync(path.join(temporary,'public/theipos/packages')).length,2);
   assert(fs.existsSync(path.join(temporary,'public/depictions/io.test.withdrawn.html')));
+  const testing=JSON.parse(fs.readFileSync(path.join(temporary,'public/testing/catalog.json')));
+  assert.equal(testing.packages.length,1);
+  assert.equal(testing.packages[0].version,'1.0.0~dev2');
+  const testingIndex=fs.readFileSync(path.join(temporary,'public/testing/Packages'),'utf8');
+  assert(testingIndex.includes('/testing/depictions/io.test.withdrawn.json'));
+  assert(!testingIndex.includes('1.0.0~beta1'));
+  assert(!testingIndex.includes('io.test.good'));
+  quarantine['io.test.withdrawn'].testingVersions=['1.0.0~beta1'];
+  fs.writeFileSync(path.join(temporary,'metadata/quarantine.json'),JSON.stringify(quarantine));
+  assert.throws(()=>execFileSync(process.execPath,[path.join(temporary,'scripts/build-repository.mjs')],{stdio:'pipe'}),error=>error.stderr.toString().includes('Withdrawn version cannot enter testing'));
+  quarantine['io.test.withdrawn'].testingVersions=['1.0.0~dev2'];
+  fs.writeFileSync(path.join(temporary,'metadata/quarantine.json'),JSON.stringify(quarantine));
   console.log('APT: latest versions, all-version quarantine and removal of stale DEBs passed.');
+  console.log('Testing source: explicit versions only; withdrawn versions rejected even when incorrectly allowlisted.');
  } else console.log('APT integration requires dpkg on the Linux CI runner.');
  metadata['io.test.good'].versions=[];saveMetadata();
  assert.throws(()=>generateDepictions(temporary,temporary,available,[]),/Missing published history/);
