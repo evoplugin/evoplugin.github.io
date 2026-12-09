@@ -48,6 +48,12 @@ text=text.replace('LiquidAssPrefs_EXTRA_FRAMEWORKS += AltList','')
 text=text.replace('LiquidAssPrefs_RESOURCE_FILES = ../changelogs','LiquidAssPrefs_RESOURCE_FILES = ../changelogs\nLiquidAssPrefs_RESOURCE_DIRS += ../NewOSLicenses')
 p.write_text(text,newline='\n')
 
+# Keep compatibility API deprecations visible without treating them as ABI errors.
+for makefile in engine.rglob('Makefile'):
+    text=makefile.read_text()
+    text=re.sub(r'^([A-Za-z][A-Za-z0-9_]*_CFLAGS\s*[+:?]?=)(.*)$',r'\1\2 -Wno-error=deprecated-declarations',text,flags=re.M)
+    makefile.write_text(text,newline='\n')
+
 import plistlib
 p=engine/'LiquidAssPrefs/Resources/Info.plist';value=plistlib.loads(p.read_bytes())
 value.update(NSPrincipalClass='NewOSPrefsController',CFBundleIdentifier='io.evolution.newos',CFBundleShortVersionString='0.1.0',CFBundleVersion='0.1.0')

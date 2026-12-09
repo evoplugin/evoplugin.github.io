@@ -19,10 +19,11 @@ cc -std=c11 -Wall -Wextra -Werror "$ROOT/newos/tests/policy.c" -o "$RUNNER_TEMP/
 clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics "$ROOT/shared/tests/runtime-guard.m" -o "$RUNNER_TEMP/newos-runtime-guard"
 "$RUNNER_TEMP/newos-runtime-guard"
 for scheme in rootless rootful; do
+ make -C "$engine" clean
  if [ "$scheme" = rootless ]; then
-  make -C "$engine" clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless TARGET=iphone:clang:16.5:17.0
+  make -j2 -C "$engine" package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless TARGET=iphone:clang:16.5:17.0
  else
-  make -C "$engine" clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME= TARGET=iphone:clang:16.5:17.0 ARCHS=arm64
+  make -j2 -C "$engine" package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME= TARGET=iphone:clang:16.5:17.0 ARCHS=arm64
  fi
 done
 mkdir -p "$ROOT/packages" "$ROOT/dist/newos" "$ROOT/source-archives"
