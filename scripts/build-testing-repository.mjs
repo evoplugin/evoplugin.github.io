@@ -28,7 +28,7 @@ export function buildTestingRepository(root,out){
   const hash=algorithm=>createHash(algorithm).update(data).digest('hex');
   index+=control.replace(/^SileoDepiction:.*\n?/gm,'').replace(/^Depiction:.*\n?/gm,'').trim()+`\nDepiction: ${origin}testing/depictions/${fields.Package}.html\nSileoDepiction: ${origin}testing/depictions/${fields.Package}.json\nFilename: ${filename}\nSize: ${data.length}\nMD5sum: ${hash('md5')}\nSHA256: ${hash('sha256')}\n\n`;
   fs.mkdirSync(path.join(destination,'packages'),{recursive:true});fs.copyFileSync(source,path.join(destination,filename));
-  catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description});
+  catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description,sizeBytes:data.length,section:fields.Section});
  }
  fs.writeFileSync(path.join(destination,'Packages'),index);fs.writeFileSync(path.join(destination,'Packages.gz'),gzipSync(Buffer.from(index),{level:9}));
  let release='Origin: Evolution Testing\nLabel: Evolution Testing\nSuite: experimental\nVersion: 1.0\nCodename: evolution-testing\nArchitectures: iphoneos-arm64 iphoneos-arm\nComponents: main\nDescription: Evolution opt-in test builds\nDate: '+new Date().toUTCString()+'\n';
@@ -37,7 +37,7 @@ export function buildTestingRepository(root,out){
  for(const name of['CydiaIcon.png','style.css'])if(fs.existsSync(path.join(out,name)))fs.copyFileSync(path.join(out,name),path.join(destination,name));
  if(fs.existsSync(path.join(out,'assets')))fs.cpSync(path.join(out,'assets'),path.join(destination,'assets'),{recursive:true});
  const testingPolicy=Object.fromEntries([...available.keys()].map(id=>[id,{...quarantine[id],disabled:false}]));
- const notice='Тестовая Beta 2. Enabled выключен по умолчанию. Устанавливай и включай твики по одному. Проверка на физическом устройстве ещё требуется; готовность сборки не подтверждает совместимость всех версий iOS.';
+ const notice=catalog.length?'Тестовый источник для ручной проверки. Enabled выключен по умолчанию. Проверка на физическом устройстве ещё требуется.':'IconCustom и Gestures+ версии 1.1.0 перенесены в основной репозиторий Evolution. Добавь основной источник для обновлений.';
  generateDepictions(root,destination,available,catalog,{quarantine:testingPolicy,notice});
  const unique=[...new Map(catalog.map(p=>[p.id,p])).values()];
  const cards=unique.map(p=>`<article class="app-card"><div><h2>${escape(p.name)}</h2><p>${escape(p.description)}</p><p>${escape(p.version)}</p><a href="./depictions/${encodeURIComponent(p.id)}.html">Описание и история версий</a></div></article>`).join('');

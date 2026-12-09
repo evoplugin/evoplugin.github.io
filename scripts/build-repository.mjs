@@ -32,6 +32,7 @@ if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort
  const fields=Object.fromEntries(control.split(/\r?\n/).filter(l=>/^[\w-]+: /.test(l)).map(l=>{const n=l.indexOf(': ');return[l.slice(0,n),l.slice(n+2)];}));
  if(!fields.Package||!fields.Version||!['iphoneos-arm64','iphoneos-arm','all'].includes(fields.Architecture))throw Error('Invalid package: '+name);
  if(quarantine[fields.Package]?.disabled || quarantine[fields.Package]?.versions?.includes(fields.Version))continue;
+ if(quarantine[fields.Package]?.releaseVersions&&!quarantine[fields.Package].releaseVersions.includes(fields.Version))continue;
  if(!available.has(fields.Package))available.set(fields.Package,new Set());
  available.get(fields.Package).add(fields.Version);
  const key=fields.Package+'|'+fields.Architecture;
@@ -45,7 +46,7 @@ for(const {name,source,data,control,fields} of latest.values()){
  const details=control.replace(/^SileoDepiction:.*\n?/gm,'').replace(/^Depiction:.*\n?/gm,'').trim();
  index+=details+'\nDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.html\nSileoDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.json\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
  fs.mkdirSync(path.join(out,'packages'),{recursive:true});fs.copyFileSync(source,path.join(out,filename));
- catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description});
+ catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description,sizeBytes:data.length,section:fields.Section});
 }
 fs.writeFileSync(path.join(out,'Packages'),index);
 generateDepictions(root,out,available,catalog);
