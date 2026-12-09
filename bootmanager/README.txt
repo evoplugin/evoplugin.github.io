@@ -1,6 +1,6 @@
-BootManager 1.0.0 Beta 1 — Evolution — Неотеч
+BootManager 1.0.0 Beta 2 — Evolution — Неотеч
 
-Open Settings > BootManager. Import a photo (iOS 14+) or an image file (iOS 12+),
+Open the BootManager application on the Home Screen. Import a photo (iOS 14+) or an image file (iOS 12+),
 drag only the logo, adjust its size and background, then confirm Apply.
 Nothing is uploaded. Imports are downsampled and exported without source metadata.
 
@@ -14,14 +14,14 @@ Modes:
   Reapply after a Dopamine update or theme change, which may replace the native image.
 
 The helper only accepts fixed apply/restore/status/restart commands. It decodes the
-mobile-owned image after dropping effective root, rejects symlinks/hardlinks/oversized
+mobile-owned image in a separately executed, permanently unprivileged decoder, rejects symlinks/hardlinks/oversized
 files, limits dimensions and atomically writes only named files in protected basebin.
 No kernel, iBoot, firmware, certificate, credential or network changes are made.
 Uninstall attempts to restore the original Dopamine image.
 
 Rootful arm64 binary: iOS 12+. Rootless arm64/arm64e: iOS 15+.
 The old arm64e ABI on iOS 12–13 is not included. Firmware range is a project target,
-not proof of physical-device verification. The SE 2/iOS 17.4.1 runtime test is pending.
+not proof of physical-device verification. Runtime verification is pending.
 
 Integration reference (no Dopamine implementation is copied into this package):
 https://github.com/opa334/Dopamine/blob/5b1d2c1c3bf54dd8e3641d29c60cd3a0c13cde88/Application/Dopamine/Jailbreak/DOEnvironmentManager.m

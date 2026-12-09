@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check quarantine and version history generation
+        run: node scripts/tests/repository-policy.mjs
       - run: node scripts/build-repository.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

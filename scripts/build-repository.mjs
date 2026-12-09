@@ -7,6 +7,10 @@ import {createHash} from 'node:crypto';
 import {generateDepictions} from './package-depictions.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'public');
+// Rebuild this fixed generated directory so removed packages cannot survive
+// a second build as directly downloadable stale files.
+if(path.relative(root,out)!=='public')throw Error('Invalid repository output path');
+fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync(path.join(root,'web'),out,{recursive:true});
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});

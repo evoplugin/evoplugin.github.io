@@ -14,6 +14,8 @@ fetch('./catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.statu
  const newest=id=>catalog.packages.filter(p=>p.id===id).sort((a,b)=>b.version.localeCompare(a.version,undefined,{numeric:true})).find(p=>p.architecture==='iphoneos-arm64');
  const amber=newest('io.evolution.amber');
  if(amber)document.getElementById('amber-status').textContent=amber.version;
+ const bootmanager=newest('io.evolution.bootmanager');
+ if(bootmanager)document.getElementById('bootmanager-status').textContent=bootmanager.version;
  const app=newest('io.evolution.reinstallerpro');
  if(!app)return;
  const action=document.getElementById('app-action');
