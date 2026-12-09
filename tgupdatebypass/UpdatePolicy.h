@@ -14,4 +14,10 @@ static inline int TGIsUpdateRequest(const void *bytes,size_t length){
  return cursor==length;
 }
 static const uint8_t TGNoAppUpdateBytes[4]={0x36,0x65,0x5a,0xc4};
+// Known top-level help.AppUpdate constructors, across legacy and modern layers.
+// Never scan inside a message or another response.
+static inline int TGIsUpdateResponse(const void *bytes,size_t length){
+ if(!bytes||length<4)return 0;uint32_t constructor=TGRead32((const uint8_t *)bytes);
+ return constructor==0x8987f311U||constructor==0x1da7158fU||constructor==0xccbbce30U;
+}
 #endif

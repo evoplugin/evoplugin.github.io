@@ -9,6 +9,4 @@ TWEAK_NAME = TGUpdateBypass
 TGUpdateBypass_FILES = Tweak.xm
 TGUpdateBypass_FRAMEWORKS = Foundation CoreFoundation CoreGraphics
 TGUpdateBypass_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unguarded-availability-new
-SUBPROJECTS = TGUpdateBypassPrefs
 include $(THEOS_MAKE_PATH)/tweak.mk
-include $(THEOS_MAKE_PATH)/aggregate.mk

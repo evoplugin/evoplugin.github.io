@@ -1,21 +1,20 @@
 # TGUpdateBypass
 
-The MTRequest setter and blocking/noAppUpdate path were also checked in Telegram's exact release-10.15 source. This is source compatibility evidence, not a device test.
+Beta 2 runs automatically in compatible Telegram processes. There is no Settings page or Enabled switch. After installing/upgrading, Telegram is terminated normally so that the new tweak loads when the user reopens the app. Existing Telegram data is not deleted.
 
-- https://github.com/TelegramMessenger/Telegram-iOS/blob/release-10.15/submodules/MtProtoKit/PublicHeaders/MtProtoKit/MTRequest.h
-- https://github.com/TelegramMessenger/Telegram-iOS/blob/release-10.15/submodules/TelegramCore/Sources/State/AppUpdate.swift
+The scope uses the `Telegram` executable rather than a fixed bundle identifier, so re-signed copies can load it too. Extensions and SpringBoard are excluded. The package targets rootful arm64 on iOS 9.0+ and rootless arm64/arm64e on iOS 15.0+. Both Mach-O minimum versions are checked in CI. There is no armv7/32-bit package.
 
-First beta, official 64-bit Telegram (`ph.telegra.Telegraph`) only. Target OS range: iOS 9.0–18.7.1; full device/client coverage is not verified. The rootful build is arm64, not armv7. Rootless requires iOS 15 or later.
+The tweak supports the legacy three-argument and modern four-argument MTRequest payload setters, with a guarded responseParser getter fallback. Hook installation checks exact method ABI and retries after dynamic image loading. There is no Telegram version number allowlist.
 
-The update option wraps the verified MTProtoKit `MTRequest` response parser only for a complete `help.getAppUpdate` request. The client's own parser decodes `help.noAppUpdate`; if it cannot decode that constructor, the original response is used. Login, message and account requests are not matched. The network transport and callbacks are unchanged. Existing update notices require restarting Telegram.
+Known complete help.getAppUpdate requests and top-level help.appUpdate responses from three API generations are handled. The client's own parser decodes help.noAppUpdate, preserving its native boxed response type. If unsupported, parsing falls back to the original response. The tweak does not drop transport requests, fabricate callbacks, modify login methods, spoof account or app credentials, inspect chat contents, or write/send diagnostics.
 
-Optional low-power hints make Telegram observe its normal low-power flag inside that process; this does not change the phone's battery setting. Performance improvements are not benchmarked. Defaults: Enabled off, hide reminders on, low-power hints off.
+Full compatibility with every Telegram build is NOT established. Source compatibility checks and successful compilation do not replace testing on an iPhone. A server-rejected protocol, app version or login cannot be restored merely by hiding an update window. Service notifications and OS security update warnings are separate mechanisms and are not indiscriminately suppressed.
 
-Hiding an update notice does not restore server compatibility for an obsolete client. Unsupported MTProtoKit signatures are left untouched. No credentials, conversations, request contents or diagnostic logs are written or transmitted by the tweak.
-
-API references, inspected 2026-12-09:
-
-- [Telegram MTRequest header](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/MtProtoKit/PublicHeaders/MtProtoKit/MTRequest.h)
-- [Telegram app update handling](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramCore/Sources/State/AppUpdate.swift)
-- [Current TL schema](https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramApi/swift_scheme.tl)
-- [Legacy four-string update request](https://github.com/vysheng/tgl/blob/ffb04caca71de0cddf28cd33a4575922900a59ed/scheme.tl)
+Evidence:
+- Legacy MTRequest (Telegram 5.1 submodule): https://github.com/peter-iakovlev/MtProtoKit/blob/e12b06d78569b89bb3aae0ce473d17426e9a278f/MTProtoKit/MTRequest.h
+- Telegram 10.15 MTRequest: https://github.com/TelegramMessenger/Telegram-iOS/blob/release-10.15/submodules/MtProtoKit/PublicHeaders/MtProtoKit/MTRequest.h
+- Telegram 10.15 blocking update state: https://github.com/TelegramMessenger/Telegram-iOS/blob/release-10.15/submodules/TelegramCore/Sources/State/AppUpdate.swift
+- Telegram 10.15 response registry: https://github.com/TelegramMessenger/Telegram-iOS/blob/release-10.15/submodules/TelegramApi/Sources/Api0.swift
+- Legacy response constructor: https://github.com/vysheng/tgl/blob/ffb04caca71de0cddf28cd33a4575922900a59ed/scheme.tl
+- Intermediate response constructor: https://github.com/xelaj/mtproto/blob/d0f7a8eec0e2b92a88dbf67e08b44683f070a56c/schemes/api_113.tl
+- Modern schema: https://github.com/TelegramMessenger/Telegram-iOS/blob/4334a025cfdfcbf10ed5d98d5f07914797e7c19f/submodules/TelegramApi/swift_scheme.tl

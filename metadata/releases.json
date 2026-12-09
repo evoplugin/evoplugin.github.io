@@ -386,8 +386,18 @@
   "io.evolution.tgupdatebypass": {
     "name": "TGUpdateBypass",
     "icon": "tgupdatebypass.png",
-    "description": "iOS 9.0-18.7.1 - Reduce Telegram update reminders with optional in-app low-power hints.",
+    "description": "iOS 9.0-18.7.1 - Automatically suppress supported Telegram update reminders. No settings required.",
     "versions": [
+      {
+        "version": "1.0.0~beta2",
+        "date": "2026-12-09",
+        "changes": [
+          "Обход включён сразу после установки. Убраны настройки и зависимость от PreferenceLoader.",
+          "Добавлен старый метод MTRequest с тремя аргументами, новый метод с четырьмя и резервное чтение парсера.",
+          "Распознаются три поколения help.appUpdate. Подключение поддерживает копии Telegram с изменённым bundle ID.",
+          "При установке Telegram закрывается; открой его снова. Проверка на устройстве и всех версиях клиента ещё требуется."
+        ]
+      },
       {
         "version": "1.0.0~beta1",
         "date": "2026-12-09",
@@ -403,7 +413,7 @@
     "license": "MIT",
     "screenshots": [],
     "iosRange": "9.0 – 18.7.1",
-    "note": "Beta: проверка на устройстве ещё требуется. Уже сохранённое напоминание может оставаться до следующей проверки обновлений. Скрытие окна не восстанавливает работу клиента, отключённого сервером.",
-    "compatibility": "For compatible 64-bit official Telegram builds exposing the supported MTProtoKit request parser. Rootful arm64 targets iOS 9.0 and later; rootless arm64/arm64e requires iOS 15.0 and later. No armv7/32-bit support. Full coverage through iOS 18.7.1 and every Telegram version has not been verified. Low-power hints use the app’s own energy-saving behavior and are optional."
+    "note": "Beta 2: работает сразу, без настроек. После установки открой Telegram заново. Совместимость со всеми версиями ещё не подтверждена; отказ сервера не устраняется скрытием окна.",
+    "compatibility": "Compatible 64-bit Telegram builds exposing the guarded MTProtoKit request parser. Legacy and modern request methods and three help.appUpdate response formats are supported, without a Telegram version allowlist. Rootful arm64: iOS 9.0+; rootless arm64/arm64e: iOS 15.0+. No armv7/32-bit package. Coverage through iOS 18.7.1 and every client release remains unverified."
   }
 }

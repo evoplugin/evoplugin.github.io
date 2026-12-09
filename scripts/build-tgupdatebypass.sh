@@ -3,13 +3,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 : "${THEOS:?Theos required}"
 module="$ROOT/tgupdatebypass"
-mkdir -p "$ROOT/packages" "$ROOT/dist/tgupdatebypass" "$module/TGUpdateBypassPrefs/Resources"
-cp "$module/LICENSE" "$module/TGUpdateBypassPrefs/Resources/LICENSE.txt"
-chmod 0755 "$module/layout/DEBIAN/preinst"
-for entry in 'icon.png:29' 'icon@2x.png:58' 'icon@3x.png:87'; do
- name="${entry%:*}"; size="${entry#*:}"
- sips -z "$size" "$size" "$module/icon.png" --out "$module/TGUpdateBypassPrefs/Resources/$name" >/dev/null
-done
+mkdir -p "$ROOT/packages" "$ROOT/dist/tgupdatebypass"
+chmod 0755 "$module/layout/DEBIAN/preinst" "$module/layout/DEBIAN/postinst"
 cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined "$module/tests/update-policy.c" -o "$RUNNER_TEMP/tg-update-policy"
 "$RUNNER_TEMP/tg-update-policy"
 clang -fobjc-arc -Wall -Wextra -Werror -framework Foundation "$module/tests/parser-policy.m" -o "$RUNNER_TEMP/tg-parser-policy"
@@ -34,22 +29,17 @@ PY
 import pathlib,plistlib,re,subprocess,sys
 stage=pathlib.Path(sys.argv[1]);rootless=sys.argv[2]=='iphoneos-arm64'
 prefix=stage/'var/jb' if rootless else stage
-bundle=prefix/'Library/PreferenceBundles/TGUpdateBypassPrefs.bundle'
-info=plistlib.loads((bundle/'Info.plist').read_bytes())
-assert info['NSPrincipalClass']=='TGUpdateBypassPrefsController'
-assert info['CFBundleExecutable']=='TGUpdateBypassPrefs'
-prefs=plistlib.loads((bundle/'Root.plist').read_bytes())
-assert next(item for item in prefs['items'] if item.get('key')=='Enabled')['default'] is False
-assert next(item for item in prefs['items'] if item.get('key')=='LowPowerHints')['default'] is False
+assert not (prefix/'Library/PreferenceBundles/TGUpdateBypassPrefs.bundle').exists()
+assert not (prefix/'Library/PreferenceLoader/Preferences/TGUpdateBypass.plist').exists()
 directory=prefix/'Library/MobileSubstrate/DynamicLibraries'
 dylibs=list(directory.glob('*.dylib'))
 assert [p.name for p in dylibs]==['TGUpdateBypass.dylib']
 scope=plistlib.loads((directory/'TGUpdateBypass.plist').read_bytes())
-assert scope=={'Filter':{'Bundles':['ph.telegra.Telegraph']}},scope
-entry=plistlib.loads((prefix/'Library/PreferenceLoader/Preferences/TGUpdateBypass.plist').read_bytes())
-assert entry['entry']['isController'] is True
+assert scope=={'Filter':{'Executables':['Telegram']}},scope
 assert (stage/'DEBIAN/preinst').stat().st_mode&0o111
-for binary in [dylibs[0],bundle/'TGUpdateBypassPrefs']:
+assert (stage/'DEBIAN/postinst').stat().st_mode&0o111
+assert b'io.evolution.tgupdatebypass/changed' not in dylibs[0].read_bytes()
+for binary in dylibs:
     commands=subprocess.check_output(['otool','-l',str(binary)],text=True)
     versions=[]
     for block in re.split(r'\nLoad command \d+\n',commands):
@@ -60,7 +50,7 @@ for binary in [dylibs[0],bundle/'TGUpdateBypassPrefs']:
     minimums=[tuple(map(int,v.split('.'))) for v in versions]
     expected=(15,0) if rootless else (9,0)
     assert minimums and all(v[:2]==expected for v in minimums),(binary,versions)
-print('TGUpdateBypass: Telegram-only filter, defaults, Settings entry, architecture guard and real Mach-O deployment targets verified.')
+print('TGUpdateBypass: Telegram executable filter, no Settings bundle, restart script and real Mach-O deployment targets verified.')
 PY
  dpkg-deb --root-owner-group -Zgzip -b "$stage" "$ROOT/packages/$(basename "$deb")"
  cp "$ROOT/packages/$(basename "$deb")" "$ROOT/dist/tgupdatebypass/$(basename "$deb")"

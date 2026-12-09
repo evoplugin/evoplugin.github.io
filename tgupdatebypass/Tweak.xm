@@ -1,25 +1,46 @@
 #import <Foundation/Foundation.h>
-#import <CoreFoundation/CoreFoundation.h>
 #import <objc/runtime.h>
 #import <dispatch/dispatch.h>
+#import <mach-o/dyld.h>
 #include <atomic>
 #import "../shared/RuntimeGuard.h"
 #import "ParserPolicy.h"
-static std::atomic_bool TGEnabled(false),TGHideUpdates(true),TGLowPower(false);
-static void TGLoad(void){CFStringRef domain=CFSTR("io.evolution.tgupdatebypass");CFPreferencesAppSynchronize(domain);Boolean exists=false;BOOL enabled=CFPreferencesGetAppBooleanValue(CFSTR("Enabled"),domain,&exists);TGEnabled.store(exists&&enabled);exists=false;BOOL hide=CFPreferencesGetAppBooleanValue(CFSTR("HideUpdateReminders"),domain,&exists);TGHideUpdates.store(exists?hide:YES);exists=false;BOOL low=CFPreferencesGetAppBooleanValue(CFSTR("LowPowerHints"),domain,&exists);TGLowPower.store(exists&&low);}
-%group TGParser
+
+// Always active in Telegram. No preference domain, toggles or account data.
+static BOOL TGUpdatePayload(NSData *payload){return[payload isKindOfClass:NSData.class]&&TGIsUpdateRequest(payload.bytes,payload.length);}
+%group TGModern
 %hook MTRequest
 - (void)setPayload:(NSData *)payload metadata:(id)metadata shortMetadata:(id)shortMetadata responseParser:(TGResponseParser)parser{
- if(!parser||![payload isKindOfClass:NSData.class]||!TGIsUpdateRequest(payload.bytes,payload.length)){%orig;return;}
- TGResponseParser original=[parser copy];TGResponseParser wrapped=^id(NSData *data){return TGParseUpdateAnswer(original,data,TGEnabled.load()&&TGHideUpdates.load());};%orig(payload,metadata,shortMetadata,wrapped);
+ %orig(payload,metadata,shortMetadata,TGWrapUpdateParser(parser,TGUpdatePayload(payload)));
 }
 %end
 %end
-%group TGEnergy
-%hook NSProcessInfo
-- (BOOL)isLowPowerModeEnabled{return(TGEnabled.load()&&TGLowPower.load())?YES:%orig;}
+%group TGLegacy
+%hook MTRequest
+- (void)setPayload:(NSData *)payload metadata:(id)metadata responseParser:(TGResponseParser)parser{
+ %orig(payload,metadata,TGWrapUpdateParser(parser,TGUpdatePayload(payload)));
+}
 %end
 %end
-static void TGInstall(void){static BOOL parser=NO,energy=NO;Class request=NSClassFromString(@"MTRequest");EVType arguments[]={EVObject,EVObject,EVObject,EVBlock};if(!parser&&EVMethodMatches(request,NSSelectorFromString(@"setPayload:metadata:shortMetadata:responseParser:"),NO,EVVoid,arguments,4)){parser=YES;%init(TGParser);}if(!energy&&EVMethodMatches(NSProcessInfo.class,@selector(isLowPowerModeEnabled),NO,EVBool,NULL,0)){energy=YES;%init(TGEnergy);}}
-static void TGChanged(CFNotificationCenterRef center,void *observer,CFStringRef name,const void *object,CFDictionaryRef info){TGLoad();dispatch_async(dispatch_get_main_queue(),^{TGInstall();[NSNotificationCenter.defaultCenter postNotificationName:NSProcessInfoPowerStateDidChangeNotification object:NSProcessInfo.processInfo];});}
-%ctor{TGLoad();TGInstall();[NSNotificationCenter.defaultCenter addObserverForName:NSBundleDidLoadNotification object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note){TGInstall();}];CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),NULL,TGChanged,CFSTR("io.evolution.tgupdatebypass/changed"),NULL,CFNotificationSuspensionBehaviorCoalesce);}
+%group TGReader
+%hook MTRequest
+- (TGResponseParser)responseParser{return TGWrapUpdateParser(%orig,NO);}
+%end
+%end
+static void TGInstall(void){
+ static BOOL modern=NO,legacy=NO,reader=NO;Class request=NSClassFromString(@"MTRequest");
+ EVType four[]={EVObject,EVObject,EVObject,EVBlock},three[]={EVObject,EVObject,EVBlock};
+ if(!modern&&EVMethodMatches(request,NSSelectorFromString(@"setPayload:metadata:shortMetadata:responseParser:"),NO,EVVoid,four,4)){modern=YES;%init(TGModern);}
+ if(!legacy&&EVMethodMatches(request,NSSelectorFromString(@"setPayload:metadata:responseParser:"),NO,EVVoid,three,3)){legacy=YES;%init(TGLegacy);}
+ if(!modern&&!legacy&&!reader&&EVMethodMatches(request,NSSelectorFromString(@"responseParser"),NO,EVBlock,NULL,0)){reader=YES;%init(TGReader);}
+}
+static std::atomic_bool TGQueued(false);
+static void TGImageAdded(const struct mach_header *header,intptr_t slide){
+ if(TGQueued.exchange(true))return;
+ dispatch_async(dispatch_get_main_queue(),^{TGQueued.store(false);TGInstall();});
+}
+%ctor{
+ // Re-signed copies may have a different bundle ID but the same executable.
+ if(![[NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleExecutable"]isEqualToString:@"Telegram"])return;
+ TGInstall();_dyld_register_func_for_add_image(TGImageAdded);
+}
