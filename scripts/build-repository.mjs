@@ -20,7 +20,7 @@ fs.copyFileSync(path.join(root,'assets','evolution-banner-v1.png'),path.join(out
 for(const name of ['banners','screenshots'])if(fs.existsSync(path.join(root,'assets',name)))fs.cpSync(path.join(root,'assets',name),path.join(out,'assets',name),{recursive:true});
 if(fs.existsSync(path.join(root,'assets','evolution-banner-v2.png')))fs.copyFileSync(path.join(root,'assets','evolution-banner-v2.png'),path.join(out,'assets','evolution-banner-v2.png'));
 if(fs.existsSync(path.join(root,'assets','evolution-banner-v3.png')))fs.copyFileSync(path.join(root,'assets','evolution-banner-v3.png'),path.join(out,'assets','evolution-banner-v3.png'));
-for(const name of ['iconcustom','gestures'])if(fs.existsSync(path.join(root,name,'icon.png')))fs.copyFileSync(path.join(root,name,'icon.png'),path.join(out,'assets',name+'.png'));
+for(const name of ['iconcustom','gestures','tgupdatebypass'])if(fs.existsSync(path.join(root,name,'icon.png')))fs.copyFileSync(path.join(root,name,'icon.png'),path.join(out,'assets',name+'.png'));
 fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','ioshelper.png'));
 if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
 for(const name of ['ioshelper','amber','iconcustom','gestures'])if(fs.existsSync(path.join(out,'assets',name+'.png')))fs.copyFileSync(path.join(out,'assets',name+'.png'),path.join(out,'assets',name+'-v4.png'));

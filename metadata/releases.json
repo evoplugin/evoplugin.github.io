@@ -381,5 +381,28 @@
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0 – 18.7.1"
+  },
+  "io.evolution.tgupdatebypass": {
+    "name": "TGUpdateBypass",
+    "icon": "tgupdatebypass.png",
+    "description": "iOS 9.0-18.7.1 - Reduce Telegram update reminders with optional in-app low-power hints.",
+    "versions": [
+      {
+        "version": "1.0.0~beta1",
+        "date": "2026-12-09",
+        "changes": [
+          "Первая бета для совместимых 64-битных сборок официального Telegram.",
+          "Обработка help.getAppUpdate через собственный парсер клиента, с возвратом к исходному ответу при несовместимости.",
+          "Enabled и отдельное энергосбережение в настройках. По умолчанию выключены. Проверка на устройстве ещё требуется."
+        ]
+      }
+    ],
+    "accent": "#40ABE9",
+    "banner": "assets/banners/tgupdatebypass-v1.png",
+    "license": "MIT",
+    "screenshots": [],
+    "iosRange": "9.0 – 18.7.1",
+    "note": "Beta: проверка на устройстве ещё требуется. Уже сохранённое напоминание может оставаться до следующей проверки обновлений. Скрытие окна не восстанавливает работу клиента, отключённого сервером.",
+    "compatibility": "For compatible 64-bit official Telegram builds exposing the supported MTProtoKit request parser. Rootful arm64 targets iOS 9.0 and later; rootless arm64/arm64e requires iOS 15.0 and later. No armv7/32-bit support. Full coverage through iOS 18.7.1 and every Telegram version has not been verified. Low-power hints use the app’s own energy-saving behavior and are optional."
   }
 }
