@@ -46,6 +46,15 @@ jobs:
         env:
           MODULE: ${{ matrix.module }}
         run: |
+          if ! python3 - "$MODULE" <<'PY'
+          import json,sys
+          ids={'iconcustom':'io.evolution.iconcustom','gestures':'io.evolution.gesturesplus'}
+          q=json.load(open('metadata/quarantine.json'))
+          blocked=q.get(ids[sys.argv[1]],{}).get('disabled',False)
+          if blocked: print('Build-only: device-stability quarantine prevents package publication.')
+          sys.exit(1 if blocked else 0)
+          PY
+          then exit 0; fi
           git config user.name 'Evolution build'
           git config user.email 'evolution-build@users.noreply.github.com'
           if [ "$MODULE" = iconcustom ]; then git add packages/io.evolution.iconcustom_*.deb; else git add packages/io.evolution.gesturesplus_*.deb; fi

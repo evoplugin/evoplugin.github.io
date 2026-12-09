@@ -9,6 +9,6 @@ TWEAK_NAME = GesturesPlus
 GesturesPlus_FILES = Tweak.xm
 GesturesPlus_FRAMEWORKS = UIKit Foundation CoreFoundation
 GesturesPlus_CFLAGS = -fobjc-arc -Wno-deprecated-declarations -Wno-unguarded-availability-new
-SUBPROJECTS = GesturesPlusPrefs UIKit
+SUBPROJECTS = GesturesPlusPrefs
 include $(THEOS_MAKE_PATH)/tweak.mk
 include $(THEOS_MAKE_PATH)/aggregate.mk

@@ -27,7 +27,7 @@ if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort
  const control=execFileSync('dpkg-deb',['--field',source],{encoding:'utf8'}).trim();
  const fields=Object.fromEntries(control.split(/\r?\n/).filter(l=>/^[\w-]+: /.test(l)).map(l=>{const n=l.indexOf(': ');return[l.slice(0,n),l.slice(n+2)];}));
  if(!fields.Package||!fields.Version||!['iphoneos-arm64','iphoneos-arm','all'].includes(fields.Architecture))throw Error('Invalid package: '+name);
- if(quarantine[fields.Package]?.versions?.includes(fields.Version))continue;
+ if(quarantine[fields.Package]?.disabled || quarantine[fields.Package]?.versions?.includes(fields.Version))continue;
  if(!available.has(fields.Package))available.set(fields.Package,new Set());
  available.get(fields.Package).add(fields.Version);
  const key=fields.Package+'|'+fields.Architecture;

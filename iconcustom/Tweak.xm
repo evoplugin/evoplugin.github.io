@@ -109,9 +109,8 @@ static void ICDecorate(SBIconView *view){
 %hook SBHIconManager
 - (BOOL)isEditing{BOOL editing=%orig;ICEditing=editing;return editing;}
 %end
-%hook SBIconController
-- (BOOL)isEditing{BOOL editing=%orig;ICEditing=editing;return editing;}
-%end
+// Do not add an isEditing selector to SBIconController: it is absent on some
+// releases, which would leave the generated original implementation unavailable.
 %group ICMenu
 %hook UIAction
 + (UIAction *)actionWithTitle:(NSString *)title image:(UIImage *)image identifier:(id)identifier handler:(void(^)(UIAction *))handler{BOOL customize=ICEnabled&&([title.lowercaseString isEqual:@"customize"]||[title.lowercaseString isEqual:@"настроить"]);if(!customize)return %orig;return %orig(title,image,identifier,^(UIAction *action){if(handler)handler(action);dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(.35*NSEC_PER_SEC)),dispatch_get_main_queue(),^{ICStyleMenu(nil);});});}

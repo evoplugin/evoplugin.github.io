@@ -6,9 +6,8 @@
 @end
 static id GPValue(id object,NSString *key){@try{return[object valueForKey:key];}@catch(NSException *exception){return nil;}}
 static void GPButtons(UIView *view){if(!GPEnabled||!GPLockButtons)return;UIControl *flash=GPValue(view,@"flashlightButton"),*camera=GPValue(view,@"cameraButton");CGFloat width=view.bounds.size.width,height=view.bounds.size.height;CGFloat bottom=view.safeAreaInsets.bottom;CGFloat y=height>200?height-bottom-82:MAX(0,(height-50)/2);CGFloat margin=MAX(24,width*.10);CGRect left=CGRectMake(margin,y,50,50),right=CGRectMake(width-margin-50,y,50,50);if([flash isKindOfClass:UIControl.class]){flash.hidden=!GPFlash;flash.frame=GPSwap?right:left;}if([camera isKindOfClass:UIControl.class]){camera.hidden=!GPCamera;camera.frame=GPSwap?left:right;}}
-%hook BSPlatform
-- (NSInteger)homeButtonType{NSInteger original=%orig;return GPEnabled&&original==1?2:original;}
-%end
+// Device type spoofing is deliberately removed after the confirmed SE 2
+// status bar / Control Center regression. A replacement gesture path is pending.
 %group GPModern
 %hook CSQuickActionsView
 - (BOOL)_prototypingAllowsButtons{return GPEnabled&&GPLockButtons?YES:%orig;}

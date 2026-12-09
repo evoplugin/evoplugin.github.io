@@ -1,9 +1,11 @@
 {
   "io.evolution.iconcustom": {
+    "disabled": true,
     "versions": ["1.0.0~beta1"],
     "reason": "Withdrawn after a confirmed SpringBoard crash / Safe Mode on iPhone SE 2, iOS 17.4.1 with 26Home 1.1.7. Uninstall and Respring."
   },
   "io.evolution.gesturesplus": {
+    "disabled": true,
     "versions": ["1.0.0~beta1"],
     "reason": "Withdrawn after status bar, Control Center and lock screen layout regressions on iPhone SE 2. Uninstall and Respring."
   }
