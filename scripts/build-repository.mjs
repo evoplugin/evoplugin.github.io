@@ -27,7 +27,8 @@ for(const name of ['ioshelper','amber','iconcustom','gestures'])if(fs.existsSync
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const packageRoot=path.join(root,'packages');
 const quarantine=JSON.parse(fs.readFileSync(path.join(root,'metadata','quarantine.json'),'utf8'));
-let index='';const catalog=[];const available=new Map();
+const metadata=JSON.parse(fs.readFileSync(path.join(root,'metadata','releases.json'),'utf8'));
+let index='';const catalog=[],depictionCatalog=[];const available=new Map();
 const latest=new Map();
 if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort()){
  if(!/^[a-zA-Z0-9._+~%-]+\.deb$/.test(name))continue;
@@ -47,13 +48,18 @@ if(fs.existsSync(packageRoot))for(const name of fs.readdirSync(packageRoot).sort
 for(const {name,source,data,control,fields} of latest.values()){
  const filename='packages/'+name;
  const hash=algorithm=>createHash(algorithm).update(data).digest('hex');
+ const entry={id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description,sizeBytes:data.length,section:fields.Section};
+ fs.mkdirSync(path.join(out,'packages'),{recursive:true});fs.copyFileSync(source,path.join(out,filename));
+ depictionCatalog.push(entry);
+ // Hidden packages keep their existing direct downloads and depictions.
+ // Only discovery through APT indexes and the website catalog is suppressed.
+ if(metadata[fields.Package]?.hidden)continue;
  const details=control.replace(/^SileoDepiction:.*\n?/gm,'').replace(/^Depiction:.*\n?/gm,'').trim();
  index+=details+'\nDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.html\nSileoDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.json\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
- fs.mkdirSync(path.join(out,'packages'),{recursive:true});fs.copyFileSync(source,path.join(out,filename));
- catalog.push({id:fields.Package,name:fields.Name,version:fields.Version,architecture:fields.Architecture,filename,description:fields.Description,sizeBytes:data.length,section:fields.Section});
+ catalog.push(entry);
 }
 fs.writeFileSync(path.join(out,'Packages'),index);
-generateDepictions(root,out,available,catalog);
+generateDepictions(root,out,available,depictionCatalog);
 fs.writeFileSync(path.join(out,'Packages.gz'),gzipSync(Buffer.from(index),{level:9}));
 let release='Origin: Evolution\nLabel: Evolution\nSuite: stable\nVersion: 1.0\nCodename: evolution\nArchitectures: iphoneos-arm64 iphoneos-arm\nComponents: main\nDescription: Evolution - independent iOS tweaks\nDate: '+new Date().toUTCString()+'\n';
 for(const [algorithm,field]of[['md5','MD5Sum'],['sha256','SHA256']]){

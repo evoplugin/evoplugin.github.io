@@ -57,6 +57,8 @@ try {
   deb('io.test.good','1.1.0','iphoneos-arm64');
   deb('io.test.withdrawn','1.0.0~beta1','iphoneos-arm');
   deb('io.test.withdrawn','1.0.0~dev2','iphoneos-arm64');
+  metadata['io.test.hidden']={...metadata['io.test.good'],name:'Hidden',hidden:true};saveMetadata();
+  deb('io.test.hidden','1.1.0','iphoneos-arm');
   fs.mkdirSync(path.join(temporary,'public/packages'),{recursive:true});
   fs.writeFileSync(path.join(temporary,'public/packages/withdrawn-stale.deb'),'stale');
   execFileSync(process.execPath,[path.join(temporary,'scripts/build-repository.mjs')],{stdio:'pipe'});
@@ -66,8 +68,11 @@ try {
   const index=fs.readFileSync(path.join(temporary,'public/Packages'),'utf8');
   assert(!index.includes('io.test.withdrawn'));
   assert(index.includes('SileoDepiction: https://evoplugin.github.io/depictions/io.test.good.json'));
-  assert.equal(fs.readdirSync(path.join(temporary,'public/packages')).length,2);
-  assert.equal(fs.readdirSync(path.join(temporary,'public/theipos/packages')).length,2);
+  assert(!index.includes('io.test.hidden'));
+  assert.equal(fs.readdirSync(path.join(temporary,'public/packages')).length,3);
+  assert.equal(fs.readdirSync(path.join(temporary,'public/theipos/packages')).length,3);
+  assert(fs.existsSync(path.join(temporary,'public/packages/io.test.hidden_1.1.0_iphoneos-arm.deb')));
+  assert(!fs.readFileSync(path.join(temporary,'public/depictions/io.test.hidden.html'),'utf8').includes('Снято с публикации'));
   assert(fs.existsSync(path.join(temporary,'public/depictions/io.test.withdrawn.html')));
   const testing=JSON.parse(fs.readFileSync(path.join(temporary,'public/testing/catalog.json')));
   assert.equal(testing.packages.length,1);
@@ -82,6 +87,7 @@ try {
   quarantine['io.test.withdrawn'].testingVersions=['1.0.0~dev2'];
   fs.writeFileSync(path.join(temporary,'metadata/quarantine.json'),JSON.stringify(quarantine));
   console.log('APT: latest versions, all-version quarantine and removal of stale DEBs passed.');
+  console.log('Visibility: hidden package omitted from discovery; direct download and depiction preserved.');
   console.log('Testing source: explicit versions only; withdrawn versions rejected even when incorrectly allowlisted.');
  } else console.log('APT integration requires dpkg and a case-sensitive Linux CI filesystem.');
  metadata['io.test.good'].versions=[];saveMetadata();

@@ -316,7 +316,8 @@
     "banner": "assets/banners/iconcustom-v3.png",
     "license": "MIT",
     "screenshots": [],
-    "iosRange": "12.0 – 18.7.1"
+    "iosRange": "12.0 – 18.7.1",
+    "hidden": true
   },
   "io.evolution.gesturesplus": {
     "versions": [
