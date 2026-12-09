@@ -1,6 +1,6 @@
 Package: io.evolution.gesturesplus
 Name: Gestures+
-Version: 1.0.0~beta2
+Version: 1.1.0
 Architecture: iphoneos-arm
 Description: iOS 12.0-18.7.1 - Enable modern iPhone gestures, the home indicator and lock screen shortcuts.
 Depends: mobilesubstrate, preferenceloader, firmware (>= 12.0)
