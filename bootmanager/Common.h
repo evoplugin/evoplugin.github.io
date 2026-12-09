@@ -55,7 +55,7 @@ static inline UIImage *BMRender(CGSize size, NSDictionary *config, UIImage *imag
 static inline int BMRunHelper(const char *action) {
     NSString *path = [BM_PREFIX stringByAppendingString:@"/usr/libexec/bootmanager-helper"];
     char *arguments[] = {(char *)path.fileSystemRepresentation, (char *)action, NULL};
-    char *environment[] = {"PATH=/var/jb/usr/bin:/usr/bin:/bin", "HOME=/var/mobile", NULL};
+    char *environment[] = {(char *)"PATH=/var/jb/usr/bin:/usr/bin:/bin", (char *)"HOME=/var/mobile", NULL};
     pid_t child = 0;
     int result = posix_spawn(&child, arguments[0], NULL, NULL, arguments, environment);
     if (result) return 100 + result;
