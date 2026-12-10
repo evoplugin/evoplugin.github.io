@@ -6,6 +6,7 @@ import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {generateDepictions} from './package-depictions.mjs';
 import {buildTestingRepository} from './build-testing-repository.mjs';
+import {copyWebAssets} from './web-assets.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'public');
 // Rebuild this fixed generated directory so removed packages cannot survive
@@ -16,14 +17,12 @@ fs.mkdirSync(out,{recursive:true});
 fs.cpSync(path.join(root,'web'),out,{recursive:true});
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 fs.copyFileSync(path.join(root,'assets','evolution.png'),path.join(out,'CydiaIcon.png'));
-fs.copyFileSync(path.join(root,'assets','evolution-banner-v1.png'),path.join(out,'assets','evolution-banner-v1.png'));
 for(const name of ['banners','screenshots'])if(fs.existsSync(path.join(root,'assets',name)))fs.cpSync(path.join(root,'assets',name),path.join(out,'assets',name),{recursive:true});
-if(fs.existsSync(path.join(root,'assets','evolution-banner-v2.png')))fs.copyFileSync(path.join(root,'assets','evolution-banner-v2.png'),path.join(out,'assets','evolution-banner-v2.png'));
-if(fs.existsSync(path.join(root,'assets','evolution-banner-v3.png')))fs.copyFileSync(path.join(root,'assets','evolution-banner-v3.png'),path.join(out,'assets','evolution-banner-v3.png'));
 for(const name of ['iconcustom','gestures','tgupdatebypass','newos','parallelanimations'])if(fs.existsSync(path.join(root,name,'icon.png')))fs.copyFileSync(path.join(root,name,'icon.png'),path.join(out,'assets',name+'.png'));
 fs.copyFileSync(path.join(root,'native','icon.png'),path.join(out,'assets','ioshelper.png'));
 if(fs.existsSync(path.join(root,'assets','amber.png')))fs.copyFileSync(path.join(root,'assets','amber.png'),path.join(out,'assets','amber.png'));
 for(const name of ['ioshelper','amber','iconcustom','gestures'])if(fs.existsSync(path.join(out,'assets',name+'.png')))fs.copyFileSync(path.join(out,'assets',name+'.png'),path.join(out,'assets',name+'-v4.png'));
+copyWebAssets(root,out);
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 const packageRoot=path.join(root,'packages');
 const quarantine=JSON.parse(fs.readFileSync(path.join(root,'metadata','quarantine.json'),'utf8'));
@@ -60,7 +59,8 @@ for(const {name,source,data,control,fields} of latest.values()){
  // Hidden packages keep their existing direct downloads and depictions.
  // Only discovery through APT indexes and the website catalog is suppressed.
  if(metadata[fields.Package]?.hidden)continue;
- const details=control.replace(/^SileoDepiction:.*\n?/gm,'').replace(/^Depiction:.*\n?/gm,'').trim();
+ let details=control.replace(/^SileoDepiction:.*\n?/gm,'').replace(/^Depiction:.*\n?/gm,'').trim();
+ if(metadata[fields.Package]?.icon)details=details.replace(/^Icon:.*$/m,'Icon: https://evoplugin.github.io/assets/'+metadata[fields.Package].icon);
  index+=details+'\nDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.html\nSileoDepiction: https://evoplugin.github.io/depictions/'+fields.Package+'.json\nFilename: '+filename+'\nSize: '+data.length+'\nMD5sum: '+hash('md5')+'\nSHA256: '+hash('sha256')+'\n\n';
  catalog.push(entry);
 }

@@ -1,0 +1,308 @@
+{
+  "format": "180px full-color RGBA PNG icons, 960px JPEG banners, reduced legacy PNG aliases",
+  "assets": [
+    {
+      "type": "icon",
+      "name": "evolution",
+      "sourceBytes": 605078,
+      "bytes": 12127,
+      "file": "assets/optimized/evolution-web-v1.png",
+      "targets": [
+        "assets/evolution-web-v1.png",
+        "CydiaIcon.png"
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "ioshelper",
+      "sourceBytes": 1455345,
+      "bytes": 31370,
+      "file": "assets/optimized/ioshelper-web-v1.png",
+      "targets": [
+        "assets/ioshelper-web-v1.png",
+        "assets/ioshelper.png",
+        "assets/ioshelper-v4.png",
+        "assets/reinstaller-pro.png"
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "amber",
+      "sourceBytes": 1470339,
+      "bytes": 26498,
+      "file": "assets/optimized/amber-web-v1.png",
+      "targets": [
+        "assets/amber-web-v1.png",
+        "assets/amber.png",
+        "assets/amber-v4.png"
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "gestures",
+      "sourceBytes": 1447589,
+      "bytes": 28938,
+      "file": "assets/optimized/gestures-web-v1.png",
+      "targets": [
+        "assets/gestures-web-v1.png",
+        "assets/gestures.png",
+        "assets/gestures-v4.png"
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "iconcustom",
+      "sourceBytes": 1442619,
+      "bytes": 27302,
+      "file": "assets/optimized/iconcustom-web-v1.png",
+      "targets": [
+        "assets/iconcustom-web-v1.png",
+        "assets/iconcustom.png",
+        "assets/iconcustom-v4.png"
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "tgupdatebypass",
+      "sourceBytes": 1496675,
+      "bytes": 30637,
+      "file": "assets/optimized/tgupdatebypass-web-v1.png",
+      "targets": [
+        "assets/tgupdatebypass-web-v1.png",
+        "assets/tgupdatebypass.png"
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "newos",
+      "sourceBytes": 374016,
+      "bytes": 48430,
+      "file": "assets/optimized/newos-web-v1.png",
+      "targets": [
+        "assets/newos-web-v1.png",
+        "assets/newos.png"
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "parallelanimations",
+      "sourceBytes": 1725440,
+      "bytes": 35626,
+      "file": "assets/optimized/parallelanimations-web-v1.png",
+      "targets": [
+        "assets/parallelanimations-web-v1.png",
+        "assets/parallelanimations.png"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "amber-v2",
+      "sourceBytes": 1531622,
+      "bytes": 18514,
+      "file": "assets/optimized/amber-v2-web-v1.jpg",
+      "targets": [
+        "assets/banners/amber-v2-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "amber-v3",
+      "sourceBytes": 1543197,
+      "bytes": 24547,
+      "file": "assets/optimized/amber-v3-web-v1.jpg",
+      "targets": [
+        "assets/banners/amber-v3-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "gestures-v2",
+      "sourceBytes": 1507208,
+      "bytes": 23060,
+      "file": "assets/optimized/gestures-v2-web-v1.jpg",
+      "targets": [
+        "assets/banners/gestures-v2-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "gestures-v3",
+      "sourceBytes": 1491563,
+      "bytes": 22304,
+      "file": "assets/optimized/gestures-v3-web-v1.jpg",
+      "targets": [
+        "assets/banners/gestures-v3-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "iconcustom-v2",
+      "sourceBytes": 1481710,
+      "bytes": 20729,
+      "file": "assets/optimized/iconcustom-v2-web-v1.jpg",
+      "targets": [
+        "assets/banners/iconcustom-v2-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "iconcustom-v3",
+      "sourceBytes": 1480872,
+      "bytes": 16264,
+      "file": "assets/optimized/iconcustom-v3-web-v1.jpg",
+      "targets": [
+        "assets/banners/iconcustom-v3-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "ioshelper-v2",
+      "sourceBytes": 1675485,
+      "bytes": 25024,
+      "file": "assets/optimized/ioshelper-v2-web-v1.jpg",
+      "targets": [
+        "assets/banners/ioshelper-v2-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "ioshelper-v3",
+      "sourceBytes": 1588782,
+      "bytes": 21598,
+      "file": "assets/optimized/ioshelper-v3-web-v1.jpg",
+      "targets": [
+        "assets/banners/ioshelper-v3-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "newos-v1",
+      "sourceBytes": 1584908,
+      "bytes": 25989,
+      "file": "assets/optimized/newos-v1-web-v1.jpg",
+      "targets": [
+        "assets/banners/newos-v1-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "parallelanimations-v1",
+      "sourceBytes": 1508894,
+      "bytes": 22029,
+      "file": "assets/optimized/parallelanimations-v1-web-v1.jpg",
+      "targets": [
+        "assets/banners/parallelanimations-v1-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "banner",
+      "name": "tgupdatebypass-v1",
+      "sourceBytes": 1537013,
+      "bytes": 29181,
+      "file": "assets/optimized/tgupdatebypass-v1-web-v1.jpg",
+      "targets": [
+        "assets/banners/tgupdatebypass-v1-web-v1.jpg"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "amber-v2",
+      "file": "assets/optimized/amber-v2-legacy.png",
+      "bytes": 57408,
+      "targets": [
+        "assets/banners/amber-v2.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "amber-v3",
+      "file": "assets/optimized/amber-v3-legacy.png",
+      "bytes": 63202,
+      "targets": [
+        "assets/banners/amber-v3.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "gestures-v2",
+      "file": "assets/optimized/gestures-v2-legacy.png",
+      "bytes": 46376,
+      "targets": [
+        "assets/banners/gestures-v2.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "gestures-v3",
+      "file": "assets/optimized/gestures-v3-legacy.png",
+      "bytes": 53346,
+      "targets": [
+        "assets/banners/gestures-v3.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "iconcustom-v2",
+      "file": "assets/optimized/iconcustom-v2-legacy.png",
+      "bytes": 55849,
+      "targets": [
+        "assets/banners/iconcustom-v2.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "iconcustom-v3",
+      "file": "assets/optimized/iconcustom-v3-legacy.png",
+      "bytes": 85716,
+      "targets": [
+        "assets/banners/iconcustom-v3.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "ioshelper-v2",
+      "file": "assets/optimized/ioshelper-v2-legacy.png",
+      "bytes": 59487,
+      "targets": [
+        "assets/banners/ioshelper-v2.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "ioshelper-v3",
+      "file": "assets/optimized/ioshelper-v3-legacy.png",
+      "bytes": 72672,
+      "targets": [
+        "assets/banners/ioshelper-v3.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "newos-v1",
+      "file": "assets/optimized/newos-v1-legacy.png",
+      "bytes": 45549,
+      "targets": [
+        "assets/banners/newos-v1.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "parallelanimations-v1",
+      "file": "assets/optimized/parallelanimations-v1-legacy.png",
+      "bytes": 63791,
+      "targets": [
+        "assets/banners/parallelanimations-v1.png"
+      ]
+    },
+    {
+      "type": "legacy-banner",
+      "name": "tgupdatebypass-v1",
+      "file": "assets/optimized/tgupdatebypass-v1-legacy.png",
+      "bytes": 53648,
+      "targets": [
+        "assets/banners/tgupdatebypass-v1.png"
+      ]
+    }
+  ]
+}
+

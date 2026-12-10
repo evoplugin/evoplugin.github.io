@@ -1,7 +1,7 @@
 {
   "io.evolution.reinstallerpro": {
     "name": "IosHelper",
-    "icon": "ioshelper-v4.png",
+    "icon": "ioshelper-web-v1.png",
     "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Install IPA files, manage signing certificates and renew sideloaded apps.",
     "versions": [
       {
@@ -73,7 +73,7 @@
       "1.1.0"
     ],
     "accent": "#68CBA0",
-    "banner": "assets/banners/ioshelper-v3.png",
+    "banner": "assets/banners/ioshelper-v3-web-v1.jpg",
     "license": "AGPLv3",
     "screenshots": [
       {
@@ -98,7 +98,7 @@
   },
   "io.evolution.amber": {
     "name": "Amber+",
-    "icon": "amber-v4.png",
+    "icon": "amber-web-v1.png",
     "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Switch flashlight LED modes instantly while keeping your brightness level.",
     "versions": [
       {
@@ -175,7 +175,7 @@
       "1.1.0"
     ],
     "accent": "#E9A845",
-    "banner": "assets/banners/amber-v3.png",
+    "banner": "assets/banners/amber-v3-web-v1.jpg",
     "license": "MIT",
     "screenshots": [
       {
@@ -261,7 +261,7 @@
   },
   "io.evolution.iconcustom": {
     "name": "IconCustom",
-    "icon": "iconcustom-v4.png",
+    "icon": "iconcustom-web-v1.png",
     "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Customize home screen icon tiles, appearance and glass backgrounds.",
     "versions": [
       {
@@ -336,7 +336,7 @@
       "1.1.1"
     ],
     "accent": "#A89AEF",
-    "banner": "assets/banners/iconcustom-v3.png",
+    "banner": "assets/banners/iconcustom-v3-web-v1.jpg",
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
@@ -400,7 +400,7 @@
     ],
     "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Enable modern iPhone gestures, the home indicator and lock screen shortcuts.",
     "name": "Gestures+",
-    "icon": "gestures-v4.png",
+    "icon": "gestures-web-v1.png",
     "note": "Версия 1.1.2 содержит изменения после проверки 1.1.1 на устройстве. Полная совместимость и отсутствие сбоев ещё не подтверждены.",
     "publishedVersions": [
       "1.0.0~beta2",
@@ -409,7 +409,7 @@
       "1.1.1"
     ],
     "accent": "#74BDEB",
-    "banner": "assets/banners/gestures-v3.png",
+    "banner": "assets/banners/gestures-v3-web-v1.jpg",
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
@@ -417,7 +417,7 @@
   },
   "io.evolution.tgupdatebypass": {
     "name": "TGUpdateBypass",
-    "icon": "tgupdatebypass.png",
+    "icon": "tgupdatebypass-web-v1.png",
     "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Automatically suppress supported Telegram update reminders. No settings required.",
     "versions": [
       {
@@ -460,7 +460,7 @@
       }
     ],
     "accent": "#40ABE9",
-    "banner": "assets/banners/tgupdatebypass-v1.png",
+    "banner": "assets/banners/tgupdatebypass-v1-web-v1.jpg",
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
@@ -469,7 +469,7 @@
   },
   "io.evolution.newos": {
     "name": "NewOS",
-    "icon": "newos.png",
+    "icon": "newos-web-v1.png",
     "description": "iOS 17 - Customize glass surfaces, icons, animations and system appearance in one place.",
     "versions": [
       {
@@ -492,7 +492,7 @@
       }
     ],
     "accent": "#60D8C8",
-    "banner": "assets/banners/newos-v1.png",
+    "banner": "assets/banners/newos-v1-web-v1.jpg",
     "license": "CC BY-NC 4.0 + MIT",
     "screenshots": [],
     "iosRange": "17.x",
@@ -501,7 +501,7 @@
   },
   "io.evolution.parallelanimations": {
     "name": "ParallelAnimations",
-    "icon": "parallelanimations.png",
+    "icon": "parallelanimations-web-v1.png",
     "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Blend supported Home Screen transitions with continuous motion and gentle springs.",
     "versions": [
       {
@@ -517,7 +517,7 @@
       }
     ],
     "accent": "#A49AE5",
-    "banner": "assets/banners/parallelanimations-v1.png",
+    "banner": "assets/banners/parallelanimations-v1-web-v1.jpg",
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
