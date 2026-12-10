@@ -498,7 +498,8 @@
     "screenshots": [],
     "iosRange": "17.x",
     "note": "Первая бета для iOS 17. Enabled → пресет NewOS → Respring. Пакет заменяет установленный движок Liquid (Gl)ass через менеджер пакетов. Проверки на устройстве ещё не было.",
-    "compatibility": "For jailbroken iOS 17 only. The initial target is iPhone SE 2 on iOS 17.4.1; hardware validation is pending. Rootful arm64 and rootless arm64/arm64e. This is an iOS 26-inspired integration, with approximate icon/animation/Camera styling and original optional tones, not a complete OS or feature backport. The 26.7.3 label is cosmetic on the About page only. Original engine licenses and attribution are retained. iOS 12.0-18.7.1 support is planned, not implemented."
+    "compatibility": "For jailbroken iOS 17 only. The initial target is iPhone SE 2 on iOS 17.4.1; hardware validation is pending. Rootful arm64 and rootless arm64/arm64e. This is an iOS 26-inspired integration, with approximate icon/animation/Camera styling and original optional tones, not a complete OS or feature backport. The 26.7.3 label is cosmetic on the About page only. Original engine licenses and attribution are retained. iOS 12.0-18.7.1 support is planned, not implemented.",
+    "hidden": true
   },
   "io.evolution.parallelanimations": {
     "name": "ParallelAnimations",
@@ -533,7 +534,8 @@
     "screenshots": [],
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
     "note": "Beta 2. Настройки → ParallelAnimations → Enabled → Respring. Нативное параллельное переключение добавлено для iOS 17, с NewOS Beta 4 или новее. Соответствие видео и стабильность на устройстве ещё проверяются.",
-    "compatibility": "Runtime: jailbroken iOS 12–18; rootful arm64 from iOS 12, rootless arm64/arm64e from iOS 15. Initial device target: iPhone SE 2 / iOS 17.4.1, not yet validated. Supports recognized Home Screen and app snapshot/scene layer animations; native input gating and unsupported transitions are preserved. Inspired by continuous OriginOS 7 motion, not a port of vivo code or a guarantee of identical behavior. iOS 26.0–26.0.1 is a planned, unverified target and is excluded by this package firmware bound."
+    "compatibility": "Runtime: jailbroken iOS 12–18; rootful arm64 from iOS 12, rootless arm64/arm64e from iOS 15. Initial device target: iPhone SE 2 / iOS 17.4.1, not yet validated. Supports recognized Home Screen and app snapshot/scene layer animations; native input gating and unsupported transitions are preserved. Inspired by continuous OriginOS 7 motion, not a port of vivo code or a guarantee of identical behavior. iOS 26.0–26.0.1 is a planned, unverified target and is excluded by this package firmware bound.",
+    "hidden": true
   }
 }
 
