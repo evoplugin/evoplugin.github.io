@@ -12,6 +12,8 @@ done
 clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -Wno-deprecated-declarations \
  -framework Foundation -framework QuartzCore -framework CoreGraphics "$module/tests/animation-engine.m" -o "$RUNNER_TEMP/parallel-engine"
 "$RUNNER_TEMP/parallel-engine"
+clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics "$module/tests/transition-policy.m" -o "$RUNNER_TEMP/parallel-transitions"
+"$RUNNER_TEMP/parallel-transitions"
 clang -fobjc-arc -Wall -Wextra -Werror -Wno-unused-parameter -framework Foundation -framework CoreGraphics \
  "$ROOT/shared/tests/runtime-guard.m" -o "$RUNNER_TEMP/parallel-runtime-guard"
 "$RUNNER_TEMP/parallel-runtime-guard"
