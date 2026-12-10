@@ -33,7 +33,7 @@
 -(NSArray*)specifiers{
  if(_specifiers)return _specifiers;NSMutableArray *items=[NSMutableArray array];NSString *page=[self.specifier propertyForKey:@"NewOSPage"];
  if(!page){
-  [items addObject:[self group:@"NewOS · 0.1.0 Beta 3" footer:@"Для iOS 17. После установки и включения нужен Respring. Это оформление системы; реальные версия iOS и функции оборудования сохраняются."]];
+  [items addObject:[self group:@"NewOS · 0.1.0 Beta 4" footer:@"Для iOS 17. После установки и включения нужен Respring. Это оформление системы; реальные версия iOS и функции оборудования сохраняются."]];
   [items addObject:[self toggle:@"Enabled" key:@"Global.Enabled" fallback:NO]];
   if(LGBackboardSafeModeActive())[items addObject:[self action:@"Сбросить защиту renderer" selector:@selector(recoverRenderer)]];
   [items addObject:[self action:@"Применить пресет NewOS" selector:@selector(applyPreset)]];

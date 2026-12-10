@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0~beta3",
+  "version": "0.1.0~beta4",
   "target": "iOS 17.x",
   "futureTarget": "iOS 12.0-18.7.1",
   "displayVersion": "26.7.3",

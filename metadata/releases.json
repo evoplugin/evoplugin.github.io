@@ -473,6 +473,14 @@
     "description": "iOS 17 - Customize glass surfaces, icons, animations and system appearance in one place.",
     "versions": [
       {
+        "version": "0.1.0~beta4",
+        "date": "2026-12-10",
+        "changes": [
+          "Совместимость с ParallelAnimations: при его включении профиль анимаций NewOS уступает управление без изменения сохранённых настроек.",
+          "Стекло, иконки, камера и остальные модули сохраняют собственные переключатели. Поведение на устройстве ещё требует проверки."
+        ]
+      },
+      {
         "version": "0.1.0~beta3",
         "date": "2026-12-09",
         "changes": [
@@ -490,6 +498,31 @@
     "iosRange": "17.x",
     "note": "Первая бета для iOS 17. Enabled → пресет NewOS → Respring. Пакет заменяет установленный движок Liquid (Gl)ass через менеджер пакетов. Проверки на устройстве ещё не было.",
     "compatibility": "For jailbroken iOS 17 only. The initial target is iPhone SE 2 on iOS 17.4.1; hardware validation is pending. Rootful arm64 and rootless arm64/arm64e. This is an iOS 26-inspired integration, with approximate icon/animation/Camera styling and original optional tones, not a complete OS or feature backport. The 26.7.3 label is cosmetic on the About page only. Original engine licenses and attribution are retained. iOS 12.0-18.7.1 support is planned, not implemented."
+  },
+  "io.evolution.parallelanimations": {
+    "name": "ParallelAnimations",
+    "icon": "parallelanimations.png",
+    "description": "iOS 12.0-18.7.1 / 26.0-26.0.1 - Blend supported Home Screen transitions with continuous motion and gentle springs.",
+    "versions": [
+      {
+        "version": "0.1.0~beta1",
+        "date": "2026-12-10",
+        "changes": [
+          "Первая бета: продолжение совместимого перехода с текущего видимого положения и мягкое затухание пружин.",
+          "Параллельные каналы масштаба, положения и прозрачности сохраняют исходную временную шкалу и обработчики завершения.",
+          "Настройки Enabled, непрерывности, мягкости и области применения. @NeooTechh, лицензия и состояние подключения.",
+          "Совместимость с NewOS Beta 4; защита от двойной обработки. Во время активных жестов и при Reduce Motion сохраняется нативное поведение.",
+          "Сборка и автоматические проверки не заменяют проверку на iPhone. Полная копия движка OriginOS 7 не заявляется."
+        ]
+      }
+    ],
+    "accent": "#A49AE5",
+    "banner": "assets/banners/parallelanimations-v1.png",
+    "license": "MIT",
+    "screenshots": [],
+    "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
+    "note": "Первая бета. Настройки → ParallelAnimations → Enabled → Respring. Для совместной работы обнови NewOS до 0.1.0 Beta 4. Проверка на устройстве ещё требуется.",
+    "compatibility": "Runtime: jailbroken iOS 12–18; rootful arm64 from iOS 12, rootless arm64/arm64e from iOS 15. Initial device target: iPhone SE 2 / iOS 17.4.1, not yet validated. Supports recognized Home Screen and app snapshot/scene layer animations; native input gating and unsupported transitions are preserved. Inspired by continuous OriginOS 7 motion, not a port of vivo code or a guarantee of identical behavior. iOS 26.0–26.0.1 is a planned, unverified target and is excluded by this package firmware bound."
   }
 }
 

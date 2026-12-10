@@ -64,6 +64,7 @@ static UIImage *NOSIcon(UIImage *input){
 %group NOSMotion
 %hook CALayer
 -(void)addAnimation:(CAAnimation*)animation forKey:(NSString*)key{
+ if([objc_getAssociatedObject(CALayer.class,(const void*)NSSelectorFromString(@"evolutionParallelAnimationsOwnsMotion"))boolValue]){%orig;return;}
  if(!NOSOn(@"NewOS.MotionEnabled")||UIAccessibilityIsReduceMotionEnabled()||![animation isKindOfClass:CAAnimation.class]||self.speed<=0||self.timeOffset!=0||animation.speed<=0||animation.timeOffset!=0||animation.repeatCount!=0||animation.repeatDuration!=0){%orig;return;}
  double scale=LG_prefFloat(@"NewOS.AnimationScale",.85),duration=NOSDuration(animation.duration,scale,YES,NO);
  if(duration==animation.duration){%orig;return;}
@@ -156,3 +157,4 @@ static void NOSInstall(void){
 static atomic_bool NOSInstallQueued=ATOMIC_VAR_INIT(false);
 static void NOSImageAdded(const struct mach_header *header,intptr_t slide){if(atomic_exchange(&NOSInstallQueued,true))return;dispatch_async(dispatch_get_main_queue(),^{atomic_store(&NOSInstallQueued,false);NOSInstall();});}
 %ctor{NOSInstall();_dyld_register_func_for_add_image(NOSImageAdded);}
+

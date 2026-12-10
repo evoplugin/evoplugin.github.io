@@ -1,0 +1,11 @@
+{
+  "mode": "built-in image_gen",
+  "icon": {
+    "file": "parallelanimations/icon.png",
+    "prompt": "Use case: logo-brand. Create one square iOS jailbreak tweak icon for ParralelAnimations. Gentle polished native iOS style, restrained and cozy. A soft periwinkle to lavender rounded-square tile, with two parallel flowing ribbon arcs centered, one pale ivory and one soft sky blue, subtly raised translucent satin glass, suggesting two motions flowing together. Balanced ample margin, large rounded corners, clean readable silhouette at 29px, modest depth and delicate gradient, no excessive shine. No words, no letters, no numbers, no arrows, no beams or rays, no stars, no border, no phone mockup. Single icon fills a square canvas, exterior corners transparent. Do not copy a brand logo."
+  },
+  "banner": {
+    "file": "assets/banners/parallelanimations-v1.png",
+    "prompt": "Use case: stylized-concept. One wide 16:9 abstract iOS wallpaper style banner for an animation tweak. Full bleed, sophisticated and calm, two broad parallel flowing satin-glass waves sweeping across the canvas, periwinkle lavender and pale sky blue with a very subtle peach-ivory background glow. Gentle smooth gradients, modest dimensional depth, clear curved forms that stay attractive when center cropped to 3:1. Cozy restrained Apple-like wallpaper aesthetic. No writing anywhere, no logos, no letters, no numbers, no icons, no stars, no top light rays, no UI, no phone, no borders. The image must consist only of the abstract flowing wallpaper."
+  }
+}

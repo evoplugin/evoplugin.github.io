@@ -10,6 +10,10 @@
 +(id)sharedService;
 -(void)sendActions:(NSSet*)actions withResult:(id)result;
 @end
+@interface NewOSMotionCompatibility:NSObject @end
+@implementation NewOSMotionCompatibility
++(BOOL)supportsParallelAnimations{return YES;}
+@end
 static NSUInteger NOSStartupGeneration=0;
 static void NOSArm(void){
  if(!LG_globalEnabled())return;

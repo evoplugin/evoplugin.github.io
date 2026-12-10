@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Плавные параллельные переходы в стиле OriginOS 7. Включи Enabled и выполни Respring. Это первая бета; поведение на iPhone ещё проверяется.</string>
+			<key>label</key>
+			<string>ParallelAnimations · Beta 1</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>io.evolution.parallelanimations</string>
+			<key>key</key>
+			<string>Enabled</string>
+			<key>label</key>
+			<string>Enabled</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>io.evolution.parallelanimations</string>
+			<key>key</key>
+			<string>Continuity</string>
+			<key>label</key>
+			<string>Непрерывные переходы</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>io.evolution.parallelanimations</string>
+			<key>key</key>
+			<string>SoftSprings</string>
+			<key>label</key>
+			<string>Мягкие пружины</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>io.evolution.parallelanimations</string>
+			<key>key</key>
+			<string>HomeScreen</string>
+			<key>label</key>
+			<string>Рабочий стол и папки</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>io.evolution.parallelanimations</string>
+			<key>key</key>
+			<string>AppTransitions</string>
+			<key>label</key>
+			<string>Переходы приложений</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Уменьшение движения учитывается. Во время активного свайпа сохраняются штатные анимации. С NewOS обновись до Beta 4; его профиль уступит управление автоматически.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.98</real>
+			<key>defaults</key>
+			<string>io.evolution.parallelanimations</string>
+			<key>isContinuous</key>
+			<false/>
+			<key>key</key>
+			<string>Damping</string>
+			<key>label</key>
+			<string>Затухание пружины</string>
+			<key>max</key>
+			<real>1.08</real>
+			<key>min</key>
+			<real>0.88</real>
+			<key>showValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>showRuntimeStatus</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Состояние</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>respring</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Применить / Respring</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>openTelegram</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Telegram · @NeooTechh</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>showLicense</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Лицензия MIT</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>ParallelAnimations</string>
+</dict>
+</plist>
+
