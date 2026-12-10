@@ -413,7 +413,8 @@
     "license": "MIT",
     "screenshots": [],
     "iosRange": "12.0-18.7.1 / 26.0-26.0.1",
-    "compatibility": "For jailbroken devices. Rootful arm64 and rootless arm64/arm64e packages. The listed iOS range is the project target; complete device and OS coverage has not yet been verified. iOS 26.0-26.0.1 is an unverified project target."
+    "compatibility": "For jailbroken devices. Rootful arm64 and rootless arm64/arm64e packages. The listed iOS range is the project target; complete device and OS coverage has not yet been verified. iOS 26.0-26.0.1 is an unverified project target.",
+    "hidden": true
   },
   "io.evolution.tgupdatebypass": {
     "name": "TGUpdateBypass",
