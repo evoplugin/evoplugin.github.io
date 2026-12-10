@@ -43,7 +43,7 @@ try {
 
  if(process.platform==='linux') {
   for(const name of ['scripts','web','assets','native','packages'])fs.mkdirSync(path.join(temporary,name),{recursive:true});
-  for(const name of ['build-repository.mjs','package-depictions.mjs','render-package-page.mjs','build-testing-repository.mjs'])fs.copyFileSync(path.join(root,'scripts',name),path.join(temporary,'scripts',name));
+  for(const name of ['build-repository.mjs','package-depictions.mjs','render-package-page.mjs','build-testing-repository.mjs','web-assets.mjs'])fs.copyFileSync(path.join(root,'scripts',name),path.join(temporary,'scripts',name));
   fs.writeFileSync(path.join(temporary,'web/sileo-featured.json'),'{}');
   for(const name of ['assets/evolution.png','assets/evolution-banner-v1.png','native/icon.png'])fs.writeFileSync(path.join(temporary,name),'fixture');
   function deb(id,version,arch) {
@@ -100,3 +100,4 @@ try {
  assert(path.basename(temporary).startsWith('evolution-policy-'));
  fs.rmSync(temporary,{recursive:true,force:true});
 }
+
